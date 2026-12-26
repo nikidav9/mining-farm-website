@@ -7,4 +7,4 @@
 
 В браузере используются открытые данные Binance. При недоступности биржи интерфейс показывает датированный снимок. Для ручного обновления снимка запустите `python3 scripts/snapshot.py` из корня проекта. Требуется curl.
 
-Локальный запуск из корня репозитория — `python3 -m http.server 8008 --directory docs`. Страница доступна на http://localhost:8008/. Для GitHub Pages выберите ветку main и каталог /docs в Settings → Pages.
+Локальный запуск из корня репозитория — `python3 -m http.server 8008 --directory docs`. Страница доступна на http://localhost:8008/. Для GitHub Pages выберите источник GitHub Actions в Settings → Pages.

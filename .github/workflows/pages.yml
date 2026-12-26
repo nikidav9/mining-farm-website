@@ -13,24 +13,42 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 5
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Check scripts
+        run: for f in docs/*.js; do node --check "$f"; done
       - name: Refresh public prices
         continue-on-error: true
         run: python3 scripts/snapshot.py
+      - name: Check whether Pages is enabled
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type | grep -qx workflow; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Choose Settings > Pages > Source > GitHub Actions to enable publication."
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+  deploy:
+    needs: prepare
+    if: needs.prepare.outputs.enabled == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4

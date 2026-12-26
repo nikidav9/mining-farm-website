@@ -23,7 +23,7 @@ $('run').onclick=$('pause').onclick=toggle
 function panel(){
  if(equities){if(active)toggle();equityHome();return}
  $('mode').textContent=arena?'Архив · 2025':'Симуляция'
- $('panel').innerHTML='<div class="card" id="summary"></div><div class="card"><h2>Решение модели</h2>'+(arena?'<select aria-label="Стратегия" id="choice">'+botNames.map((name,i)=>'<option value="'+i+'">'+name+' · '+lessons[i][0]+'</option>').join('')+'</select>':'')+'<div id="decision"></div><button class="action" onclick="analysisView()">Стратегии и риск</button><a style="display:block;text-align:center;padding-top:14px;color:#00745b" href="index.html">Демо · котировки и сделки →</a><a href="basket.html" style="display:block;text-align:center;padding-top:14px;color:#00745b">Портфель · 6 монет →</a><a href="spot.html" style="display:block;text-align:center;padding-top:14px;color:#00745b">Проверка BTC на споте →</a></div>'
+ $('panel').innerHTML='<div class="card" id="summary"></div><div class="card"><h2>Решение модели</h2>'+(arena?'<select aria-label="Стратегия" id="choice">'+botNames.map((name,i)=>'<option value="'+i+'">'+name+' · '+lessons[i][0]+'</option>').join('')+'</select>':'')+'<div id="decision"></div><button class="action" onclick="analysisView()">Стратегии и риск</button><a style="display:block;text-align:center;padding-top:14px;color:#00745b" href="index.html">Котировки и сигналы →</a><a href="basket.html" style="display:block;text-align:center;padding-top:14px;color:#00745b">Портфель · 6 монет →</a><a href="spot.html" style="display:block;text-align:center;padding-top:14px;color:#00745b">Проверка BTC на споте →</a></div>'
  if(arena){$('choice').value=focusBot;$('choice').onchange=()=>{focusBot=+$('choice').value;last=0;update()}}
  update()
 }

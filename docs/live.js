@@ -53,7 +53,7 @@ async function refresh(){
   $('status').className='tag'+(ok?'':' bad')
  $('status').textContent=ok?'● Данные свежие':'Архивный снимок'
  $('asof').textContent=mode+' · '+time(oldest)
- $('message').textContent=ok?'':'Показан последний снимок. Проверь раздел «Связь и пропуски».'
+ $('message').textContent=ok?'':'Прямой поток недоступен. Ниже показан снимок с указанным временем.'
  $('prices').innerHTML=symbols.map((s,i)=>`<div class="coin"><span class="label"><span class="dot" style="background:${colors[i]}"></span>${s}</span><strong>${fmt(q[s].price,q[s].price<10?4:2)}</strong><b class="${q[s].change<0?'down':'up'}">${q[s].change>0?'+':''}${fmt(q[s].change)}%</b></div>`).join('')
 }catch{$('status').textContent='Нет данных';$('status').className='tag bad'}finally{$('refresh').disabled=false}
 }
