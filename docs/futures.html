@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фьючерсы · Alpha Hunter</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#header h1{margin-right:auto}#header select{width:auto}
+#chart svg{width:100%;height:150px}#stream{scroll-margin:70px}
+#shell td{overflow-wrap:anywhere}#shell .filters input{width:100%}
+#shell .metric{font-size:25px}#shell .line{gap:8px}
+@media(max-width:500px){#shell .metric{font-size:21px}#header h1{width:100%}}
+</style></head><body>
+<main id="shell">
+<div id="toolbar"><a href="index.html" class="brand">Grok Bot</a><a href="alpha.html">Alpha Hunter</a><a href="#stream">Ликвидации</a></div>
+<div id="header"><h1>Фьючерсы</h1><select aria-label="Пара" id="symbol"></select><button class="primary" id="update">Обновить</button></div>
+<p class="muted">Binance · бессрочные контракты USDT · только аналитика</p>
+<div class="small" id="source" role="status">Загрузка…</div>
+<div id="marketData" hidden>
+<div class="grid">
+<section class="card"><h2>Фьючерс к споту</h2><div id="basis"></div><div id="chart"></div><p id="window"></p></section>
+<section class="card"><h2>Открытый интерес</h2><div id="interest"></div><p>Суммарный объём открытых контрактов. Изменение за час считаем в монетах, чтобы исключить влияние цены. Рост интереса сам по себе не показывает направление позиций.</p></section>
+</div>
+<section class="card"><div class="line"><h2>Финансирование</h2><span class="pill" id="due"></span></div>
+<div class="grid"><div><p>Текущая ставка Binance</p><div class="metric" id="rate"></div>
+<div class="filters"><label>Размер позиции, USDT<input id="nominal" type="number" min="1" max="100000000" value="1000" step="any"></label><label>Сторона<select id="side"><option>Лонг</option><option>Шорт</option></select></label></div>
+<div class="notice" id="payment"></div><p>Одна выплата при удержании позиции в момент расчёта. Ставка может измениться. Торговые комиссии и движение цены сюда не входят.</p></div><div id="settled"></div></div></section>
+</div>
+<section class="card" id="stream"><div class="line"><h2>Ликвидации</h2><button class="primary" id="connect">Начать наблюдение</button></div>
+<div class="filters"><label>Контракты<select id="scope"><option>Все USDT</option><option>Выбранная пара</option></select></label><label>Объём от, USDT<input type="number" min="0" value="0" step="any" id="threshold"></label></div>
+<p id="connection" role="status">Поток выключен</p><div id="totals"></div><div class="scroll" id="events"></div>
+<p>За каждую секунду Binance передаёт только крупнейшую ликвидацию по инструменту. Учитываем исполненную часть по средней цене. Фильтры применяются к 500 последним полученным событиям USDT. При новом запуске журнал очищается. Во время разрыва данные пропускаются.</p>
+<a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams">Документация Binance</a></section>
+</main><script src="perp-core.js"></script><script src="futures.js"></script></body></html>

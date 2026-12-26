@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs')
+const {analyzePerp,liquidation,transfer}=Function(fs.readFileSync('docs/perp-core.js','utf8')+';return {analyzePerp,liquidation,transfer}')()
+const data=require('../docs/perps.json')
+for(const [s,parts] of Object.entries(data)){
+ const m=analyzePerp(parts,s+'USDT')
+ console.log(s,m.last.basis,m.oiMove)
+ assert.equal(m.last.t-m.points[0].t,3600000)
+ assert(m.last.t<=m.mark.time)
+ const copy=structuredClone(parts)
+ copy[1].splice(7,1)
+ assert.throws(()=>analyzePerp(copy,s+'USDT'))
+}
+assert.equal(transfer(1000,.001,false),-1)
+assert.equal(transfer(1000,.001,true),1)
+const o={s:'BTCUSDT',S:'SELL',ap:'100',z:'1.5',T:1000,st:1}
+const check=overrides=>liquidation({e:'forceOrder',o:{...o,...overrides}})
+assert.equal(check({}).value,150)
+assert.equal(check({}).long,true)
+assert.equal(check({S:'BUY'}).long,false)
+assert.equal(check({st:2}),null)
+assert.equal(check({z:0}),null)
