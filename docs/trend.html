@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T1 · Проверка стратегии</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:1000px}.stats{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:16px 0}.stats div{background:#f1f5f6;border-radius:12px;padding:14px}.stats b{display:block;font-size:24px;margin-top:6px}svg{width:100%;height:170px}#period{width:auto}#shell section{scroll-margin-top:70px}#annual td{white-space:nowrap}#shell td{overflow-wrap:anywhere}
+@media(max-width:600px){.stats div{padding:9px 5px}.stats b{font-size:16px}.stats{gap:5px;font-size:12px}.small{font-size:12px}}
+</style>
+<main id="shell">
+<div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="#forward">Новые данные</a><a href="preflight.html">План проверки</a></div>
+<h1>Пробой тренда · T1</h1>
+<p class="muted">Спот · 7 монет · 4 часа · отдельный виртуальный счёт 10 000 USDT</p>
+<div class="notice">Эксперимент. Реальная торговля отключена. В 2025 году и за 11 месяцев 2026 года стратегия потеряла деньги.</div>
+<section class="card">
+<div class="line"><h2>Историческая проверка</h2><select id="period" aria-label="Период"><option value="check">Янв. 2023 — нояб. 2026</option><option value="early">2021–2022 · ранний период</option></select></div>
+<div id="results">Загрузка…</div>
+<div id="chart"></div><p>Капитал на конец каждого месяца с учётом расходов на закрытие позиций. Пунктир — начальный баланс.</p>
+<div id="annual"></div><div id="tests"></div>
+<details><summary>Данные и метод проверки</summary>
+<p>Спотовые свечи Binance в UTC. Сигнал после пробоя максимума за 60 свечей, если BTC выше среднего за 180 свечей. Покупка на следующем открытии. Скользящий стоп по минимуму 24 свечей. До двух позиций по 5% капитала. Риск по стопу с расходами до 0,12% на сделку, возможны разрывы цены.</p>
+<p>В каждую сторону закладываем 0,1% комиссии, половину спреда 0,03% и проскальзывание 0,02%. Стресс повторяет расчёт с 0,04% проскальзывания. Глубина и исполнение смоделированы. Просадка измерена по закрытиям 4-часовых свечей. Сравнение с покупкой BTC на 5% счёта в начале периода, остальные средства остаются в USDT.</p>
+<p>Правила зафиксированы до расчёта T1. Монеты выбраны ретроспективно, история на других интервалах уже изучалась. Диапазон 95% построен из 5 000 повторных выборок трёхмесячных блоков с возвращением. Он иллюстрирует разброс исторического результата и не даёт гарантии будущей доходности.</p>
+<a href="trend-protocol.md">Протокол</a> · <a href="trend-results.json" download>Результаты и сделки JSON</a> · <a href="https://github.com/nikidav9/mining-farm-website/tree/main/scripts">Код расчёта</a></details>
+<details><summary>Все сделки периода</summary><div id="trades" class="scroll"></div></details></section>
+<section class="card" id="forward"><div class="line"><h2>Проверка на новых данных</h2><span class="pill">С 27.12.2026 UTC</span></div>
+<p>GitHub Actions по часовому расписанию пересчитывает эту симуляцию на закрытых четырёхчасовых свечах. При пропусках история восстанавливается по архиву. Цена открытия следующей свечи условная. Отчёт отделён от минутного журнала и не подтверждает исполнение в реальном времени.</p>
+<div id="fresh">Загрузка…</div>
+<a href="trend-forward.json" download>Скачать снимок</a></section>
+</main><script src="trend.js"></script></html>
