@@ -3,7 +3,10 @@ import json,sys,random,math,statistics,hashlib
 from pathlib import Path
 from trend_data import assets,epoch,step,dt,load
 def day(t):return dt.datetime.fromtimestamp(t/1000,dt.timezone.utc).date().isoformat()
-def simulation(data,origin,start,end,slip=.0002,liquidate=True):
+BASE=(60,24,180)
+def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay=0):
+ window,trail,regime=params
+ assert start-origin>=step*(max(window+1,regime)+delay)
  assert start-origin>=180*step and start<end
  buy=(1+.0003)*(1+slip)*1.001
  sell=(1-.0003)*(1-slip)*.999
@@ -26,18 +29,19 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True):
   t=origin+i*step
   if t%86400000==0:daily=capital
   for s,p in positions.items():
-   p['stop']=max(p['stop'],min(b[2] for b in data[s][i-24:i]))
+   p['stop']=max(p['stop'],min(b[2] for b in data[s][i-trail:i]))
   allowed=capital>daily*.98 and not halted
-  if allowed and len(positions)<2 and data['BTC'][i-1][3]>sum(b[3] for b in data['BTC'][i-180:i])/180:
+  j=i-delay
+  if allowed and len(positions)<2 and data['BTC'][j-1][3]>sum(b[3] for b in data['BTC'][j-regime:j])/regime:
    signals=[]
    for s in assets:
     bars=data[s]
-    if s not in positions and bars[i-1][3]>max(r[1] for r in bars[i-61:i-1]):
-     signals.append((bars[i-1][3]/bars[i-61][3],s))
+    if s not in positions and bars[j-1][3]>max(r[1] for r in bars[j-window-1:j-1]):
+     signals.append((bars[j-1][3]/bars[j-window-1][3],s))
    for _,s in sorted(signals,reverse=True):
     if len(positions)>=2:break
     entry=data[s][i][0]
-    channel=min(r[2] for r in data[s][i-24:i])
+    channel=min(r[2] for r in data[s][i-trail:i])
     if entry<=channel:continue
     stop=max(.9*entry,min(.98*entry,channel))
     qty=min(capital*.05/(entry*buy),capital*.0012/(entry*buy-stop*sell))
@@ -69,9 +73,9 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True):
  btc=500*(data['BTC'][last-1][3]*sell/(data['BTC'][first][0]*buy)-1)
  return dict(start=start,end=end,net=capital-10000,btc=btc,dd=dd,worst=worst,withoutBest=capital-10000-best,years=years,months=months,
   n=len(trades),days=len(set(day(r['out']) for r in trades)),wins=sum(r['net']>0 for r in trades),trades=trades,positions=positions,halted=halted)
-def report(data,origin,start,end,liquidate=True):
- a=simulation(data,origin,start,end,liquidate=liquidate)
- b=simulation(data,origin,start,end,.0004,liquidate)
+def report(data,origin,start,end,liquidate=True,params=BASE):
+ a=simulation(data,origin,start,end,liquidate=liquidate,params=params)
+ b=simulation(data,origin,start,end,.0004,liquidate,params)
  a.update(stress=b['net'],stressDD=b['dd'])
  a['passes']=a['n']>=100 and a['days']>=30 and min(a['net'],a['withoutBest'],a['stress'])>0 and max(a['dd'],b['dd'])<.05 and max(a['worst'],b['worst'])<.02
  # Circular 3-month blocks. Interval expressed in USDT over the same number of months.

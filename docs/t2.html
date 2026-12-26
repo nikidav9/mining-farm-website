@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T2 · Сравнение стратегий</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:980px}.score{color:white;background:#133733;border-radius:18px;padding:22px;margin:20px 0}.score p{color:#c5ded8;margin:0}.score strong{font-size:38px;color:#92efd1;letter-spacing:-1.5px}
+section{scroll-margin-top:72px}svg{width:100%;height:190px}.legend{display:flex;gap:18px;font-size:14px;font-weight:bold}
+#gridTable tr.focus td{font-weight:700}#shell .filters select{width:auto}
+@media(max-width:520px){.score{padding:16px}.score strong{font-size:30px}#shell td{font-size:12px}#shell th{font-size:11px}#shell select{max-width:100%}}
+</style>
+<main id="shell">
+<div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="trend.html">Отчёт T1</a><a href="#new">Новые данные</a><a href="#variants">Варианты</a></div>
+<h1>T2 · Пробой за 5 дней</h1>
+<p class="muted">Спот Binance · 7 монет · 4 часа · симуляция без плеча</p>
+<div class="score"><p>Январь 2023 — ноябрь 2026 · после расходов</p><strong id="headline">Загрузка…</strong><p id="subtitle"></p></div>
+<div class="notice">Правила T2 выбраны на этой истории из 36 вариантов. Это завышает ожидаемый результат. Реальные сделки отключены.</div>
+<section class="card"><h2>Два счёта по 10 000 USDT</h2>
+<div id="curve"></div><div class="legend"><span class="plus">━ T2 · 30 свечей</span><span style="color:#6263b4">━ T1 · 60 свечей</span></div>
+<p>Капитал на конец каждого месяца. Обе стратегии покупают после пробоя, когда BTC выше среднего за 180 свечей. T2 берёт максимум и рост за последние 5 дней вместо 10. Стоп у обеих следует за минимумом 24 свечей.</p>
+<div id="summary"></div>
+<p>Просадка измеряется на закрытии свечей. Внутри четырёх часов потери могли быть больше. Риск по стопу до 0,12% капитала на позицию. Максимум две позиции по 5%. Сравнение с покупкой BTC на 5% начального капитала, остальное в USDT.</p></section>
+<div class="grid"><section class="card"><h2>По годам · USDT</h2><div id="years"></div><p>За 2026 год учтены январь — ноябрь.</p></section>
+<section class="card"><h2>Проверки · USDT</h2><div id="stress"></div><p>В базовом расчёте на каждую сторону приходится 0,1% комиссии, 0,03% половины спреда и 0,02% проскальзывания. В стрессовом сценарии проскальзывание удвоено.</p></section></div>
+<section class="card"><h2>Другие периоды</h2><div id="other"></div><p>В 2021–2022 годах просадка T2 оказалась выше, чем у T1. На коротком отрезке декабря каждая стратегия закрыла только две сделки. Сравнение не позволяет судить об устойчивости.</p>
+<details><summary>Вклад монет и сделки T2</summary><div id="assets"></div><p>Вклад по закрытым сделкам, включая принудительное закрытие в конце периода. Время выхода соответствует началу свечи, UTC.</p><div id="orders" class="scroll"></div></details></section>
+<section class="card" id="new"><h2>Проверка после выбора правил</h2>
+<p>С 27 декабря 2026 UTC обе стратегии проверяются на новых закрытых свечах. GitHub Actions пересчитывает отчёт по часовому расписанию. После пропуска восстанавливается история. Цены исполнения смоделированы.</p><div id="forward">Получаю снимок…</div>
+<p>Разница до пробоя рассчитана от предыдущего максимума. Положительная величина означает закрытие выше уровня. Это один из фильтров стратегии.</p></section>
+<section class="card" id="variants"><div class="line"><h2>Все варианты</h2><select id="filter" aria-label="Фильтр вариантов" style="width:auto"><option>Все 36</option><option>Прошли отбор</option></select></div>
+<p>В первом столбце длины окон в свечах — пробой, стоп, среднее BTC. Выбор учитывает прибыль, просадку, устойчивость к издержкам и убыточные периоды T1. Более доходные варианты могли не пройти ограничения.</p>
+<div id="gridTable" class="scroll"></div><p><a href="t2-protocol.md">Протокол отбора</a> · <a href="t2.json" download>Скачать расчёты</a> · <a href="https://github.com/nikidav9/mining-farm-website/blob/main/scripts/t2.py">Код</a></p></section>
+</main><script src="t2.js"></script></html>
