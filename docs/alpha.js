@@ -38,6 +38,7 @@ function ceiling(a,costs,fraction){
 }
 const minute=m=>stamp((data.origin+60*m)*1000)
 function test(){
+ if(typeof replayFlow==="function")replayFlow()
  if(typeof laboratory==="function")laboratory()
  el("checks").textContent=""; generation++
  const ok=valid(['fee','slip'])
@@ -137,18 +138,24 @@ async function lastBar(s,plan,cost,allow,model,i,k){
  const url='/api/v3/klines?symbol='+s+'USDT&interval=1m&limit=63'
  for(const host of ['https://data-api.binance.vision','https://api.binance.com'])try{
   const now=Date.now(),rows=(await json(host+url)).filter(r=>r[6]<now)
-  const bar=rows.at(-1),[window,mult,pressure,mom,target]=plan
-  if(rows.length<61||Date.now()-bar[6]>60000||new Date(bar[6]).toISOString().slice(0,7)!=='2026-12'||
-    rows.some((r,i)=>r[0]!==bar[0]-(rows.length-1-i)*60000||![2,4,7,10].every(j=>Number.isFinite(+r[j]))))continue
+  const delayed=el("delayed").checked,confirm=delayed?rows.pop():rows.at(-1),bar=rows.at(-1),[window,mult,pressure,mom,target]=plan
+  if(rows.length<61||Date.now()-confirm[6]>60000||confirm[0]!==bar[0]+(delayed?60000:0)||![4,7,10].every(j=>Number.isFinite(+confirm[j]))||new Date(bar[6]).toISOString().slice(0,7)!=='2026-12'||
+    rows.some((r,i)=>r[0]!==bar[0]-(rows.length-1-i)*60000||![1,2,3,4,7,10].every(j=>Number.isFinite(+r[j]))))continue
   const prior=rows.slice(-21,-1).reduce((sum,r)=>sum+Number(r[7]),0)/20
   const signal=prior>0&&bar[7]>=10000&&bar[7]>=mult*prior&&bar[10]>=pressure*bar[7]&&
    +bar[4]>=rows.at(-6)[4]*(1+mom)&&+bar[4]>+rows.at(-16)[4]&&
    +bar[4]>Math.max(...rows.slice(-1-window,-1).map(r=>+r[2]))
   const score=signal?model.predict([(bar[0]/1000-data.origin)/60+1,i,k,0,0,0,'',+(bar[7]/prior).toFixed(3),+(bar[10]/bar[7]).toFixed(4)]):null
-  return [s,stamp(bar[6]).slice(-5),signal?'Да':'Нет',score===null?'—':pct(score,3),!allow?'Нет допуска':target<=cost.threshold?'Дорого':!signal?'Ждать':score>0?'Демо-сигнал':'Отказ ML']
+  const hour=rows.slice(-61,-1)
+  const span=Math.max(...hour.map(x=>+x[2]))-Math.min(...hour.map(x=>+x[3]))
+  const trend=span?(hour.at(-1)[4]-hour[0][1])/span:0
+  const state=!signal?'Нет':!delayed?'Да':+confirm[4]<=Math.max(...hour.slice(-window).map(x=>+x[2]))?'Возврат':
+   !(+confirm[7]>0&&confirm[10]>=.55*confirm[7])?'Слабый':trend<.35?'Нет роста':'Да'
+  return [s,stamp(confirm[6]).slice(-5),state,score===null?'—':pct(score,3),!allow?'Нет допуска':target<=cost.threshold?'Дорого':state!=='Да'?'Ждать':score>0?'Демо-сигнал':'Отказ ML']
  }catch{}
  return [s,'—','—','—','Нет данных']
 }
+el('delayed').onchange=()=>{generation++;el('checks').textContent=''}
 el('scanButton').onclick=async()=>{
  if(!data||el('month').value!=='3')return el('checks').textContent='Выбери декабрь 2026.'
  const id=++generation,plan=el('plan').selectedIndex,pair=+el('market').value,rate=num('fee')/100

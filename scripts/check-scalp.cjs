@@ -32,3 +32,20 @@ for(const month of [1,2,3])for(const plan of [0,1,2])for(const l of [false,true]
   console.log(month,plan,l,ml,model.n,a.orders.length,a.missed,(a.equity-10000).toFixed(2))
  }
 }
+const confirmed=require('../docs/confirm.json')
+const key=r=>[r[0],r[1],r[2]].join('/')
+const originals=new Set(data.rows.map(key))
+const boundaries=[43200,87840,131040,164160]
+assert.equal(confirmed.length,data.rows.filter(r=>!boundaries.includes(r[0]+1)).length)
+confirmed.forEach((r,i)=>{
+ assert(originals.has(key([r[0]-1,r[1],r[2]])))
+ assert(r[3]>=r[0]&&r[3]<boundaries.find(t=>t>r[0]))
+ assert(!i||confirmed[i-1][0]<=r[0])
+ assert([0,1,2].includes(r[9])&&[-1,0,1].includes(r[10]))
+})
+for(const month of [1,2,3])for(const plan of [0,1,2]){
+ const costs=data.assets.map(s=>({...friction(.001,spread[s],.0002),rate:.001}))
+ const a=account({...data,rows:confirmed.filter(r=>r[9]===2&&r[10]===1)},{month,plan,costs,pair:-1})
+ assert(Math.abs(a.equity-10000-a.raw+a.impact+a.fees)<1e-6)
+ console.log('filtered',month,plan,a.orders.length,(a.equity-10000).toFixed(2))
+}
