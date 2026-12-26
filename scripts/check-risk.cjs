@@ -1,0 +1,38 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const {ledger,defaults,check,valid}=Function(fs.readFileSync('docs/risk-core.js','utf8')+';return paperLimits')()
+const time=Date.UTC(2026,11,26,12)
+const plan=[60,3,0.65,0.006,0.02,0.009,60]
+const query={s:'BTC',k:2,size:1000,fee:0.001,slip:0.0002,a:{c:{entry:1.0013,exit:0.9987},loss:{net:(1-plan[5])*0.9987-1.0013}},plan,time,records:[]}
+const previous=(id,net,s='ETH',when=time-60000)=>({id,s,time:when-60000,size:1000,cost:1002,risk:15,
+ accepted:true,result:net===null?null:{net,closedAt:when}})
+const test=(records,patch={},limits={})=>check({...query,records,...patch},{...defaults,...limits})
+const reason=(a,needle)=>assert(a.some(v=>v.includes(needle)),JSON.stringify(a))
+assert.deepEqual(test([]),[])
+assert.deepEqual(test([{accepted:false}]),[])
+assert(!valid({...defaults,slots:3}))
+assert(!valid({...defaults,drawdown:NaN}))
+assert(!valid({...defaults,perTrade:0}))
+assert(!valid({...defaults,daily:undefined}))
+reason(test([],{}, {paused:true}),'остановлены')
+reason(test([],{size:1500}),'одной позиции')
+reason(test([],{}, {perTrade:0.1}),'на сделку')
+reason(test([previous('a',null,'BTC')]),'паре')
+reason(test([previous('a',null),previous('b',null,'SOL')]),'одновременных')
+reason(test([previous('a',null)],{},{total:20}),'общий объём')
+reason(test([previous('a',-180),previous('b',null)]),'дневной')
+const midnight=Date.UTC(2026,11,26)
+assert.deepEqual(test([previous('a',-210,'ETH',midnight-1)]),[])
+reason(test([previous('a',-200,'ETH',midnight)]),'дневной')
+reason(test([previous('b',210),previous('a',-200,'ETH',midnight)]),'дневной')
+reason(test([previous('a',-500,'ETH',midnight-2),previous('b',510,'BTC',midnight-1)]),'просадки')
+reason(test([previous('a',-490,'ETH',midnight-2)]),'просадки')
+assert.equal(ledger([previous('a',1),previous('b',null)],time).reserve,15)
+for(const broken of [null,{},[{}],[previous('a',Infinity)],[previous('a',1,'BTC',time+1)],
+ [previous('a',null),previous('a',1)],[{...previous('a',null),risk:NaN}]]){
+ reason(test(broken),'историю')
+}
+reason(test([],{size:NaN}),'стопу')
+reason(test([],{a:{}}),'стопу')
+reason(test([],{a:{...query.a,loss:{net:-0.00001}}}),'стопу')
+console.log('Demo risk checks passed')

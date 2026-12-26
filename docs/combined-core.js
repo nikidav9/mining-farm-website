@@ -21,11 +21,13 @@ function evaluateCombined({m,archive,depth,bars,ts,data,spreads,history,size,fee
  const closed=bars.filter(r=>r[6]<ts)
  const bar=closed.at(-1)
  if(closed.length<61||closed.some((r,j)=>r[6]!==r[0]+59999||r[0]!==bar[0]-(closed.length-1-j)*60000||
-  ![2,4,7,10].every(n=>Number.isFinite(+r[n]))))return {error:'Нет непрерывной серии минутных свечей.'}
+  r[0]%60000!==0||![1,2,3,4,7,10].every(n=>Number.isFinite(+r[n]))||
+  !(+r[3]>0&&+r[3]<=Math.min(r[1],r[4])&&+r[2]>=Math.max(r[1],r[4])&&+r[10]>=0&&+r[10]<=+r[7])))return {error:'Нет непрерывной серии минутных свечей.'}
  const {signal,prior}=breakout(closed,plan)
- const validMonth=new Date(bar[6]).toISOString().slice(0,7)==='2026-12'
+ const monthStart=t=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)}
+ const validMonth=monthStart(bar[6])===monthStart(time)&&monthStart(time)===(data.origin+(data.cuts||cuts)[3]*60)*1000
  const fresh=time>=ts&&time-ts<30000&&time-bar[6]<=60000&&bar[6]<ts
- const futuresOK=m&&!archive&&Math.abs(time-m.mark.time)<120000&&Math.abs(time-m.now.time)<120000&&
+ const futuresOK=m&&!archive&&m.mark.time<=time+3000&&m.now.time<=time+3000&&Math.abs(time-m.mark.time)<120000&&Math.abs(time-m.now.time)<120000&&
   time>=m.last.t&&time-m.last.t<=600000
  const costs=data.assets.map(a=>({...friction(fee,spreads.spread[a],slip),rate:fee}))
  costs[i]=c
@@ -36,16 +38,16 @@ function evaluateCombined({m,archive,depth,bars,ts,data,spreads,history,size,fee
  const bookML=history?.length&&time>=history.at(-1)[0]&&time-history.at(-1)[0]<3600000?assess(history).forecast:null
  const rules=[
   [fresh,'Обнови стакан и минутные свечи'],
-  [validMonth,'Модель проверена только для декабря 2026'],
+  [validMonth,'Нет актуального обучения за три предшествующих месяца'],
   [!!futuresOK,'Нет свежих фьючерсных данных'],
   [signal,'Нет пробоя по стратегии'],
-  [stats.allow,'Нет допуска по ноябрю'],
+  [stats.allow,'Нет допуска по прошлому месяцу'],
   [win.net>0,'Цель не покрывает расходы'],
   [c.balance!==null&&c.balance>0,'Нет перевеса заявок на покупку'],
   [!futuresOK||m.oiMove>0&&m.futureMove>0,'Цена фьючерса и открытый интерес не растут вместе'],
   [!signal||prediction>0,'Модель пробоя не подтвердила вход'],
   [bookML===null||bookML>c.threshold,'Часовая модель не подтверждает рост выше затрат']
  ]
- return {c,win,loss,stats,signal,prediction,bookML,futuresOK,barTime:bar[6],sample:model.n,
+ return {validMonth,fresh,c,win,loss,stats,signal,prediction,bookML,futuresOK,barTime:bar[6],sample:model.n,
   reasons:rules.filter(r=>!r[0]).map(r=>r[1])}
 }

@@ -9,11 +9,12 @@ const combined=(()=>{
  function start(s){
   clearTimeout(timer)
   snapshot=null
+  readiness.update(null)
   message('Проверяю '+s+'/USDT…')
   const spot=path=>request('https://data-api.binance.vision/api/v3/'+path).catch(()=>request('https://api.binance.com/api/v3/'+path))
   const ts=Date.now()
   active=Promise.all([spot('depth?symbol='+s+'USDT&limit=100'),spot('klines?symbol='+s+'USDT&interval=1m&limit=63'),
-   request('signals.json'),request('spreads.json'),request('flow.json').catch(()=>({}))])
+   request('training.json'),request('spreads.json'),request('flow.json').catch(()=>({}))])
    .then(([depth,bars,data,spreads,history])=>({depth,bars,data,spreads,history:history[s],ts,s})).catch(()=>null)
   return active
  }
@@ -22,9 +23,9 @@ const combined=(()=>{
   if(pending!==active)return
   if(!input)return message('Нет данных спота или обучающей выборки. Обнови страницу.')
   snapshot={...input,m,archive}
-  render()
+  render(true)
  }
- function render(){
+ function render(observe=false){
   if(!snapshot)return
   clearTimeout(timer)
   const fields=['stake','charge','extra'].map(el)
@@ -39,6 +40,15 @@ const combined=(()=>{
   const expiry=Math.min(ts+30000,barTime+60001,...(futuresOK?[m.mark.time+120000,m.now.time+120000,m.last.t+600001]:[]))
   if(expiry>time)timer=setTimeout(render,expiry-time+10)
   const plan=data.plans[k],money=v=>fmt(size*v,4)
+  try{
+   const input={s,k,size,time,ts,barTime,plan,a,fee:fee/100,slip:slip/100}
+   const records=paperJournal.records()
+   if(!paperJournal.stats().healthy)reasons.push('Журнал недоступен')
+   reasons.push(...paperRisk.check({...input,records}))
+   if(observe===true&&a.fresh&&a.validMonth&&paperJournal.stats().healthy)paperJournal.observe(input)
+   if(!paperJournal.healthy()&&!reasons.includes("Журнал недоступен"))reasons.push("Журнал недоступен")
+   readiness.update({...input,data})
+  }catch(error){console.error(error);reasons.push('Контроль риска или журнал недоступен')}
   const detail=el('decision')
   detail.className='notice'+(reasons.length?'':' green')
   detail.textContent=s+'/USDT · '+(reasons.length?'Вход заблокирован. '+reasons.join('. ')+'.':'Демосигнал на покупку. Заявки не отправляются.')
@@ -49,12 +59,13 @@ const combined=(()=>{
   const metrics=table(['Условия','Оценка'],[
    ['Перевес в стакане',c.balance===null?'—':pct(c.balance,1)],
    ['Фьючерс / OI за час',futuresOK?pct(m.futureMove)+' / '+pct(m.oiMove):'Нет данных'],
-   ['Ноябрь · сделки / среднее',stats.n+' / '+(stats.n?pct(stats.mean):'—')],
+   ['Прошлый месяц · сделки / среднее',stats.n+' / '+(stats.n?pct(stats.mean):'—')],
    ['ML пробоя · '+a.sample+' примеров',prediction===null?(a.signal?'Нет оценки':'Нет пробоя'):pct(prediction)],
    ['ML стакана · час',bookML===null?'Нет оценки':pct(bookML)]])
   el('analysisBody').innerHTML='<p>Запрос стакана '+stamp(ts).slice(11)+' · закрытие свечи '+stamp(barTime).slice(11)+' UTC. Срок проверки до 30 секунд. Нажми «Обновить» для нового снимка.</p><div class="grid"><div><p>Рост для безубыточности</p><b class="metric">'+pct(c.threshold,4)+'</b>'+scenarios+'</div><div>'+metrics+'</div></div>'
  }
  for(const id of ['stake','charge','extra','algo'])el(id).oninput=render
+ window.addEventListener('riskchange',()=>render())
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
  return {start,finish}
 })()

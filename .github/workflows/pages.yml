@@ -28,6 +28,27 @@ jobs:
       - run: node scripts/check-pulse.cjs
       - run: node scripts/check-perps.cjs
       - run: node scripts/check-combined.cjs
+      - run: node scripts/check-risk.cjs
+      - run: node scripts/check-journal.cjs
+      - id: month
+        run: echo "value=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: model
+        continue-on-error: true
+        with:
+          path: docs/training.json
+          key: model-v1-${{ steps.month.outputs.value }}-${{ hashFiles('scripts/minutes.py', 'scripts/rolling.py') }}
+      - name: Build last three full months
+        id: training
+        continue-on-error: true
+        run: python3 scripts/rolling.py /tmp/candles
+      - run: node scripts/check-paper.cjs
+      - uses: actions/cache/save@v4
+        if: steps.model.outputs.cache-hit != 'true' && steps.training.outcome == 'success'
+        continue-on-error: true
+        with:
+          path: docs/training.json
+          key: model-v1-${{ steps.month.outputs.value }}-${{ hashFiles('scripts/minutes.py', 'scripts/rolling.py') }}
       - uses: actions/cache/restore@v4
         continue-on-error: true
         with:

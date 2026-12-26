@@ -22,16 +22,16 @@ def candles(name):
    bars.append((o,h,l,c,v,b))
  assert len(bars)==114*1440
  return bars
-def outcome(bars,t,target,stop,timeout):
+def outcome(bars,t,target,stop,timeout,bounds=None):
  entry=bars[t][0];floor=entry*(1-stop);goal=entry*(1+target)
- for j in range(t,min(t+timeout,next(b for b in [43200,87840,131040,len(bars)] if b>t))):
+ for j in range(t,min(t+timeout,next(b for b in (bounds or [43200,87840,131040,len(bars)]) if b>t))):
   o,h,l,c,*_=bars[j]
   if o<=floor:return j,o,'gap'
   if o>=goal:return j,goal,'tp'
   if l<=floor:return j,floor,'sl'
   if h>=goal:return j,goal,'tp'
  return j,c,'time'
-def signals(bars,i):
+def signals(bars,i,bounds=None):
  events=[]
  for t in range(61,len(bars)):
   o,h,l,c,v,b=bars[t-1]
@@ -41,7 +41,7 @@ def signals(bars,i):
   for k,(window,mult,pressure,mom,target,stop,timeout) in enumerate(plans):
    if v<prior*mult or b<v*pressure or c<bars[t-6][3]*(1+mom):continue
    if c<=max(x[1] for x in bars[t-1-window:t-1]):continue
-   end,price,why=outcome(bars,t,target,stop,timeout)
+   end,price,why=outcome(bars,t,target,stop,timeout,bounds)
    events.append([t,i,k,end,bars[t][0],round(price,10),why,round(v/prior,3),round(b/v,4)])
  return events
 if __name__=='__main__':

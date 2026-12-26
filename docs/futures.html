@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Фьючерсы · Alpha Hunter</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
 <style>
-#header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section{scroll-margin-top:75px}#header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #header h1{margin-right:auto}#header select{width:auto}
 #chart svg{width:100%;height:150px}#stream{scroll-margin:70px}
 #shell td{overflow-wrap:anywhere}#shell .filters input{width:100%}
@@ -9,7 +9,7 @@
 @media(max-width:500px){#shell .metric{font-size:21px}#header h1{width:100%}}
 </style></head><body>
 <main id="shell">
-<div id="toolbar"><a href="index.html" class="brand">Grok Bot</a><a href="alpha.html">Alpha Hunter</a><a href="#stream">Ликвидации</a></div>
+<div id="toolbar"><a href="index.html" class="brand">Grok Bot</a><a href="alpha.html">Alpha Hunter</a><a href="#paper">Демо</a><a href="#stream">Ликвидации</a></div>
 <div id="header"><h1>Фьючерсы</h1><select aria-label="Пара" id="symbol"></select><button class="primary" id="update">Обновить</button></div>
 <p class="muted">Binance · бессрочные контракты USDT · только аналитика. Последний успешный снимок каждой пары сохраняется в этом браузере.</p>
 <div class="small" id="source" role="status">Загрузка…</div>
@@ -22,10 +22,20 @@
 <div class="notice" id="decision" role="status"></div>
 <div id="analysisBody"></div>
 <details><summary>Что влияет на решение</summary>
-<p>Для демосигнала нужен пробой на последней закрытой минуте, положительная оценка минутной модели после затрат, прибыльный ноябрь минимум с 20 сделками, перевес покупателей в стакане, одновременный рост цены фьючерса и открытого интереса за час. Цель должна покрывать расходы. Базис и ставка финансирования приведены для справки. На споте выплаты финансирования нет.</p>
-<p>Модель пробоев обучается на данных сентября–ноября 2026 по семи монетам. Для выбранной пары расходы пересчитываются по текущей глубине, для остальных используется спред из архива. Часовая модель стакана может отклонить вход, если её оценка не превышает расходы. Пока нет проверенной свежей оценки, этот дополнительный фильтр пропускается.</p>
+<p>Для демосигнала нужен пробой на последней закрытой минуте, положительная оценка минутной модели после затрат, прибыльный прошлый месяц минимум с 20 сделками, перевес покупателей в стакане, одновременный рост цены фьючерса и открытого интереса за час. Цель должна покрывать расходы. Базис и ставка финансирования приведены для справки. На споте выплаты финансирования нет.</p>
+<p>Модель пробоев обучается за три предыдущих полных месяца по семи монетам. Для выбранной пары расходы пересчитываются по текущей глубине, для остальных используется спред из архива. Часовая модель стакана может отклонить вход, если её оценка не превышает расходы. Пока нет проверенной свежей оценки, этот дополнительный фильтр пропускается.</p>
 <p>Сумма указана по средней цене между лучшими заявками. В расчёте до 100 уровней, ставка комиссии и дополнительное проскальзывание за каждую сторону. Для выхода предполагается та же относительная глубина. Стоп может исполниться хуже. Сценарии не учитывают выход по времени. Правила объединения экспериментальные, совместная доходность не проверена.</p></details>
 </section>
+<section class="card" id="paper"><div class="line"><h2>Демосчёт · план проверки</h2><span class="pill">Реальная торговля отключена</span></div>
+<p><a href="#riskPanel">Лимиты</a>　<a href="#journalPanel">Журнал</a>　<a href="preflight.html">План и критерии допуска →</a></p>
+<div class="line"><button class="primary" id="watchSignals">Наблюдать каждую минуту</button><span class="small" id="watchState">Ручной режим</span></div>
+<p>Наблюдение работает для выбранной пары и стратегии, пока вкладка активна. Для каждой минуты сохраняется первое решение. Изменения параметров в той же минуте показывают сценарий без перезаписи решения.</p>
+<div id="readiness">Проверяю данные…</div>
+<details><summary>Допуск за предыдущий месяц · 7 пар × 3 стратегии</summary><p id="matrixStatus"></p><div id="matrixTable"></div></details>
+<p>Статистика журнала общая для этого браузера. Даже выполнение минимальных условий не включает реальную торговлю. Для отдельной стратегии потребуется независимая проверка.</p></section>
+<section class="card" id="riskPanel"></section>
+<section class="card" id="journalPanel"></section>
+<section class="card"><h2>Устойчивость демосделок</h2><p>Только допущенные закрытые позиции. Разделение по паре, стратегии, сумме, тарифу, проскальзыванию и правилам выхода. Сценарии в USDT на тех же сделках. Просадка по закрытиям от 10 000 USDT.</p><div id="stressRows"></div></section>
 <div id="marketData" hidden>
 <div class="grid">
 <section class="card"><h2>Фьючерс к споту</h2><div id="basis"></div><div id="chart"></div><p id="window"></p></section>
@@ -41,4 +51,4 @@
 <p id="connection" role="status">Поток выключен</p><div id="totals"></div><div class="scroll" id="events"></div>
 <p>За каждую секунду Binance передаёт только крупнейшую ликвидацию по инструменту. Учитываем исполненную часть по средней цене. Фильтры применяются к 500 последним полученным событиям USDT. При новом запуске журнал очищается. Во время разрыва данные пропускаются.</p>
 <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams">Документация Binance</a></section>
-</main><script src="perp-core.js"></script><script src="scalp-core.js"></script><script src="pulse-core.js"></script><script src="combined-core.js"></script><script src="combined.js"></script><script src="futures.js"></script></body></html>
+</main><script src="perp-core.js"></script><script src="scalp-core.js"></script><script src="pulse-core.js"></script><script src="combined-core.js"></script><script src="journal-core.js"></script><script src="risk-core.js"></script><script src="journal.js"></script><script src="risk.js"></script><script src="readiness.js"></script><script src="combined.js"></script><script src="futures.js"></script></body></html>

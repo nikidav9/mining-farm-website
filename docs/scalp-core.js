@@ -8,7 +8,9 @@ function result(row,c){
  return {ratio,raw,fees,impact:c.a-1+ratio*(1-c.b),net:ratio*c.exit-c.entry}
 }
 const cuts=[0,43200,87840,131040,164160]
+const archiveCuts=cuts
 function account(data,options){
+ const cuts=data.cuts||archiveCuts
  const {month,plan,costs,filter,pair,limits,model}=options
  const source=data.rows.filter(r=>r[2]===plan&&(pair<0||r[1]===pair))
  const fraction=[.05,.10,.15][plan]
@@ -58,6 +60,7 @@ function features(r){
   ...Array.from({length:7},(_,i)=>Number(r[1]===i))]
 }
 function train(data,{month,plan,costs,limits}){
+ const cuts=data.cuts||archiveCuts
  const matrix=Array.from({length:12},(_,i)=>Array.from({length:13},(_,j)=>i===j&&i!==0?30:0))
  let n=0
  const wait=[]
