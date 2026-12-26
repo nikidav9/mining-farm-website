@@ -10,3 +10,25 @@ for(let rate of [.001,.00075,0]){
   if(rate===.001||!filter&&month===3)console.log(rate,month,filter,plan,a.orders.length,...[a.raw,a.fees,a.impact,a.equity-10000,a.dd*100].map(n=>n.toFixed(2)))
  }
 }
+const limits=require('../docs/limits.json')
+const {train,passive,sweep}=Function(fs.readFileSync(__dirname+'/../docs/scalp-core.js','utf8')+';return {train,passive,sweep}')()
+assert.equal(sweep([[10,1],[12,2]],2),11)
+assert.equal(sweep([[10,1]],2),null)
+assert.equal(Object.keys(limits).length,data.rows.length)
+for(const month of [1,2,3])for(const plan of [0,1,2])for(const l of [false,true]){
+ const costs=data.assets.map(s=>{
+  const c={...friction(.001,spread[s],.0002),rate:.001}
+  return l?passive(c,.001):c
+ })
+ const opts={month,plan,pair:-1,costs,limits:l?limits:null}
+ const model=train(data,opts)
+ const start=[0,43200,87840,131040][month]
+ const past=train({...data,rows:data.rows.filter(r=>r[0]<start)},opts)
+ assert.equal(model.predict(data.rows[0]),past.predict(data.rows[0]))
+ for(const ml of [false,true]){
+  const a=account(data,{...opts,model:ml?model:null})
+  assert(Math.abs(a.equity-10000-a.raw+a.impact+a.fees)<1e-6)
+  assert(a.orders.every(({r},i)=>r[0]>=start&&(!i||r[0]>a.orders[i-1].r[3])&&(!ml||model.predict(r)>0)))
+  console.log(month,plan,l,ml,model.n,a.orders.length,a.missed,(a.equity-10000).toFixed(2))
+ }
+}

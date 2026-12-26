@@ -38,6 +38,7 @@ function ceiling(a,costs,fraction){
 }
 const minute=m=>stamp((data.origin+60*m)*1000)
 function test(){
+ if(typeof laboratory==="function")laboratory()
  el("checks").textContent=""; generation++
  const ok=valid(['fee','slip'])
  el('test').querySelectorAll('#compare,.grid,details').forEach(x=>x.hidden=!ok)
@@ -99,7 +100,7 @@ function spreadFor(q){
  estimate()
 }
 function reset(){
- document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue)
+ document.querySelectorAll('#calc input').forEach(x=>x.value=x.defaultValue)
  el('preset').selectedIndex=el('pair').selectedIndex=0
  spreadFor();test()
 }
@@ -111,7 +112,7 @@ Promise.all([json('signals.json'),json('spreads.json')]).then(([d,b])=>{
   if(e.target.value==='custom')return el('fee').focus()
   el('fee').value=e.target.value;estimate();test()
  }
- document.querySelectorAll('input').forEach(x=>x.oninput=()=>{
+ document.querySelectorAll('#calc input').forEach(x=>x.oninput=()=>{
   if(x.id==='fee')el('preset').value='custom'
   if(x.id==='spread')el('spreadHint').textContent='Ручной спред только для примера.'
   estimate()
@@ -132,7 +133,7 @@ Promise.all([json('signals.json'),json('spreads.json')]).then(([d,b])=>{
 }).catch(e=>{console.error(e);el('estimate').textContent='Ошибка загрузки данных. Обнови страницу.'})
 
 let generation=0
-async function lastBar(s,plan,cost,allow){
+async function lastBar(s,plan,cost,allow,model,i,k){
  const url='/api/v3/klines?symbol='+s+'USDT&interval=1m&limit=63'
  for(const host of ['https://data-api.binance.vision','https://api.binance.com'])try{
   const now=Date.now(),rows=(await json(host+url)).filter(r=>r[6]<now)
@@ -143,9 +144,10 @@ async function lastBar(s,plan,cost,allow){
   const signal=prior>0&&bar[7]>=10000&&bar[7]>=mult*prior&&bar[10]>=pressure*bar[7]&&
    +bar[4]>=rows.at(-6)[4]*(1+mom)&&+bar[4]>+rows.at(-16)[4]&&
    +bar[4]>Math.max(...rows.slice(-1-window,-1).map(r=>+r[2]))
-  return [s,stamp(bar[6]).slice(-5),signal?'Да':'Нет',!allow?'Нет допуска':target<=cost.threshold?'Дорого':signal?'Демо-сигнал':'Ждать']
+  const score=signal?model.predict([(bar[0]/1000-data.origin)/60+1,i,k,0,0,0,'',+(bar[7]/prior).toFixed(3),+(bar[10]/bar[7]).toFixed(4)]):null
+  return [s,stamp(bar[6]).slice(-5),signal?'Да':'Нет',score===null?'—':pct(score,3),!allow?'Нет допуска':target<=cost.threshold?'Дорого':!signal?'Ждать':score>0?'Демо-сигнал':'Отказ ML']
  }catch{}
- return [s,'—','—','Нет данных']
+ return [s,'—','—','—','Нет данных']
 }
 el('scanButton').onclick=async()=>{
  if(!data||el('month').value!=='3')return el('checks').textContent='Выбери декабрь 2026.'
@@ -154,7 +156,8 @@ el('scanButton').onclick=async()=>{
  const a=account(data,{month:3,plan,pair,costs,filter:true})
  el('checks').textContent='Проверяю свечи…'
  el('scanButton').disabled=true
- const rows=await Promise.all(data.assets.flatMap((s,i)=>pair===-1||i===pair?[lastBar(s,data.plans[plan],costs[i],a.stats[i].allow)]:[]))
+ const model=train(data,{month:3,plan,costs})
+ const rows=await Promise.all(data.assets.flatMap((s,i)=>pair===-1||i===pair?[lastBar(s,data.plans[plan],costs[i],a.stats[i].allow,model,i,plan)]:[]))
  el('scanButton').disabled=false
- if(generation===id)el('checks').innerHTML=table(['Пара','UTC','Пробой по правилам','Статус'],rows)
+ if(generation===id)el('checks').innerHTML=table(['Пара','UTC','Пробой','ML','Статус'],rows)
 }
