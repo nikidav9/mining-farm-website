@@ -4,7 +4,14 @@ from pathlib import Path
 from trend_data import assets,epoch,step,dt,load
 def day(t):return dt.datetime.fromtimestamp(t/1000,dt.timezone.utc).date().isoformat()
 BASE=(60,24,180)
-def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay=0):
+def phase(btc,i):
+ assert i>=180
+ closes=[x[3] for x in btc[i-180:i]]
+ spread=sum(closes[-30:])/30-sum(closes[-90:])/90
+ deviation=closes[-1]-sum(closes)/180
+ return 'up' if deviation>0 and spread>0 else 'down' if deviation<0 and spread<0 else 'flat'
+
+def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay=0,adaptive=False,daily_log=None):
  window,trail,regime=params
  assert start-origin>=step*(max(window+1,regime)+delay)
  assert start-origin>=180*step and start<end
@@ -28,6 +35,12 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay
  for i in range(first,last):
   t=origin+i*step
   if t%86400000==0:daily=capital
+  risk=.0012
+  if adaptive:
+   mode=phase(data['BTC'],i-delay)
+   window=30 if mode=='up' else 60
+   trail=12 if mode=='down' else 24
+   if mode=='flat':risk/=2
   for s,p in positions.items():
    p['stop']=max(p['stop'],min(b[2] for b in data[s][i-trail:i]))
   allowed=capital>daily*.98 and not halted
@@ -44,7 +57,7 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay
     channel=min(r[2] for r in data[s][i-trail:i])
     if entry<=channel:continue
     stop=max(.9*entry,min(.98*entry,channel))
-    qty=min(capital*.05/(entry*buy),capital*.0012/(entry*buy-stop*sell))
+    qty=min(capital*.05/(entry*buy),capital*risk/(entry*buy-stop*sell))
     cost=qty*entry*buy
     reserve=sum(max(0,p['qty']*(data[k][i-1][3]-p['stop'])*sell) for k,p in positions.items())
     if cash<cost or capital-reserve-(cost-qty*stop*sell)<=max(.98*daily,.95*peak):continue
@@ -62,6 +75,7 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay
    halted|=capital<=.95*peak
    for s in list(positions):close(s,data[s][i][3],'limit')
   dates[day(t)]=capital
+  if daily_log is not None:daily_log[day(t)]=capital
   assert len(positions)<=2 and cash>=0
  assert abs(capital-10000-sum(t['net'] for t in trades)-sum(p['qty']*data[s][last-1][3]*sell-p['cost'] for s,p in positions.items()))<1e-6
  years={};months={};best=0;prev=10000
@@ -73,9 +87,9 @@ def simulation(data,origin,start,end,slip=.0002,liquidate=True,params=BASE,delay
  btc=500*(data['BTC'][last-1][3]*sell/(data['BTC'][first][0]*buy)-1)
  return dict(start=start,end=end,net=capital-10000,btc=btc,dd=dd,worst=worst,withoutBest=capital-10000-best,years=years,months=months,
   n=len(trades),days=len(set(day(r['out']) for r in trades)),wins=sum(r['net']>0 for r in trades),trades=trades,positions=positions,halted=halted)
-def report(data,origin,start,end,liquidate=True,params=BASE):
- a=simulation(data,origin,start,end,liquidate=liquidate,params=params)
- b=simulation(data,origin,start,end,.0004,liquidate,params)
+def report(data,origin,start,end,liquidate=True,params=BASE,adaptive=False):
+ a=simulation(data,origin,start,end,liquidate=liquidate,params=params,adaptive=adaptive)
+ b=simulation(data,origin,start,end,.0004,liquidate,params,adaptive=adaptive)
  a.update(stress=b['net'],stressDD=b['dd'])
  a['passes']=a['n']>=100 and a['days']>=30 and min(a['net'],a['withoutBest'],a['stress'])>0 and max(a['dd'],b['dd'])<.05 and max(a['worst'],b['worst'])<.02
  # Circular 3-month blocks. Interval expressed in USDT over the same number of months.

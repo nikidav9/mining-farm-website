@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T3 · Счёт 100 USDT</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:990px}#hero{background:#133733;padding:22px;border-radius:20px;color:#e6f5ee;margin-top:18px}
+#hero strong{display:block;font-size:34px;color:#a2f6d8;margin:6px 0}
+#shell section{scroll-margin-top:72px}#shell .filters select{width:100%}
+#shell .filters label{min-width:0;flex:1 1 120px}#shell .metric{font-size:23px}
+#shell table{font-size:14px}#shell .scroll{max-height:340px}
+@media(max-width:550px){#shell table,#shell th{font-size:12px}#hero strong{font-size:26px}#shell #modes label{flex-basis:100%}}
+</style><main id="shell">
+<div id="toolbar"><a href="index.html" class="brand">Grok Bot</a><a href="#calc">Цель</a><a href="#history">Плечо</a><a href="#spot">Спот</a><a href="t2.html">T2</a></div>
+<h1>T3 · Счёт 100 USDT</h1><p class="muted">Изолированная маржа · USDT-контракты · только симуляция</p>
+<div id="hero">Цель на весь счёт · +50–100% в день<strong id="count">Загрузка…</strong><span id="peak"></span></div>
+<section class="card" id="calc"><h2>Сколько должна вырасти цена</h2>
+<p>Одна длинная позиция за день. Счёт 100 USDT. Сценарий с залогом 5 USDT показывает верхнюю границу размера на входе до проверки стопа и биржевых минимумов.</p>
+<div class="filters"><label>Залог, USDT<select id="coll"><option>5</option><option>2</option><option>1</option></select></label><label>Плечо<select id="lever"><option>1</option><option>2</option><option>3</option><option selected>5</option></select></label><label>Изменение цены, %<input id="move" type="number" min="-99" max="5000" value="2" step="any"></label></div>
+<div id="required"></div><div id="example" class="notice"></div>
+<p>Учтены расходы на вход и выход, без финансирования. Ориентир ликвидации рассчитан по цене маркировки при условной поддерживающей марже 1%. Фактический порог зависит от контракта, баланса, комиссий и правил биржи.</p></section>
+<section class="card" id="history"><h2>Сравнение плеча на истории</h2>
+<p>1 января 2023 — 30 ноября 2026 · 7 пар. Отдельный счёт для каждого сценария. Результат в USDT после расходов за весь период. Дни без позиций включены.</p>
+<div class="filters" id="modes"><label>Риск на сделку<select id="risk"><option>0,12% · исходный</option><option selected>0,50% · эксперимент</option><option>0,50% · с защитным стопом</option></select></label>
+<label>Подробности<select id="chosen"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label></div>
+<div id="compare"></div><div id="warning" class="notice"></div>
+<div id="details"></div>
+<details><summary>Журнал выбранного сценария</summary><div id="log" class="scroll"></div></details>
+<details><summary>Как устроен расчёт</summary>
+<p>Максимум две позиции по 5% капитала залога каждая. Размер дополнительно ограничен убытком по начальному стопу. На боковом рынке риск вдвое ниже. Дневное ограничение 2% и остановка при просадке 5% проверяются на закрытии 4-часовых свечей. Фактическое падение может оказаться глубже. Если резерва до лимита не хватает, следующие входы пропускаются.</p>
+<p>Дополнительный защитный стоп предложен после первого теста. На каждую свечу распределяем между позициями 80% оставшегося бюджета потерь до ближайшего лимита. Стоп может исполниться хуже из-за гэпа.</p>
+<p>Использованы фьючерсные свечи, цены маркировки и выплаты финансирования Binance. Сигналы по закрытым спотовым свечам, вход на следующем открытии контракта. Финансирование на границе интервала относится к уже открытым позициям. Если цены выплаты нет, берётся открытие свечи маркировки. Комиссия 0,05%, половина спреда 0,03% и проскальзывание 0,02% за сторону заданы для модели. Удвоенное проскальзывание меняет объёмы и набор сделок.</p>
+<p>Упрощённая ликвидация при касании порога внутри свечи списывает залог до проверки стопа. Не учитываются очередь, задержки и индивидуальные тарифы. Использованы биржевые минимумы и шаги от 26.12.2026 для всего периода. В прошлом они могли отличаться. Отклонения по размеру считаются по сигналам, а не по уникальным сделкам.</p>
+<div id="minimum"></div><a href="t3-protocol.md">Протокол</a> · <a href="t3.json" download>Все 12 сценариев JSON</a> · <a href="https://github.com/nikidav9/mining-farm-website/blob/main/scripts/t3.py">Код</a></details></section>
+<section class="card" id="spot"><h2>Спот · без плеча</h2><p>Для сравнения результаты пропорционально пересчитаны на 100 USDT без проверки минимального размера спотовой заявки. Период уже использовался для разработки.</p>
+<div id="cash"></div>
+<h2>Как T3 меняет правила</h2>
+<p><b>Рост.</b> BTC выше средней за 180 свечей, средняя за 30 выше средней за 90. Вход по пробою максимума за 30 свечей.</p>
+<p><b>Боковой рынок.</b> Смешанные условия. Вход только выше средней BTC за 180 свечей, пробой за 60 свечей и половинный риск.</p>
+<p><b>Падение.</b> Оба условия роста обратные. Новые позиции запрещены. Скользящий стоп следует за минимумом 12 свечей вместо 24.</p>
+<div class="notice" id="outlook">Обновляю режим…</div><p>С 27.12.2026 автоматически проверяется только спотовый вариант T3. Маржинальные сценарии остаются историческим исследованием. Реальные заявки не отправляются.</p>
+</section></main><script src="t3.js"></script></html>

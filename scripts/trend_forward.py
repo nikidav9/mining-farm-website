@@ -2,7 +2,7 @@
 import time, json
 from pathlib import Path
 from trend_data import assets,epoch,step,load
-from trend import report
+from trend import report,phase
 
 def update(now):
  start=epoch('2026-12-27')
@@ -14,6 +14,7 @@ def update(now):
  assert params==[30,24,180]
  t2=report(data,origin,start,end,False,params=params) if end>start else None
  result=report(data,origin,start,end,False) if end>start else None
+ t3=report(data,origin,start,end,False,adaptive=True) if end>start else None
  snapshots=[]
  for s,bars in data.items():
   price=bars[-1][3]
@@ -21,8 +22,8 @@ def update(now):
   fast=max(r[1] for r in bars[-params[0]-1:-1])
   snapshots.append([s,price,ceiling,price/ceiling-1,fast,price/fast-1])
  btc=data['BTC']
- return dict(start=start,end=end,seen=now,above=btc[-1][3]>sum(r[3] for r in btc[-180:])/180,markets=snapshots,result=result,t2=t2)
+ return dict(start=start,end=end,seen=now,above=btc[-1][3]>sum(r[3] for r in btc[-180:])/180,markets=snapshots,result=result,t2=t2,t3=t3,regime=phase(btc,len(btc)))
 if __name__=='__main__':
  obj=update(int(time.time()*1000))
  Path('docs/trend-forward.json').write_text(json.dumps(obj,separators=(',',':'),allow_nan=False))
- print('T1 and T2 updated',obj['end'],len(obj['markets']))
+ print('T1, T2 and T3 updated',obj['end'],len(obj['markets']))
