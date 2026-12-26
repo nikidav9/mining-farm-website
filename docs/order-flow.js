@@ -1,3 +1,4 @@
+const historyRequest=json('flow.json')
 let delayedRows
 function replayFlow(){
  if(!delayedRows||!data)return
@@ -21,7 +22,7 @@ function replayFlow(){
 }
 json('confirm.json').then(d=>{delayedRows=d;replayFlow()}).catch(()=>el('stages').textContent='Данные недоступны')
 const imbalance=r=>r[3]+r[4]?pct((r[3]-r[4])/(r[3]+r[4]),1):'—'
-json('flow.json').then(history=>{
+historyRequest.then(history=>{
  const symbols=['BTC','ETH','SOL','BNB','XRP','DOGE','ADA']
  const available=symbols.filter(s=>history[s]?.length)
  if(!available.length)throw Error()

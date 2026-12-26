@@ -25,6 +25,7 @@ jobs:
       - name: Check scripts
         run: for f in docs/*.js; do node --check "$f"; done
       - run: node scripts/check-scalp.cjs
+      - run: node scripts/check-pulse.cjs
       - uses: actions/cache/restore@v4
         continue-on-error: true
         with:
