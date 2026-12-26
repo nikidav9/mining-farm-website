@@ -47,9 +47,15 @@ async function loadMarket(){
   const parts=await Promise.all([request('https://data-api.binance.vision/api/v3/'+k).catch(()=>request('https://api.binance.com/api/v3/'+k)),...[ 'fapi/v1/'+k,'futures/data/openInterestHist?symbol='+name+'&period=5m&limit=16','fapi/v1/premiumIndex?symbol='+name,'fapi/v1/fundingRate?symbol='+name+'&limit=4','fapi/v1/openInterest?symbol='+name].map(path=>request(root+path))])
   m=analyzePerp(parts,name)
   if(Math.abs(m.mark.time-Date.now())>120000)throw Error('Stale')
+  if(id===generation)try{localStorage.setItem('perp-v1-'+s,JSON.stringify(parts))}catch{}
  }catch{
   offline=true
-  try{m=analyzePerp((await request('perps.json'))[s],name)}catch{m=null}
+  m=null
+  try{m=analyzePerp(JSON.parse(localStorage.getItem('perp-v1-'+s)),name)}catch{}
+  try{
+   const archive=analyzePerp((await request('perps.json'))[s],name)
+   if(!m||archive.mark.time>m.mark.time)m=archive
+  }catch{}
  }
  if(id!==generation)return
  by('update').disabled=false

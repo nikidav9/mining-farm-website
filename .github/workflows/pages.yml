@@ -45,9 +45,6 @@ jobs:
       - name: Refresh public prices
         continue-on-error: true
         run: python3 scripts/snapshot.py
-      - name: Refresh perpetual contracts
-        continue-on-error: true
-        run: python3 scripts/perps.py
       - name: Refresh market radar
         continue-on-error: true
         run: python3 scripts/radar.py
