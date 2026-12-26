@@ -94,3 +94,13 @@ function sweep(levels,quantity){
  }
  return null
 }
+
+// Inputs are closed one-minute Binance klines, oldest first.
+function breakout(rows,plan){
+ const [window,mult,pressure,mom]=plan,bar=rows.at(-1)
+ const prior=rows.slice(-21,-1).reduce((sum,r)=>sum+Number(r[7]),0)/20
+ const signal=prior>0&&bar[7]>=10000&&bar[7]>=mult*prior&&bar[10]>=pressure*bar[7]&&
+  +bar[4]>=rows.at(-6)[4]*(1+mom)&&+bar[4]>+rows.at(-16)[4]&&
+  +bar[4]>Math.max(...rows.slice(-1-window,-1).map(r=>+r[2]))
+ return {signal,prior}
+}

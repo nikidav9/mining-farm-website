@@ -39,6 +39,7 @@ function render(m){
 async function loadMarket(){
  const id=++generation,s=symbol.value,name=s+'USDT',root='https://fapi.binance.com/'
  const k='klines?symbol='+name+'&interval=5m&limit=16'
+ const pending=combined.start(s)
  by('update').disabled=true
  by('marketData').hidden=true
  by('source').textContent='Запрашиваю '+name+'…'
@@ -59,6 +60,7 @@ async function loadMarket(){
  }
  if(id!==generation)return
  by('update').disabled=false
+ combined.finish(pending,m,offline)
  if(!m){by('source').textContent='Нет согласованных данных. Попробуй обновить позже.';return}
  by('source').textContent=(offline?'Нет свежего ответа · архивный снимок ':'Снимок Binance · ')+stamp(m.mark.time)+' UTC'
  render(m)

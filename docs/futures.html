@@ -13,6 +13,19 @@
 <div id="header"><h1>Фьючерсы</h1><select aria-label="Пара" id="symbol"></select><button class="primary" id="update">Обновить</button></div>
 <p class="muted">Binance · бессрочные контракты USDT · только аналитика. Последний успешный снимок каждой пары сохраняется в этом браузере.</p>
 <div class="small" id="source" role="status">Загрузка…</div>
+<section class="card" id="signal">
+<div class="line"><h2>Сигнал на покупку · спот</h2><span class="pill">Демо · без заявок</span></div>
+<div class="filters"><label>Стратегия<select id="algo"><option>Safe</option><option>Pro</option><option selected>Alpha Hunter</option></select></label>
+<label>Позиция, USDT<input type="number" value="1000" id="stake" min="1" max="10000000" step="any"></label>
+<label>Комиссия, %<input type="number" id="charge" value="0.1" min="0" max="2" step="any"></label>
+<label>Проскальзывание, %<input type="number" id="extra" value="0.02" min="0" max="2" step="any"></label></div>
+<div class="notice" id="decision" role="status"></div>
+<div id="analysisBody"></div>
+<details><summary>Что влияет на решение</summary>
+<p>Для демосигнала нужен пробой на последней закрытой минуте, положительная оценка минутной модели после затрат, прибыльный ноябрь минимум с 20 сделками, перевес покупателей в стакане, одновременный рост цены фьючерса и открытого интереса за час. Цель должна покрывать расходы. Базис и ставка финансирования приведены для справки. На споте выплаты финансирования нет.</p>
+<p>Модель пробоев обучается на данных сентября–ноября 2026 по семи монетам. Для выбранной пары расходы пересчитываются по текущей глубине, для остальных используется спред из архива. Часовая модель стакана может отклонить вход, если её оценка не превышает расходы. Пока нет проверенной свежей оценки, этот дополнительный фильтр пропускается.</p>
+<p>Сумма указана по средней цене между лучшими заявками. В расчёте до 100 уровней, ставка комиссии и дополнительное проскальзывание за каждую сторону. Для выхода предполагается та же относительная глубина. Стоп может исполниться хуже. Сценарии не учитывают выход по времени. Правила объединения экспериментальные, совместная доходность не проверена.</p></details>
+</section>
 <div id="marketData" hidden>
 <div class="grid">
 <section class="card"><h2>Фьючерс к споту</h2><div id="basis"></div><div id="chart"></div><p id="window"></p></section>
@@ -28,4 +41,4 @@
 <p id="connection" role="status">Поток выключен</p><div id="totals"></div><div class="scroll" id="events"></div>
 <p>За каждую секунду Binance передаёт только крупнейшую ликвидацию по инструменту. Учитываем исполненную часть по средней цене. Фильтры применяются к 500 последним полученным событиям USDT. При новом запуске журнал очищается. Во время разрыва данные пропускаются.</p>
 <a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams">Документация Binance</a></section>
-</main><script src="perp-core.js"></script><script src="futures.js"></script></body></html>
+</main><script src="perp-core.js"></script><script src="scalp-core.js"></script><script src="pulse-core.js"></script><script src="combined-core.js"></script><script src="combined.js"></script><script src="futures.js"></script></body></html>

@@ -141,10 +141,7 @@ async function lastBar(s,plan,cost,allow,model,i,k){
   const delayed=el("delayed").checked,confirm=delayed?rows.pop():rows.at(-1),bar=rows.at(-1),[window,mult,pressure,mom,target]=plan
   if(rows.length<61||Date.now()-confirm[6]>60000||confirm[0]!==bar[0]+(delayed?60000:0)||![4,7,10].every(j=>Number.isFinite(+confirm[j]))||new Date(bar[6]).toISOString().slice(0,7)!=='2026-12'||
     rows.some((r,i)=>r[0]!==bar[0]-(rows.length-1-i)*60000||![1,2,3,4,7,10].every(j=>Number.isFinite(+r[j]))))continue
-  const prior=rows.slice(-21,-1).reduce((sum,r)=>sum+Number(r[7]),0)/20
-  const signal=prior>0&&bar[7]>=10000&&bar[7]>=mult*prior&&bar[10]>=pressure*bar[7]&&
-   +bar[4]>=rows.at(-6)[4]*(1+mom)&&+bar[4]>+rows.at(-16)[4]&&
-   +bar[4]>Math.max(...rows.slice(-1-window,-1).map(r=>+r[2]))
+  const {signal,prior}=breakout(rows,plan)
   const score=signal?model.predict([(bar[0]/1000-data.origin)/60+1,i,k,0,0,0,'',+(bar[7]/prior).toFixed(3),+(bar[10]/bar[7]).toFixed(4)]):null
   const hour=rows.slice(-61,-1)
   const span=Math.max(...hour.map(x=>+x[2]))-Math.min(...hour.map(x=>+x[3]))

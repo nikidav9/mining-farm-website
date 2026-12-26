@@ -27,6 +27,7 @@ jobs:
       - run: node scripts/check-scalp.cjs
       - run: node scripts/check-pulse.cjs
       - run: node scripts/check-perps.cjs
+      - run: node scripts/check-combined.cjs
       - uses: actions/cache/restore@v4
         continue-on-error: true
         with:
