@@ -1,0 +1,25 @@
+name: Public replay health checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/public_health.py'
+      - 'scripts/check_public_health.py'
+      - 'scripts/check-public-health.cjs'
+      - 'docs/public-health.js'
+      - 'docs/health.html'
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/public-health-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_public_health.py
+      - run: node --check docs/public-health.js
+      - run: node scripts/check-public-health.cjs

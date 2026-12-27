@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grok Bot · Состояние публичного симулятора</title><link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-size:16px}#shell{max-width:760px;padding-bottom:36px}a{color:var(--green);font-weight:600}#toolbar{justify-content:space-between}.card{margin-top:12px}.badge{display:inline-block;padding:8px 12px;border-radius:10px;font-weight:700}.badge.ok{background:#def2eb;color:#006047}.badge.bad{background:#ffebdb;color:#8c3900}.card p{font-size:15px}.component h2{font-size:18px}.action{max-width:180px}h1{line-height:1.2;font-size:28px}.component .badge{margin:12px 0 0}
+</style></head><body><main id="shell"><header id="toolbar"><a href="index.html">Grok Bot</a><span>Демо-режим</span></header>
+<h1>Состояние публичного симулятора</h1><p>Отчёт о последнем опубликованном запуске GitHub Actions. Он не подтверждает работу закрытого Docker-бота, личных виртуальных счетов или Telegram.</p>
+<section class="card" aria-live="polite"><h2 id="health-status" class="badge bad">Проверка отчёта…</h2><p id="health-time">Сформирован: —</p><a id="health-run" hidden>Открыть запуск GitHub</a><br><button class="action" id="health-refresh">Обновить</button></section>
+<div id="health-components"></div><section class="card"><h2>Как читать статус</h2><p>Каждый этап проверяется отдельно. Архивные снимки остаются доступными, но ошибка обновления не считается успехом. Если отчёт старше двух часов, он больше не подтверждает актуальную работу. Периодический запуск может задерживаться; это не постоянный сервер и не сигнал к сделке.</p></section>
+</main><script src="public-health.js"></script></body></html>
