@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T5 · Тренд и объём</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:990px}section{scroll-margin-top:72px}
+#hero{background:#143933;color:#ddf7f0;padding:20px;border-radius:18px;margin:16px 0}#hero strong{font-size:32px;display:block;color:#97f0ca;letter-spacing:-1px}
+#curve svg{height:145px;width:100%}#shell th{vertical-align:bottom}#shell .filters label{min-width:0}
+@media(max-width:540px){#shell td,#shell th{font-size:11px}#shell td{padding:10px 1px}#hero strong{font-size:27px}}
+</style><main id="shell">
+<div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="#test">Проверка</a><a href="#new">Новые данные</a><a href="t4.html">T4</a></div>
+<h1>T5 · Тренд и объём</h1>
+<p class="muted">100 USDT · изолированная маржа ×3 · только симуляция</p>
+<div id="hero">Отдельная проверка · январь 2025 — ноябрь 2026<strong id="headline">Загрузка…</strong><span id="caption"></span></div>
+<div class="notice">Без лучшей сделки проверочный результат отрицательный. Выборка мала. Реальная торговля отключена.</div>
+<section class="card" id="test"><h2>Как меняется результат</h2>
+<p>Для каждой колонки начальный капитал 100 USDT. Внутри периода нет пополнений. Цель — положительный итог после расходов без обязательной дневной прибыли.</p>
+<div id="summary"></div>
+<p>Подбор — 2023–2024. Проверка — 2025 и 11 месяцев 2026. Весь период — единый счёт с января 2023 по ноябрь 2026. Данные уже исследовались в T1–T4.</p>
+<div id="compare" class="notice"></div>
+<details><summary>Почему результаты не складываются</summary><p>На новом счёте капитал и максимум для расчёта просадки сбрасываются. У непрерывного счёта сохраняются позиции, накопленный результат и запас до лимитов. Это меняет объём, округление по биржевому шагу и число допустимых входов. При завершении исторического отрезка позиции закрываются с расходами.</p></details>
+</section>
+<section class="card"><div class="line"><h2>Журнал T5</h2></div>
+<div class="filters"><label>Период<select id="period"><option value="validation">Проверка · 2025–2026</option><option value="full">Весь период · 2023–2026</option><option value="training">Подбор · 2023–2024</option></select></label></div>
+<div id="curve"></div><p>Капитал после каждой закрытой сделки, USDT. Пунктир — 100 USDT. Просадка в таблице выше учитывает переоценку открытых позиций на каждой четырёхчасовой свече.</p>
+<div id="year"></div><details><summary>Все сделки · свечи UTC</summary><div id="log" class="scroll"></div></details></section>
+<section class="card" id="new"><h2>После фиксации правил</h2>
+<p id="dec"></p><p>Новый виртуальный счёт начинается 27 декабря 2026 в 08:00 UTC. Кнопка запрашивает публичные данные Binance и пересчитывает историю с этой даты до последней закрытой свечи. Никакие заявки не отправляются.</p>
+<button id="refresh" class="primary">Проверить новые свечи</button><div id="forward" class="notice" role="status">Нужны закрытые свечи после старта.</div><div class="scroll" id="newLog"></div>
+</section>
+<section class="card"><h2>Правила и ограничения</h2>
+<p>Только лонг. BTC и контракт выше своих средних за 180 свечей. Закрытие выше максимума предыдущих 60 свечей и в верхней четверти свечи. Оборот не менее 10 млн USDT за 4 часа и не менее 1,5 среднего за предыдущие 30 свечей. Оборот не гарантирует ликвидность в момент сделки.</p>
+<p>Вход на следующем открытии. Одна позиция, залог до 5% капитала. При плече ×3 это до 15 USDT на старте. BTC и ETH с минимумами 50 и 20 USDT при такой сумме недоступны. Расчётный риск на стопе до 0,5% без гэпов и финансирования. Стоп следует за минимумом 24 свечей и подтягивается у лимитов. Дневной предел 2%, остановка при просадке 5%. Фактический убыток может их превысить.</p>
+<p>Комиссия 0,05%, исполнение 0,05% за сторону, ставки финансирования Binance. В стресс-тесте проскальзывание увеличено с 0,02% до 0,04% за сторону. При этом меняются размеры и набор сделок. В модели поддерживающая маржа 1%, при касании порога сначала учитывается ликвидация. Шаг и минимумы из снимка 26.12.2026. Цены исполнения условны.</p>
+<details><summary>16 вариантов на этапе подбора</summary>
+<p>Окна пробоя и стопа в свечах, кратность оборота и направление. Из вариантов с 30 сделками и просадкой ниже 5% в обоих сценариях выбран максимальный из худших результатов — базовый, с двойным проскальзыванием и без лучшей сделки.</p><div id="grid" class="scroll"></div></details>
+<a href="t5-protocol.md">Протокол</a> · <a href="t5.json" download>Скачать журнал JSON</a> · <a href="https://github.com/nikidav9/mining-farm-website/blob/main/scripts/t5.py">Код</a></section>
+</main><script src="t5-core.js"></script><script src="t5.js"></script></html>
