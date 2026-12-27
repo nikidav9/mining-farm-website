@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T6 · Проверка дневной цели</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:990px}section{scroll-margin-top:72px}#hero{background:#143933;color:#effffc;padding:20px;border-radius:18px;margin-top:18px}#hero b{display:block;color:#98efd0;font-size:30px}
+#shell .filters label{min-width:115px}#shell input[type=range]{accent-color:#00765c;padding:0}
+.meter{height:11px;border-radius:9px;background:#e4edef;overflow:hidden;margin:6px 0 15px}.meter div{height:100%;background:#008569}
+@media(max-width:510px){#shell td,#shell th{font-size:11px}#hero b{font-size:24px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="#limit">Цель</a><a href="#sim">Стратегия</a><a href="t5.html">T5</a></div>
+<h1>100 USDT · проверка цели</h1>
+<p>7 контрактов Binance USDT · 01.01.2023 — 30.11.2026</p>
+<div id="hero">Дни с прибылью от 50 USDT в симуляции T6<b id="headline">Загрузка…</b>Один счёт без пополнений для каждого варианта. Реальная торговля отключена.</div>
+<section class="card" id="limit"><h2>Хватало ли движения цены?</h2>
+<p>Пусть каждый день начинается со 100 USDT. Выбираем лучшую монету и цены задним числом. Залог до 5% баланса, плечо ×5. На одну позицию приходится до 25% капитала. Стопов, комиссий, проскальзывания, округления и финансирования нет.</p>
+<div class="filters"><label>Цель за день, USDT<input id="target" type="number" min="0.01" max="100" value="50" step="any"></label><button id="reset">Вернуть 50</button></div>
+<div id="ceiling"></div>
+<div class="notice">Число дней, когда верхняя граница достигает цели, может сильно завышать возможности. Внутри свечи предполагается выгодный порядок экстремумов. Это не частота выигрышных сделок.</div>
+<details><summary>Что произошло 10 октября 2025 года</summary><div id="audit"></div><p>Это единственная дата, где первоначальная оценка для шести сделок превысила 50 USDT. Для неё проверили последовательность движения всех семи контрактов по минутам. Для остальных дат сохранили завышенную границу. Для 24 сделок дополнительно проверили по минутам все четыре даты с первоначальной оценкой от 50 USDT.</p></details></section>
+<section class="card" id="sim"><h2>Торговля по закрытым свечам</h2>
+<p>Стратегия T6 ищет возврат в диапазон после ложного пробоя. Решение принимается до начала следующей свечи. Непрерывный баланс, максимум одна позиция. Просадка измеряется по закрытым сделкам.</p>
+<div id="comparison"></div>
+<div class="filters"><label>Разбор сделок<select id="windowSize"><option>4 часа · до 6 в день</option><option>1 час · до 24 в день</option></select></label></div>
+<div id="account"></div>
+<details><summary>Журнал · время входа UTC</summary><div class="scroll" id="trades"></div></details>
+<details><summary>47 отдельных стартов</summary><p>Первого числа каждого месяца моделируется новый счёт со 100 USDT. Внутри месяца пополнений нет. Эти результаты не складываются.</p><div class="scroll" id="months"></div></details></section>
+<section class="card"><h2>Правила и данные</h2><p>BTC, ETH, SOL, BNB, XRP, ADA и DOGE. Сигнал требует выхода за границы предыдущих шести свечей и возвращения внутрь. Оборот от 10 млн USDT и от 1,5 среднего за 30 свечей. Приоритет у большего всплеска оборота. На часовом интервале длительность окон вчетверо короче.</p>
+<p>Стоп 2% движения цены. Комиссия и издержки исполнения по 0,05% каждая за сторону. Вход и выход внутри одной свечи, без переноса через момент выплаты финансирования. Расчётный риск до 0,5% капитала на сделку. Учитываются бюджет потерь 2% за сутки и предел просадки 5%. При нехватке резерва заявка может не пройти минимальный объём биржи.</p>
+<p>Модель не учитывает задержки и очередь заявок. Данные уже использовались в других исследованиях. Настройки демосчёта не менялись.</p>
+<a href="t6-protocol.md">Протокол</a> · <a href="t6.json" download>4 часа JSON</a> · <a href="t6-hour.json" download>1 час JSON</a> · <a href="https://github.com/nikidav9/mining-farm-website/blob/main/scripts/t6.py">Код</a></section>
+</main><script src="t6.js"></script></html>

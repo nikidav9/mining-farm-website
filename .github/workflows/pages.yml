@@ -68,6 +68,7 @@ jobs:
       - run: python3 scripts/check_trend.py
       - run: python3 scripts/check_t3.py
       - run: python3 scripts/check_t4.py
+      - run: python3 scripts/check_t6.py
       - run: node scripts/check_t5.cjs
       - name: Update T1 paper observations
         continue-on-error: true
