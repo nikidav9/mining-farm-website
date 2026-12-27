@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+const {assess}=require("../docs/public-health.js");
+const t=1800000000;
+const good={schema:1,scope:"public_replay_only",generated_at:t,status:"current",components:["market","trend","radar"].map(name=>({name,outcome:"success",status:"current",data_at:t-10,bar_end:null}))};
+assert.equal(assess(good,t).level,"ok");
+assert.equal(assess(good,t+7201).level,"bad");
+assert.equal(assess(null,t).level,"bad");
+assert.equal(assess({...good,components:[null, ...good.components.slice(1)]},t).level,"bad");
+assert.equal(assess({...good,scope:"private"},t).level,"bad");
+assert.equal(assess({...good,generated_at:t+61},t).level,"bad");
+assert.equal(assess({...good,components:good.components.slice(1)},t).level,"bad");
+assert.equal(assess({...good,components:good.components.map((c,i)=>i?c:{...c,outcome:"failure",status:"unconfirmed"})},t).level,"bad");
+assert.equal(assess({...good,components:good.components.map((c,i)=>i?c:{...c,outcome:"failure"})},t).level,"bad");
+assert.equal(assess({...good,components:good.components.map((c,i)=>i?c:{...c,data_at:t-601})},t).level,"bad");
+console.log("Public health UI tests passed");
