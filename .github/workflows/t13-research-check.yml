@@ -1,0 +1,26 @@
+name: T13 research evidence checks
+on:
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'scripts/**'
+      - 'docs/t13*.json'
+      - '.github/workflows/t13-research-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: t13-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -B scripts/check_t13_research.py

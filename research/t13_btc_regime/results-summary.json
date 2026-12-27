@@ -1,0 +1,2641 @@
+{
+  "sources": {
+    "2022": {
+      "sha256": "25541ae3711847e1b06aac0d51edcf77b0c081a53d9353f9b3abd7bf7a1ee4a5",
+      "mark_open_proxy": {
+        "ETH": 1080,
+        "SOL": 1155,
+        "DOGE": 1080
+      },
+      "assets": [
+        "ETH",
+        "SOL",
+        "DOGE"
+      ]
+    },
+    "2023": {
+      "sha256": "4e7b02439df645d2ab2d20f4de5cafb4e3f32a3cc6b6b227a9068602d5957a77",
+      "mark_open_proxy": {
+        "ETH": 910,
+        "SOL": 910,
+        "DOGE": 910
+      },
+      "assets": [
+        "ETH",
+        "SOL",
+        "DOGE"
+      ]
+    },
+    "2026a": {
+      "sha256": "c52ab67d5bc4d5e8aeec5532811a75b2f998d931e2cbc53b97220cc56be350d6",
+      "mark_open_proxy": {},
+      "assets": [
+        "ETH",
+        "SOL",
+        "DOGE"
+      ]
+    },
+    "2026b": {
+      "sha256": "4cfac392a14da386a7072595c1875b2a046005aa2a501f958e9fc8be36cc6952",
+      "mark_open_proxy": {},
+      "assets": [
+        "ETH",
+        "SOL",
+        "DOGE"
+      ]
+    },
+    "2026c": {
+      "sha256": "aba26315020b9434d61bcbdd4c8366085c33d3117e9eaab187387d29a0e23f0f",
+      "mark_open_proxy": {},
+      "assets": [
+        "ETH",
+        "SOL",
+        "DOGE"
+      ]
+    }
+  },
+  "years": {
+    "2022": {
+      "windows": [
+        {
+          "start": "2022-01-01T00:00:00+00:00",
+          "end": "2022-01-31T00:00:00+00:00",
+          "candidate_count": 9,
+          "regime_count": {
+            "orderly_cooling": 3,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.49228200000000394,
+              "fees": 0.150341811,
+              "slip": 0.150341811,
+              "funding": 0.0021312913671,
+              "net": -0.7950969133671041,
+              "count": 7,
+              "dd": 0.016238666487844333,
+              "best": 0.842449999999999,
+              "wins": 2,
+              "counts": {
+                "time": 3,
+                "stop": 4
+              }
+            },
+            "base_stress": {
+              "gross": -0.49228200000000394,
+              "fees": 0.150341811,
+              "slip": 0.300683622,
+              "funding": 0.0021312913671,
+              "net": -0.945438724367104,
+              "count": 7,
+              "dd": 0.017523223390768505,
+              "best": 0.8212749999999991,
+              "wins": 2,
+              "counts": {
+                "time": 3,
+                "stop": 4
+              }
+            },
+            "gate_normal": {
+              "gross": -0.8560520000000011,
+              "fees": 0.043230626,
+              "slip": 0.043230626,
+              "funding": 0.0,
+              "net": -0.942513252000001,
+              "count": 2,
+              "dd": 0.009425132520000101,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 2
+              }
+            },
+            "gate_stress": {
+              "gross": -0.8560520000000011,
+              "fees": 0.043230626,
+              "slip": 0.086461252,
+              "funding": 0.0,
+              "net": -0.9857438780000011,
+              "count": 2,
+              "dd": 0.009857438780000116,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 2
+              }
+            }
+          }
+        },
+        {
+          "start": "2022-01-31T00:00:00+00:00",
+          "end": "2022-03-02T00:00:00+00:00",
+          "candidate_count": 8,
+          "regime_count": {
+            "orderly_cooling": 1,
+            "orderly_accelerating": 1,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 6
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.38548120000000335,
+              "fees": 0.1494854994,
+              "slip": 0.1494854994,
+              "funding": 0.01601311427596842,
+              "net": -0.7004653130759718,
+              "count": 7,
+              "dd": 0.017190603499576573,
+              "best": 0.7203305999999997,
+              "wins": 3,
+              "counts": {
+                "time": 4,
+                "stop": 3
+              }
+            },
+            "base_stress": {
+              "gross": -0.38548120000000335,
+              "fees": 0.1494854994,
+              "slip": 0.2989709988,
+              "funding": 0.01601311427596842,
+              "net": -0.8499508124759719,
+              "count": 7,
+              "dd": 0.018046564496805972,
+              "best": 0.6987958999999997,
+              "wins": 3,
+              "counts": {
+                "time": 4,
+                "stop": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0.18000000000000116,
+              "fees": 0.021166,
+              "slip": 0.021166,
+              "funding": 0.00144887136408522,
+              "net": 0.13621912863591595,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.13621912863591595,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            },
+            "gate_stress": {
+              "gross": 0.18000000000000116,
+              "fees": 0.021166,
+              "slip": 0.042332,
+              "funding": 0.00144887136408522,
+              "net": 0.11505312863591594,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.11505312863591594,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2022-03-02T00:00:00+00:00",
+          "end": "2022-04-01T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 13
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.01780719999999704,
+              "fees": 0.1520062856,
+              "slip": 0.1520062856,
+              "funding": 0.004342697127962,
+              "net": -0.29054806832796487,
+              "count": 7,
+              "dd": 0.009807512264835339,
+              "best": 0.4283496999999994,
+              "wins": 2,
+              "counts": {
+                "time": 5,
+                "stop": 2
+              }
+            },
+            "base_stress": {
+              "gross": 0.01780719999999704,
+              "fees": 0.1520062856,
+              "slip": 0.3040125712,
+              "funding": 0.004342697127962,
+              "net": -0.4425543539279649,
+              "count": 7,
+              "dd": 0.010458641376418498,
+              "best": 0.40677454999999935,
+              "wins": 2,
+              "counts": {
+                "time": 5,
+                "stop": 2
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-04-01T00:00:00+00:00",
+          "end": "2022-05-01T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -1.3338080000000043,
+              "fees": 0.106648236,
+              "slip": 0.106648236,
+              "funding": 0.0,
+              "net": -1.5471044720000042,
+              "count": 5,
+              "dd": 0.01547104472000016,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 3,
+                "time": 2
+              }
+            },
+            "base_stress": {
+              "gross": -1.3338080000000043,
+              "fees": 0.106648236,
+              "slip": 0.213296472,
+              "funding": 0.0,
+              "net": -1.6537527080000043,
+              "count": 5,
+              "dd": 0.016537527080000114,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 3,
+                "time": 2
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-05-01T00:00:00+00:00",
+          "end": "2022-05-31T00:00:00+00:00",
+          "candidate_count": 8,
+          "regime_count": {
+            "orderly_cooling": 1,
+            "orderly_accelerating": 4,
+            "noisy_cooling": 1,
+            "noisy_accelerating": 2
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.8184414000000027,
+              "fees": 0.1277654587,
+              "slip": 0.1277654587,
+              "funding": 0.006296483738160338,
+              "net": -1.080268801138163,
+              "count": 6,
+              "dd": 0.012651091400609604,
+              "best": 0.2191646035479968,
+              "wins": 2,
+              "counts": {
+                "time": 3,
+                "stop": 3
+              }
+            },
+            "base_stress": {
+              "gross": -0.8168396000000027,
+              "fees": 0.1276845678,
+              "slip": 0.2553691356,
+              "funding": 0.006296483738160338,
+              "net": -1.2061897871381628,
+              "count": 6,
+              "dd": 0.01349374524637359,
+              "best": 0.1976830885479968,
+              "wins": 2,
+              "counts": {
+                "time": 3,
+                "stop": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0.011269999999997709,
+              "fees": 0.020583955,
+              "slip": 0.020583955,
+              "funding": 0.0020579598238640003,
+              "net": -0.03195586982386629,
+              "count": 1,
+              "dd": 0.00031955869823863114,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1
+              }
+            },
+            "gate_stress": {
+              "gross": 0.011269999999997709,
+              "fees": 0.020583955,
+              "slip": 0.04116791,
+              "funding": 0.0020579598238640003,
+              "net": -0.052539824823866293,
+              "count": 1,
+              "dd": 0.0005253982482387176,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2022-05-31T00:00:00+00:00",
+          "end": "2022-06-30T00:00:00+00:00",
+          "candidate_count": 11,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 2,
+            "noisy_cooling": 3,
+            "noisy_accelerating": 6
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -1.424878400000002,
+              "fees": 0.2156534926,
+              "slip": 0.2156534926,
+              "funding": 0.010019604617955438,
+              "net": -1.8662049898179576,
+              "count": 10,
+              "dd": 0.025072939854680065,
+              "best": 0.5470789999999985,
+              "wins": 3,
+              "counts": {
+                "time": 5,
+                "stop": 5
+              }
+            },
+            "base_stress": {
+              "gross": -1.423378400000002,
+              "fees": 0.2155777426,
+              "slip": 0.4311554852,
+              "funding": 0.010019604617955438,
+              "net": -2.0801312324179575,
+              "count": 10,
+              "dd": 0.026564535757705343,
+              "best": 0.5255184999999986,
+              "wins": 2,
+              "counts": {
+                "time": 5,
+                "stop": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-06-30T00:00:00+00:00",
+          "end": "2022-07-30T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 2,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.10297040000000225,
+              "fees": 0.1083190948,
+              "slip": 0.1083190948,
+              "funding": 0.0062170745883,
+              "net": -0.11988486418829775,
+              "count": 5,
+              "dd": 0.004838419796342919,
+              "best": 0.4070574000000008,
+              "wins": 2,
+              "counts": {
+                "stop": 1,
+                "time": 4
+              }
+            },
+            "base_stress": {
+              "gross": 0.10297040000000225,
+              "fees": 0.1083190948,
+              "slip": 0.2166381896,
+              "funding": 0.0062170745883,
+              "net": -0.22820395898829773,
+              "count": 5,
+              "dd": 0.005058554144342975,
+              "best": 0.38540610000000075,
+              "wins": 2,
+              "counts": {
+                "stop": 1,
+                "time": 4
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-07-30T00:00:00+00:00",
+          "end": "2022-08-29T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 1.9565699999999975,
+              "fees": 0.109424465,
+              "slip": 0.109424465,
+              "funding": 0.0,
+              "net": 1.7377210699999972,
+              "count": 5,
+              "dd": 0.0006270715214045097,
+              "best": 0.7674381000000006,
+              "wins": 4,
+              "counts": {
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": 1.9565699999999975,
+              "fees": 0.109424465,
+              "slip": 0.21884893,
+              "funding": 0.0,
+              "net": 1.6282966049999974,
+              "count": 5,
+              "dd": 0.0008467759772028405,
+              "best": 0.7458071500000006,
+              "wins": 4,
+              "counts": {
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-08-29T00:00:00+00:00",
+          "end": "2022-09-28T00:00:00+00:00",
+          "candidate_count": 12,
+          "regime_count": {
+            "orderly_cooling": 1,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 7
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.7355599999999949,
+              "fees": 0.15233614,
+              "slip": 0.15233614,
+              "funding": 0.002466112549123784,
+              "net": 0.42842160745087104,
+              "count": 7,
+              "dd": 0.007361263759381398,
+              "best": 0.8502128743350018,
+              "wins": 3,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": 0.7426499999999949,
+              "fees": 0.151978095,
+              "slip": 0.30395619,
+              "funding": 0.002466112549123784,
+              "net": 0.28424960245087116,
+              "count": 7,
+              "dd": 0.008155603370413433,
+              "best": 0.8279120743350018,
+              "wins": 3,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": -0.09100000000000037,
+              "fees": 0.021794500000000005,
+              "slip": 0.021794500000000005,
+              "funding": 0.0,
+              "net": -0.13458900000000038,
+              "count": 1,
+              "dd": 0.0013458900000000718,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1
+              }
+            },
+            "gate_stress": {
+              "gross": -0.09100000000000037,
+              "fees": 0.021794500000000005,
+              "slip": 0.04358900000000001,
+              "funding": 0.0,
+              "net": -0.1563835000000004,
+              "count": 1,
+              "dd": 0.0015638350000000134,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2022-09-28T00:00:00+00:00",
+          "end": "2022-10-28T00:00:00+00:00",
+          "candidate_count": 10,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 7,
+            "noisy_accelerating": 3
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -1.8046055999999941,
+              "fees": 0.19307381720000003,
+              "slip": 0.19307381720000003,
+              "funding": 0.0021609808750000003,
+              "net": -2.1929142152749943,
+              "count": 9,
+              "dd": 0.02192914215274966,
+              "best": 0.26481750000000137,
+              "wins": 1,
+              "counts": {
+                "stop": 4,
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": -1.8029259999999943,
+              "fees": 0.19293683700000003,
+              "slip": 0.38587367400000006,
+              "funding": 0.0021531795000000005,
+              "net": -2.383889690499994,
+              "count": 9,
+              "dd": 0.023838896904999962,
+              "best": 0.24312625000000138,
+              "wins": 1,
+              "counts": {
+                "stop": 4,
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-10-28T00:00:00+00:00",
+          "end": "2022-11-27T00:00:00+00:00",
+          "candidate_count": 10,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 4
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 8.118579999999996,
+              "fees": 0.16394530000000002,
+              "slip": 0.16394530000000002,
+              "funding": 0.00696484820064654,
+              "net": 7.7837245517993505,
+              "count": 7,
+              "dd": 0.001915752851012864,
+              "best": 6.401751849999999,
+              "wins": 6,
+              "counts": {
+                "time": 7
+              }
+            },
+            "base_stress": {
+              "gross": 8.118579999999996,
+              "fees": 0.16394530000000002,
+              "slip": 0.32789060000000003,
+              "funding": 0.00696484820064654,
+              "net": 7.61977925179935,
+              "count": 7,
+              "dd": 0.002137552947693133,
+              "best": 6.376552774999999,
+              "wins": 5,
+              "counts": {
+                "time": 7
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2022-11-27T00:00:00+00:00",
+          "end": "2022-12-27T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 1,
+            "noisy_cooling": 3,
+            "noisy_accelerating": 2
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.82521,
+              "fees": 0.085020495,
+              "slip": 0.085020495,
+              "funding": 0.0,
+              "net": -0.9952509900000001,
+              "count": 4,
+              "dd": 0.00995250989999985,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 1,
+                "time": 3
+              }
+            },
+            "base_stress": {
+              "gross": -0.82521,
+              "fees": 0.085020495,
+              "slip": 0.17004099,
+              "funding": 0.0,
+              "net": -1.080271485,
+              "count": 4,
+              "dd": 0.01080271484999995,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "stop": 1,
+                "time": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        }
+      ],
+      "totals": {
+        "base_normal": {
+          "net": 0.36212860205976116,
+          "gross": 3.8467809999999774,
+          "fees": 1.7140200953,
+          "slip": 1.7140200953,
+          "funding": 0.05661220734021652,
+          "count": 79,
+          "wins": 28,
+          "dd": 0.025072939854680065,
+          "best": 6.401751849999999,
+          "positive_windows": 3,
+          "net_minus_best": -6.039623247940238
+        },
+        "base_stress": {
+          "net": -1.3380572935652388,
+          "gross": 3.8586523999999773,
+          "fees": 1.7133684292,
+          "slip": 3.4267368584,
+          "funding": 0.05660440596521652,
+          "count": 79,
+          "wins": 26,
+          "dd": 0.026564535757705343,
+          "best": 6.376552774999999,
+          "positive_windows": 3,
+          "net_minus_best": -7.7146100685652375
+        },
+        "gate_normal": {
+          "net": -0.9728389931879518,
+          "gross": -0.7557820000000026,
+          "fees": 0.10677508100000001,
+          "slip": 0.10677508100000001,
+          "funding": 0.0035068311879492206,
+          "count": 5,
+          "wins": 1,
+          "dd": 0.009425132520000101,
+          "best": 0.13621912863591595,
+          "positive_windows": 1,
+          "net_minus_best": -1.1090581218238678
+        },
+        "gate_stress": {
+          "net": -1.0796140741879519,
+          "gross": -0.7557820000000026,
+          "fees": 0.10677508100000001,
+          "slip": 0.21355016200000002,
+          "funding": 0.0035068311879492206,
+          "count": 5,
+          "wins": 1,
+          "dd": 0.009857438780000116,
+          "best": 0.11505312863591594,
+          "positive_windows": 1,
+          "net_minus_best": -1.1946672028238678
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 5,
+            "net": -0.9728389931879518,
+            "gross": -0.7557820000000026,
+            "wins": 1
+          },
+          "orderly_accelerating": {
+            "count": 7,
+            "net": -1.9381728995485945,
+            "gross": -1.6314295999999981,
+            "wins": 2
+          },
+          "noisy_cooling": {
+            "count": 36,
+            "net": 5.217686186543271,
+            "gross": 6.80058419999999,
+            "wins": 14
+          },
+          "noisy_accelerating": {
+            "count": 31,
+            "net": -1.9445456917469632,
+            "gross": -0.5665916000000111,
+            "wins": 11
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 5,
+            "net": -1.0796140741879519,
+            "gross": -0.7557820000000026,
+            "wins": 1
+          },
+          "orderly_accelerating": {
+            "count": 7,
+            "net": -2.0863971023485948,
+            "gross": -1.6314295999999981,
+            "wins": 1
+          },
+          "noisy_cooling": {
+            "count": 36,
+            "net": 4.436432334618271,
+            "gross": 6.80226379999999,
+            "wins": 13
+          },
+          "noisy_accelerating": {
+            "count": 31,
+            "net": -2.6084784516469632,
+            "gross": -0.5563998000000111,
+            "wins": 11
+          }
+        }
+      },
+      "eligible": false
+    },
+    "2023": {
+      "windows": [
+        {
+          "start": "2023-01-01T00:00:00+00:00",
+          "end": "2023-01-31T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 6,
+            "noisy_cooling": 7,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.8750120000000031,
+              "fees": 0.195542344,
+              "slip": 0.195542344,
+              "funding": 0.011146671350000002,
+              "net": 0.47278064065000297,
+              "count": 9,
+              "dd": 0.007892344366308146,
+              "best": 0.6864225999999994,
+              "wins": 5,
+              "counts": {
+                "time": 7,
+                "stop": 2
+              }
+            },
+            "base_stress": {
+              "gross": 0.8802300000000032,
+              "fees": 0.195284053,
+              "slip": 0.390568106,
+              "funding": 0.01101553404,
+              "net": 0.2833623069600031,
+              "count": 9,
+              "dd": 0.008498023536271493,
+              "best": 0.6641338999999995,
+              "wins": 5,
+              "counts": {
+                "time": 7,
+                "stop": 2
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-01-31T00:00:00+00:00",
+          "end": "2023-03-02T00:00:00+00:00",
+          "candidate_count": 10,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 4,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 6
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.040108000000000275,
+              "fees": 0.153318426,
+              "slip": 0.153318426,
+              "funding": 0.006533444514921001,
+              "net": -0.3532782965149213,
+              "count": 7,
+              "dd": 0.008887223706693037,
+              "best": 0.20982408711114037,
+              "wins": 5,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": -0.040108000000000275,
+              "fees": 0.153318426,
+              "slip": 0.306636852,
+              "funding": 0.006533444514921001,
+              "net": -0.5065967225149213,
+              "count": 7,
+              "dd": 0.00933488936432103,
+              "best": 0.18793401711114038,
+              "wins": 3,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-03-02T00:00:00+00:00",
+          "end": "2023-04-01T00:00:00+00:00",
+          "candidate_count": 11,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 11
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.4534431999999965,
+              "fees": 0.1743052216,
+              "slip": 0.1743052216,
+              "funding": 0.0059994411848,
+              "net": 0.09883331561519654,
+              "count": 8,
+              "dd": 0.0059077208891349375,
+              "best": 0.31233903999999874,
+              "wins": 5,
+              "counts": {
+                "time": 7,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": 0.4526331999999965,
+              "fees": 0.17423278660000002,
+              "slip": 0.34846557320000004,
+              "funding": 0.0059994411848,
+              "net": -0.0760646009848035,
+              "count": 8,
+              "dd": 0.006341280765650548,
+              "best": 0.29066855999999874,
+              "wins": 4,
+              "counts": {
+                "time": 7,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-04-01T00:00:00+00:00",
+          "end": "2023-05-01T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 1,
+            "orderly_accelerating": 4,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 2
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 1.3708754000000025,
+              "fees": 0.1755898777,
+              "slip": 0.1755898777,
+              "funding": 0.006305600967,
+              "net": 1.0133900436330028,
+              "count": 8,
+              "dd": 0.011179577131807839,
+              "best": 1.0171863900000007,
+              "wins": 4,
+              "counts": {
+                "time": 6,
+                "stop": 2
+              }
+            },
+            "base_stress": {
+              "gross": 1.3708754000000025,
+              "fees": 0.1755898777,
+              "slip": 0.3511797554,
+              "funding": 0.006305600967,
+              "net": 0.8378001659330027,
+              "count": 8,
+              "dd": 0.011835675139620805,
+              "best": 0.9946445850000005,
+              "wins": 4,
+              "counts": {
+                "time": 6,
+                "stop": 2
+              }
+            },
+            "gate_normal": {
+              "gross": 0.16148000000000068,
+              "fees": 0.022045979999999996,
+              "slip": 0.022045979999999996,
+              "funding": 0.0021965747578719997,
+              "net": 0.1151914652421287,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.1151914652421287,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            },
+            "gate_stress": {
+              "gross": 0.16148000000000068,
+              "fees": 0.022045979999999996,
+              "slip": 0.04409195999999999,
+              "funding": 0.0021965747578719997,
+              "net": 0.0931454852421287,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.0931454852421287,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2023-05-01T00:00:00+00:00",
+          "end": "2023-05-31T00:00:00+00:00",
+          "candidate_count": 15,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 12,
+            "noisy_accelerating": 3
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.12327999999999821,
+              "fees": 0.21531723,
+              "slip": 0.21531723,
+              "funding": 0.0068781317557960004,
+              "net": -0.31423259175579776,
+              "count": 10,
+              "dd": 0.006776978277557966,
+              "best": 0.36150441599999944,
+              "wins": 3,
+              "counts": {
+                "time": 9,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": 0.12474419999999824,
+              "fees": 0.2152432879,
+              "slip": 0.4304865758,
+              "funding": 0.0068781317557960004,
+              "net": -0.5278637954557976,
+              "count": 10,
+              "dd": 0.008673701314557913,
+              "best": 0.33950633599999946,
+              "wins": 3,
+              "counts": {
+                "time": 9,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-05-31T00:00:00+00:00",
+          "end": "2023-06-30T00:00:00+00:00",
+          "candidate_count": 10,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 6
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 2.1684099999999975,
+              "fees": 0.152347575,
+              "slip": 0.152347575,
+              "funding": 0.0025296706,
+              "net": 1.8611851793999974,
+              "count": 7,
+              "dd": 0.0002931331484652411,
+              "best": 1.3498821000000003,
+              "wins": 6,
+              "counts": {
+                "time": 7
+              }
+            },
+            "base_stress": {
+              "gross": 2.1684099999999975,
+              "fees": 0.152347575,
+              "slip": 0.30469515,
+              "funding": 0.0025296706,
+              "net": 1.7088376043999975,
+              "count": 7,
+              "dd": 0.0005129093096734039,
+              "best": 1.3286731500000004,
+              "wins": 6,
+              "counts": {
+                "time": 7
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-06-30T00:00:00+00:00",
+          "end": "2023-07-30T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 5,
+            "orderly_accelerating": 1,
+            "noisy_cooling": 2,
+            "noisy_accelerating": 5
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.7947083999999968,
+              "fees": 0.1517921798,
+              "slip": 0.1517921798,
+              "funding": 0.0021979660914899996,
+              "net": -1.1004907256914869,
+              "count": 7,
+              "dd": 0.011519275201315349,
+              "best": 0.12635523000000085,
+              "wins": 3,
+              "counts": {
+                "time": 5,
+                "stop": 2
+              }
+            },
+            "base_stress": {
+              "gross": -0.7931863999999968,
+              "fees": 0.1517153188,
+              "slip": 0.3034306376,
+              "funding": 0.0021979660914899996,
+              "net": -1.2505303224914868,
+              "count": 7,
+              "dd": 0.012801594082662904,
+              "best": 0.10446784500000086,
+              "wins": 3,
+              "counts": {
+                "time": 5,
+                "stop": 2
+              }
+            },
+            "gate_normal": {
+              "gross": 0.3424399999999974,
+              "fees": 0.06610822,
+              "slip": 0.06610822,
+              "funding": 0.0,
+              "net": 0.21022355999999737,
+              "count": 3,
+              "dd": 0.0,
+              "best": 0.12753612000000086,
+              "wins": 3,
+              "counts": {
+                "time": 3
+              }
+            },
+            "gate_stress": {
+              "gross": 0.3424399999999974,
+              "fees": 0.06610822,
+              "slip": 0.13221644,
+              "funding": 0.0,
+              "net": 0.14411533999999737,
+              "count": 3,
+              "dd": 0.0,
+              "best": 0.10544418000000087,
+              "wins": 3,
+              "counts": {
+                "time": 3
+              }
+            }
+          }
+        },
+        {
+          "start": "2023-07-30T00:00:00+00:00",
+          "end": "2023-08-29T00:00:00+00:00",
+          "candidate_count": 5,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 3,
+            "noisy_cooling": 2,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.30383999999999817,
+              "fees": 0.06573042000000001,
+              "slip": 0.06573042000000001,
+              "funding": 0.0020319435679104,
+              "net": 0.17034721643208778,
+              "count": 3,
+              "dd": 0.0,
+              "best": 0.13110185999999913,
+              "wins": 3,
+              "counts": {
+                "time": 3
+              }
+            },
+            "base_stress": {
+              "gross": 0.30383999999999817,
+              "fees": 0.06573042000000001,
+              "slip": 0.13146084000000002,
+              "funding": 0.0020319435679104,
+              "net": 0.10461679643208777,
+              "count": 3,
+              "dd": 0.00018974969178142675,
+              "best": 0.1092027899999991,
+              "wins": 2,
+              "counts": {
+                "time": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-08-29T00:00:00+00:00",
+          "end": "2023-09-28T00:00:00+00:00",
+          "candidate_count": 8,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 3,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 5
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.13559000000000396,
+              "fees": 0.107678035,
+              "slip": 0.107678035,
+              "funding": 0.00117435311992908,
+              "net": -0.08094042311992511,
+              "count": 5,
+              "dd": 0.003278477099454502,
+              "best": 0.24231136930157154,
+              "wins": 2,
+              "counts": {
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": 0.13581000000000396,
+              "fees": 0.107617365,
+              "slip": 0.21523473,
+              "funding": 0.00117435311992908,
+              "net": -0.18821644811992516,
+              "count": 5,
+              "dd": 0.0037001034803860744,
+              "best": 0.22093696430157153,
+              "wins": 1,
+              "counts": {
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-09-28T00:00:00+00:00",
+          "end": "2023-10-28T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 2,
+            "orderly_accelerating": 3,
+            "noisy_cooling": 8,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.5825011999999931,
+              "fees": 0.2181479094,
+              "slip": 0.2181479094,
+              "funding": 0.006310866930727851,
+              "net": 0.1398945142692652,
+              "count": 10,
+              "dd": 0.005661523588000095,
+              "best": 0.7722287999999982,
+              "wins": 3,
+              "counts": {
+                "time": 9,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": 0.5805411999999931,
+              "fees": 0.2179459094,
+              "slip": 0.4358918188,
+              "funding": 0.006304614930727851,
+              "net": -0.07960114313073477,
+              "count": 10,
+              "dd": 0.006335341433476027,
+              "best": 0.7477946219999981,
+              "wins": 2,
+              "counts": {
+                "time": 9,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0.8213399999999982,
+              "fees": 0.02235519,
+              "slip": 0.02235519,
+              "funding": 0.0021944520000000004,
+              "net": 0.7744351679999982,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.7744351679999982,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            },
+            "gate_stress": {
+              "gross": 0.8213399999999982,
+              "fees": 0.02235519,
+              "slip": 0.04471038,
+              "funding": 0.0021944520000000004,
+              "net": 0.7520799779999982,
+              "count": 1,
+              "dd": 0.0,
+              "best": 0.7520799779999982,
+              "wins": 1,
+              "counts": {
+                "time": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2023-10-28T00:00:00+00:00",
+          "end": "2023-11-27T00:00:00+00:00",
+          "candidate_count": 8,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 8,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.6962878000000015,
+              "fees": 0.1086637039,
+              "slip": 0.1086637039,
+              "funding": 0.014452432733749805,
+              "net": 0.46450795946625156,
+              "count": 5,
+              "dd": 0.00827041006695739,
+              "best": 1.2915489661619999,
+              "wins": 2,
+              "counts": {
+                "stop": 2,
+                "time": 3
+              }
+            },
+            "base_stress": {
+              "gross": 0.6962878000000015,
+              "fees": 0.1086637039,
+              "slip": 0.2173274078,
+              "funding": 0.014452432733749805,
+              "net": 0.3558442555662516,
+              "count": 5,
+              "dd": 0.00913651770595747,
+              "best": 1.2694960261619999,
+              "wins": 2,
+              "counts": {
+                "stop": 2,
+                "time": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2023-11-27T00:00:00+00:00",
+          "end": "2023-12-27T00:00:00+00:00",
+          "candidate_count": 11,
+          "regime_count": {
+            "orderly_cooling": 3,
+            "orderly_accelerating": 4,
+            "noisy_cooling": 2,
+            "noisy_accelerating": 2
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.7650628000000023,
+              "fees": 0.1493127814,
+              "slip": 0.1493127814,
+              "funding": 0.004780417638420001,
+              "net": 0.46165681956158233,
+              "count": 7,
+              "dd": 0.006382187327490851,
+              "best": 0.403956000000001,
+              "wins": 5,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": 0.7650628000000023,
+              "fees": 0.1493127814,
+              "slip": 0.2986255628,
+              "funding": 0.004780417638420001,
+              "net": 0.31234403816158235,
+              "count": 7,
+              "dd": 0.006802334620432782,
+              "best": 0.381654000000001,
+              "wins": 5,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0.7052800000000019,
+              "fees": 0.044122549999999996,
+              "slip": 0.044122549999999996,
+              "funding": 0.0,
+              "net": 0.6170349000000019,
+              "count": 2,
+              "dd": 0.0,
+              "best": 0.40235300000000096,
+              "wins": 2,
+              "counts": {
+                "time": 2
+              }
+            },
+            "gate_stress": {
+              "gross": 0.7052800000000019,
+              "fees": 0.044122549999999996,
+              "slip": 0.08824509999999999,
+              "funding": 0.0,
+              "net": 0.5729123500000018,
+              "count": 2,
+              "dd": 0.0,
+              "best": 0.38013950000000096,
+              "wins": 2,
+              "counts": {
+                "time": 2
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "base_normal": {
+          "net": 2.8336536519452555,
+          "gross": 6.639486,
+          "fees": 1.8677457038,
+          "slip": 1.8677457038,
+          "funding": 0.07034094045474414,
+          "count": 86,
+          "wins": 46,
+          "dd": 0.011519275201315349,
+          "best": 1.3498821000000003,
+          "positive_windows": 8,
+          "net_minus_best": 1.4837715519452552
+        },
+        "base_stress": {
+          "net": 0.9739321347552559,
+          "gross": 6.6451402,
+          "fees": 1.8670015047000001,
+          "slip": 3.7340030094000003,
+          "funding": 0.07020355114474414,
+          "count": 86,
+          "wins": 40,
+          "dd": 0.012801594082662904,
+          "best": 1.3286731500000004,
+          "positive_windows": 6,
+          "net_minus_best": -0.35474101524474455
+        },
+        "gate_normal": {
+          "net": 1.7168850932421262,
+          "gross": 2.030539999999998,
+          "fees": 0.15463194,
+          "slip": 0.15463194,
+          "funding": 0.0043910267578720005,
+          "count": 7,
+          "wins": 7,
+          "dd": 0.0,
+          "best": 0.7744351679999982,
+          "positive_windows": 4,
+          "net_minus_best": 0.942449925242128
+        },
+        "gate_stress": {
+          "net": 1.562253153242126,
+          "gross": 2.030539999999998,
+          "fees": 0.15463194,
+          "slip": 0.30926388,
+          "funding": 0.0043910267578720005,
+          "count": 7,
+          "wins": 7,
+          "dd": 0.0,
+          "best": 0.7520799779999982,
+          "positive_windows": 4,
+          "net_minus_best": 0.8101731752421278
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 4,
+            "net": 1.3264974699999972,
+            "gross": 1.5052899999999974,
+            "wins": 4
+          },
+          "orderly_accelerating": {
+            "count": 23,
+            "net": 1.4269102419889799,
+            "gross": 2.46503540000001,
+            "wins": 14
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.9671129488833586,
+            "gross": 2.2780325999999933,
+            "wins": 13
+          },
+          "noisy_accelerating": {
+            "count": 29,
+            "net": -0.8868670089270803,
+            "gross": 0.3911279999999998,
+            "wins": 15
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 4,
+            "net": 1.2360526269999972,
+            "gross": 1.5029499999999971,
+            "wins": 4
+          },
+          "orderly_accelerating": {
+            "count": 23,
+            "net": 0.9311275765989797,
+            "gross": 2.47063340000001,
+            "wins": 12
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.321460592783359,
+            "gross": 2.2795545999999933,
+            "wins": 11
+          },
+          "noisy_accelerating": {
+            "count": 29,
+            "net": -1.5147086616270802,
+            "gross": 0.3920021999999998,
+            "wins": 13
+          }
+        }
+      },
+      "eligible": false
+    },
+    "2026": {
+      "windows": [
+        {
+          "start": "2026-03-04T00:00:00+00:00",
+          "end": "2026-04-03T00:00:00+00:00",
+          "candidate_count": 7,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 1
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.13603599999999572,
+              "fees": 0.148792226,
+              "slip": 0.148792226,
+              "funding": 0.0,
+              "net": -0.16154845200000423,
+              "count": 7,
+              "dd": 0.009617312519999976,
+              "best": 0.5303792000000007,
+              "wins": 4,
+              "counts": {
+                "stop": 2,
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": 0.13603599999999572,
+              "fees": 0.148792226,
+              "slip": 0.297584452,
+              "funding": 0.0,
+              "net": -0.31034067800000426,
+              "count": 7,
+              "dd": 0.010474148779999859,
+              "best": 0.5095688000000007,
+              "wins": 4,
+              "counts": {
+                "stop": 2,
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-04-03T00:00:00+00:00",
+          "end": "2026-05-03T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 2,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.9480318000000056,
+              "fees": 0.1057421241,
+              "slip": 0.1057421241,
+              "funding": 0.0017000751015000001,
+              "net": -1.1612161233015057,
+              "count": 5,
+              "dd": 0.011612161233015006,
+              "best": 0.0667661399999987,
+              "wins": 1,
+              "counts": {
+                "stop": 2,
+                "time": 3
+              }
+            },
+            "base_stress": {
+              "gross": -0.9480318000000056,
+              "fees": 0.1057421241,
+              "slip": 0.2114842482,
+              "funding": 0.0017000751015000001,
+              "net": -1.2669582474015058,
+              "count": 5,
+              "dd": 0.012669582474015284,
+              "best": 0.04542920999999869,
+              "wins": 1,
+              "counts": {
+                "stop": 2,
+                "time": 3
+              }
+            },
+            "gate_normal": {
+              "gross": -0.5691900000000021,
+              "fees": 0.042365925,
+              "slip": 0.042365925,
+              "funding": 0.0,
+              "net": -0.653921850000002,
+              "count": 2,
+              "dd": 0.006539218499999944,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1,
+                "stop": 1
+              }
+            },
+            "gate_stress": {
+              "gross": -0.5691900000000021,
+              "fees": 0.042365925,
+              "slip": 0.08473185,
+              "funding": 0.0,
+              "net": -0.696287775000002,
+              "count": 2,
+              "dd": 0.0069628777500000405,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {
+                "time": 1,
+                "stop": 1
+              }
+            }
+          }
+        },
+        {
+          "start": "2026-05-03T00:00:00+00:00",
+          "end": "2026-06-02T00:00:00+00:00",
+          "candidate_count": 10,
+          "regime_count": {
+            "orderly_cooling": 4,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 6,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.11566219999999325,
+              "fees": 0.1929644489,
+              "slip": 0.1929644489,
+              "funding": 0.006854825406439083,
+              "net": -0.5084459232064323,
+              "count": 9,
+              "dd": 0.005735296632064291,
+              "best": 0.33010777352336224,
+              "wins": 3,
+              "counts": {
+                "stop": 1,
+                "time": 8
+              }
+            },
+            "base_stress": {
+              "gross": -0.11488219999999325,
+              "fees": 0.19274087890000002,
+              "slip": 0.38548175780000005,
+              "funding": 0.006850791234995883,
+              "net": -0.6999556279349891,
+              "count": 9,
+              "dd": 0.007431912379349925,
+              "best": 0.30876952352336223,
+              "wins": 3,
+              "counts": {
+                "stop": 1,
+                "time": 8
+              }
+            },
+            "gate_normal": {
+              "gross": -0.42585219999999835,
+              "fees": 0.0861496539,
+              "slip": 0.0861496539,
+              "funding": 0.003972606355591083,
+              "net": -0.6021241141555894,
+              "count": 4,
+              "dd": 0.006021241141555889,
+              "best": 0.02711695012343931,
+              "wins": 1,
+              "counts": {
+                "stop": 1,
+                "time": 3
+              }
+            },
+            "gate_stress": {
+              "gross": -0.42574219999999835,
+              "fees": 0.0860418189,
+              "slip": 0.1720836378,
+              "funding": 0.003972606355591083,
+              "net": -0.6878402630555894,
+              "count": 4,
+              "dd": 0.0068784026305559465,
+              "best": 0.005742550123439309,
+              "wins": 1,
+              "counts": {
+                "stop": 1,
+                "time": 3
+              }
+            }
+          }
+        },
+        {
+          "start": "2026-06-02T00:00:00+00:00",
+          "end": "2026-07-02T00:00:00+00:00",
+          "candidate_count": 12,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 12,
+            "noisy_cooling": 0,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.3060519999999949,
+              "fees": 0.19387278600000002,
+              "slip": 0.19387278600000002,
+              "funding": 0.0009411107088973852,
+              "net": -0.6947386827088923,
+              "count": 9,
+              "dd": 0.007913685713684004,
+              "best": 0.31666999999999923,
+              "wins": 5,
+              "counts": {
+                "stop": 2,
+                "time": 7
+              }
+            },
+            "base_stress": {
+              "gross": -0.3067919999999949,
+              "fees": 0.193793626,
+              "slip": 0.387587252,
+              "funding": 0.0009411107088973852,
+              "net": -0.8891139887088922,
+              "count": 9,
+              "dd": 0.009502701887089016,
+              "best": 0.29500499999999924,
+              "wins": 5,
+              "counts": {
+                "stop": 2,
+                "time": 7
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-07-02T00:00:00+00:00",
+          "end": "2026-08-01T00:00:00+00:00",
+          "candidate_count": 5,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 1,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.1578699999999962,
+              "fees": 0.10631206500000001,
+              "slip": 0.10631206500000001,
+              "funding": 0.0014278157280000002,
+              "net": -0.05618194572800382,
+              "count": 5,
+              "dd": 0.0019347126971606121,
+              "best": 0.12653332999999978,
+              "wins": 3,
+              "counts": {
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": 0.1578699999999962,
+              "fees": 0.10631206500000001,
+              "slip": 0.21262413000000002,
+              "funding": 0.0014278157280000002,
+              "net": -0.1624940107280038,
+              "count": 5,
+              "dd": 0.0021509272013334746,
+              "best": 0.10581499499999979,
+              "wins": 3,
+              "counts": {
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-08-01T00:00:00+00:00",
+          "end": "2026-08-31T00:00:00+00:00",
+          "candidate_count": 6,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 2
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.3965000000000037,
+              "fees": 0.1068246,
+              "slip": 0.1068246,
+              "funding": 0.0,
+              "net": 0.18285080000000375,
+              "count": 5,
+              "dd": 0.0016427537884462495,
+              "best": 0.25149030000000017,
+              "wins": 3,
+              "counts": {
+                "time": 5
+              }
+            },
+            "base_stress": {
+              "gross": 0.3965000000000037,
+              "fees": 0.1068246,
+              "slip": 0.2136492,
+              "funding": 0.0,
+              "net": 0.07602620000000371,
+              "count": 5,
+              "dd": 0.002062464594322022,
+              "best": 0.22936545000000014,
+              "wins": 2,
+              "counts": {
+                "time": 5
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-08-31T00:00:00+00:00",
+          "end": "2026-09-30T00:00:00+00:00",
+          "candidate_count": 9,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 6,
+            "noisy_cooling": 3,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": -0.030866799999993106,
+              "fees": 0.1506758266,
+              "slip": 0.1506758266,
+              "funding": 0.0021418567444771736,
+              "net": -0.33436030994447025,
+              "count": 7,
+              "dd": 0.005625657824154917,
+              "best": 0.1278992700000015,
+              "wins": 4,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "base_stress": {
+              "gross": -0.030866799999993106,
+              "fees": 0.1506758266,
+              "slip": 0.3013516532,
+              "funding": 0.0021418567444771736,
+              "net": -0.4850361365444702,
+              "count": 7,
+              "dd": 0.006315143222479391,
+              "best": 0.10603390500000151,
+              "wins": 4,
+              "counts": {
+                "time": 6,
+                "stop": 1
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-09-30T00:00:00+00:00",
+          "end": "2026-10-30T00:00:00+00:00",
+          "candidate_count": 4,
+          "regime_count": {
+            "orderly_cooling": 0,
+            "orderly_accelerating": 0,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.05544000000000379,
+              "fees": 0.06216236,
+              "slip": 0.06216236,
+              "funding": 0.0006748223043645311,
+              "net": -0.06955954230436079,
+              "count": 3,
+              "dd": 0.0032857676395673385,
+              "best": 0.25987109769563715,
+              "wins": 1,
+              "counts": {
+                "time": 3
+              }
+            },
+            "base_stress": {
+              "gross": 0.05544000000000379,
+              "fees": 0.06216236,
+              "slip": 0.12432472,
+              "funding": 0.0006748223043645311,
+              "net": -0.13172190230436076,
+              "count": 3,
+              "dd": 0.0036994141506548894,
+              "best": 0.2391040576956372,
+              "wins": 1,
+              "counts": {
+                "time": 3
+              }
+            },
+            "gate_normal": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            },
+            "gate_stress": {
+              "gross": 0,
+              "fees": 0,
+              "slip": 0,
+              "funding": 0,
+              "net": 0,
+              "count": 0,
+              "dd": 0.0,
+              "best": 0.0,
+              "wins": 0,
+              "counts": {}
+            }
+          }
+        },
+        {
+          "start": "2026-10-30T00:00:00+00:00",
+          "end": "2026-11-29T00:00:00+00:00",
+          "candidate_count": 13,
+          "regime_count": {
+            "orderly_cooling": 3,
+            "orderly_accelerating": 6,
+            "noisy_cooling": 4,
+            "noisy_accelerating": 0
+          },
+          "arms": {
+            "base_normal": {
+              "gross": 0.8019300000000037,
+              "fees": 0.17020812500000002,
+              "slip": 0.17020812500000002,
+              "funding": 0.0015640390992051998,
+              "net": 0.4599497109007983,
+              "count": 8,
+              "dd": 0.004466669861632133,
+              "best": 0.6858206300000004,
+              "wins": 4,
+              "counts": {
+                "time": 8
+              }
+            },
+            "base_stress": {
+              "gross": 0.8019300000000037,
+              "fees": 0.17020812500000002,
+              "slip": 0.34041625000000003,
+              "funding": 0.0015640390992051998,
+              "net": 0.28974158590079835,
+              "count": 8,
+              "dd": 0.004887974437182585,
+              "best": 0.6660059450000004,
+              "wins": 4,
+              "counts": {
+                "time": 8
+              }
+            },
+            "gate_normal": {
+              "gross": -0.15241999999999944,
+              "fees": 0.043394680000000005,
+              "slip": 0.043394680000000005,
+              "funding": 0.0015115398269999998,
+              "net": -0.24072089982699948,
+              "count": 2,
+              "dd": 0.0032096460678281424,
+              "best": 0.08050209017299995,
+              "wins": 1,
+              "counts": {
+                "time": 2
+              }
+            },
+            "gate_stress": {
+              "gross": -0.15241999999999944,
+              "fees": 0.043394680000000005,
+              "slip": 0.08678936000000001,
+              "funding": 0.0015115398269999998,
+              "net": -0.2841155798269995,
+              "count": 2,
+              "dd": 0.0034242911635157247,
+              "best": 0.05851390517299994,
+              "wins": 1,
+              "counts": {
+                "time": 2
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "base_normal": {
+          "net": -2.3432504682928674,
+          "gross": 0.1471632000000162,
+          "fees": 1.2375545616,
+          "slip": 1.2375545616,
+          "funding": 0.015304545092883374,
+          "count": 58,
+          "wins": 28,
+          "dd": 0.011612161233015006,
+          "best": 0.6858206300000004,
+          "positive_windows": 2,
+          "net_minus_best": -3.0290710982928677
+        },
+        "base_stress": {
+          "net": -3.579852805721424,
+          "gross": 0.1472032000000162,
+          "fees": 1.2372518316,
+          "slip": 2.4745036632,
+          "funding": 0.015300510921440174,
+          "count": 58,
+          "wins": 27,
+          "dd": 0.012669582474015284,
+          "best": 0.6660059450000004,
+          "positive_windows": 2,
+          "net_minus_best": -4.245858750721425
+        },
+        "gate_normal": {
+          "net": -1.4967668639825908,
+          "gross": -1.1474621999999999,
+          "fees": 0.1719102589,
+          "slip": 0.1719102589,
+          "funding": 0.0054841461825910825,
+          "count": 8,
+          "wins": 2,
+          "dd": 0.006539218499999944,
+          "best": 0.08050209017299995,
+          "positive_windows": 0,
+          "net_minus_best": -1.5772689541555909
+        },
+        "gate_stress": {
+          "net": -1.668243617882591,
+          "gross": -1.1473521999999998,
+          "fees": 0.1718024239,
+          "slip": 0.3436048478,
+          "funding": 0.0054841461825910825,
+          "count": 8,
+          "wins": 2,
+          "dd": 0.0069628777500000405,
+          "best": 0.05851390517299994,
+          "positive_windows": 0,
+          "net_minus_best": -1.726757523055591
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 8,
+            "net": -1.4943567569825909,
+            "gross": -1.1452692,
+            "wins": 2
+          },
+          "orderly_accelerating": {
+            "count": 18,
+            "net": -0.4383643783813606,
+            "gross": 0.33643120000001403,
+            "wins": 9
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.14543290107108273,
+            "gross": 1.4266072000000005,
+            "wins": 17
+          },
+          "noisy_accelerating": {
+            "count": 2,
+            "net": -0.5559622339999984,
+            "gross": -0.4706059999999984,
+            "wins": 0
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 8,
+            "net": -1.665724957382591,
+            "gross": -1.1451592,
+            "wins": 2
+          },
+          "orderly_accelerating": {
+            "count": 18,
+            "net": -0.8250702159813605,
+            "gross": 0.335691200000014,
+            "wins": 9
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": -0.4904172813574741,
+            "gross": 1.4272772000000005,
+            "wins": 16
+          },
+          "noisy_accelerating": {
+            "count": 2,
+            "net": -0.5986403509999985,
+            "gross": -0.4706059999999984,
+            "wins": 0
+          }
+        }
+      },
+      "eligible": false
+    }
+  },
+  "eligible_all": false,
+  "btc_sha": "50a764e3563e930813a4d30a63290075ce1796104d553d3847ccc084b2ab171e"
+}
