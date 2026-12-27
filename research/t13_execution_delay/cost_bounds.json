@@ -1,0 +1,80 @@
+{
+  "0": {
+    "fast_normal": {
+      "count": 49,
+      "turnover": 2124.0936284,
+      "gross_bps": 8.918423991299633,
+      "max_slip_bps_at_5bp_fee": 3.918423991299635
+    },
+    "delay_normal": {
+      "count": 49,
+      "turnover": 2132.7347760000002,
+      "gross_bps": 23.751309582547808,
+      "max_slip_bps_at_5bp_fee": 18.751309582547808
+    },
+    "fast_stress": {
+      "count": 49,
+      "turnover": 2123.2189472,
+      "gross_bps": 8.907879990535745,
+      "max_slip_bps_at_5bp_fee": 3.9078799905357458
+    },
+    "delay_stress": {
+      "count": 49,
+      "turnover": 2132.0997504,
+      "gross_bps": 23.78846858019957,
+      "max_slip_bps_at_5bp_fee": 18.788468580199574
+    }
+  },
+  "1": {
+    "fast_normal": {
+      "count": 35,
+      "turnover": 1494.7852868,
+      "gross_bps": 1.2875863783304626,
+      "max_slip_bps_at_5bp_fee": -3.712413621669537
+    },
+    "delay_normal": {
+      "count": 35,
+      "turnover": 1493.9415992,
+      "gross_bps": 7.9004628101152905,
+      "max_slip_bps_at_5bp_fee": 2.900462810115291
+    },
+    "fast_stress": {
+      "count": 35,
+      "turnover": 1494.4770068,
+      "gross_bps": 1.2796885901292503,
+      "max_slip_bps_at_5bp_fee": -3.7203114098707504
+    },
+    "delay_stress": {
+      "count": 35,
+      "turnover": 1493.6419386,
+      "gross_bps": 7.909282499148866,
+      "max_slip_bps_at_5bp_fee": 2.909282499148866
+    }
+  },
+  "2": {
+    "fast_normal": {
+      "count": 84,
+      "turnover": 3618.8789152,
+      "gross_bps": 5.766491015062997,
+      "max_slip_bps_at_5bp_fee": 0.7664910150629971
+    },
+    "delay_normal": {
+      "count": 84,
+      "turnover": 3626.6763752,
+      "gross_bps": 17.22184929273187,
+      "max_slip_bps_at_5bp_fee": 12.221849292731873
+    },
+    "fast_stress": {
+      "count": 84,
+      "turnover": 3617.6959540000003,
+      "gross_bps": 5.75665976740668,
+      "max_slip_bps_at_5bp_fee": 0.7566597674066797
+    },
+    "delay_stress": {
+      "count": 84,
+      "turnover": 3625.741689,
+      "gross_bps": 17.246960575520887,
+      "max_slip_bps_at_5bp_fee": 12.24696057552089
+    }
+  }
+}

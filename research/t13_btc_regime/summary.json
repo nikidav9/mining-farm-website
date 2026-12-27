@@ -1,0 +1,338 @@
+{
+  "eligible_all": false,
+  "years": {
+    "2022": {
+      "totals": {
+        "base_normal": {
+          "net": 0.36212860205976116,
+          "gross": 3.8467809999999774,
+          "fees": 1.7140200953,
+          "slip": 1.7140200953,
+          "funding": 0.05661220734021652,
+          "count": 79,
+          "wins": 28,
+          "dd": 0.025072939854680065,
+          "best": 6.401751849999999,
+          "positive_windows": 3,
+          "net_minus_best": -6.039623247940238
+        },
+        "base_stress": {
+          "net": -1.3380572935652388,
+          "gross": 3.8586523999999773,
+          "fees": 1.7133684292,
+          "slip": 3.4267368584,
+          "funding": 0.05660440596521652,
+          "count": 79,
+          "wins": 26,
+          "dd": 0.026564535757705343,
+          "best": 6.376552774999999,
+          "positive_windows": 3,
+          "net_minus_best": -7.7146100685652375
+        },
+        "gate_normal": {
+          "net": -0.9728389931879518,
+          "gross": -0.7557820000000026,
+          "fees": 0.10677508100000001,
+          "slip": 0.10677508100000001,
+          "funding": 0.0035068311879492206,
+          "count": 5,
+          "wins": 1,
+          "dd": 0.009425132520000101,
+          "best": 0.13621912863591595,
+          "positive_windows": 1,
+          "net_minus_best": -1.1090581218238678
+        },
+        "gate_stress": {
+          "net": -1.0796140741879519,
+          "gross": -0.7557820000000026,
+          "fees": 0.10677508100000001,
+          "slip": 0.21355016200000002,
+          "funding": 0.0035068311879492206,
+          "count": 5,
+          "wins": 1,
+          "dd": 0.009857438780000116,
+          "best": 0.11505312863591594,
+          "positive_windows": 1,
+          "net_minus_best": -1.1946672028238678
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 5,
+            "net": -0.9728389931879518,
+            "gross": -0.7557820000000026,
+            "wins": 1
+          },
+          "orderly_accelerating": {
+            "count": 7,
+            "net": -1.9381728995485945,
+            "gross": -1.6314295999999981,
+            "wins": 2
+          },
+          "noisy_cooling": {
+            "count": 36,
+            "net": 5.217686186543271,
+            "gross": 6.80058419999999,
+            "wins": 14
+          },
+          "noisy_accelerating": {
+            "count": 31,
+            "net": -1.9445456917469632,
+            "gross": -0.5665916000000111,
+            "wins": 11
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 5,
+            "net": -1.0796140741879519,
+            "gross": -0.7557820000000026,
+            "wins": 1
+          },
+          "orderly_accelerating": {
+            "count": 7,
+            "net": -2.0863971023485948,
+            "gross": -1.6314295999999981,
+            "wins": 1
+          },
+          "noisy_cooling": {
+            "count": 36,
+            "net": 4.436432334618271,
+            "gross": 6.80226379999999,
+            "wins": 13
+          },
+          "noisy_accelerating": {
+            "count": 31,
+            "net": -2.6084784516469632,
+            "gross": -0.5563998000000111,
+            "wins": 11
+          }
+        }
+      },
+      "eligible": false
+    },
+    "2023": {
+      "totals": {
+        "base_normal": {
+          "net": 2.8336536519452555,
+          "gross": 6.639486,
+          "fees": 1.8677457038,
+          "slip": 1.8677457038,
+          "funding": 0.07034094045474414,
+          "count": 86,
+          "wins": 46,
+          "dd": 0.011519275201315349,
+          "best": 1.3498821000000003,
+          "positive_windows": 8,
+          "net_minus_best": 1.4837715519452552
+        },
+        "base_stress": {
+          "net": 0.9739321347552559,
+          "gross": 6.6451402,
+          "fees": 1.8670015047000001,
+          "slip": 3.7340030094000003,
+          "funding": 0.07020355114474414,
+          "count": 86,
+          "wins": 40,
+          "dd": 0.012801594082662904,
+          "best": 1.3286731500000004,
+          "positive_windows": 6,
+          "net_minus_best": -0.35474101524474455
+        },
+        "gate_normal": {
+          "net": 1.7168850932421262,
+          "gross": 2.030539999999998,
+          "fees": 0.15463194,
+          "slip": 0.15463194,
+          "funding": 0.0043910267578720005,
+          "count": 7,
+          "wins": 7,
+          "dd": 0.0,
+          "best": 0.7744351679999982,
+          "positive_windows": 4,
+          "net_minus_best": 0.942449925242128
+        },
+        "gate_stress": {
+          "net": 1.562253153242126,
+          "gross": 2.030539999999998,
+          "fees": 0.15463194,
+          "slip": 0.30926388,
+          "funding": 0.0043910267578720005,
+          "count": 7,
+          "wins": 7,
+          "dd": 0.0,
+          "best": 0.7520799779999982,
+          "positive_windows": 4,
+          "net_minus_best": 0.8101731752421278
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 4,
+            "net": 1.3264974699999972,
+            "gross": 1.5052899999999974,
+            "wins": 4
+          },
+          "orderly_accelerating": {
+            "count": 23,
+            "net": 1.4269102419889799,
+            "gross": 2.46503540000001,
+            "wins": 14
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.9671129488833586,
+            "gross": 2.2780325999999933,
+            "wins": 13
+          },
+          "noisy_accelerating": {
+            "count": 29,
+            "net": -0.8868670089270803,
+            "gross": 0.3911279999999998,
+            "wins": 15
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 4,
+            "net": 1.2360526269999972,
+            "gross": 1.5029499999999971,
+            "wins": 4
+          },
+          "orderly_accelerating": {
+            "count": 23,
+            "net": 0.9311275765989797,
+            "gross": 2.47063340000001,
+            "wins": 12
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.321460592783359,
+            "gross": 2.2795545999999933,
+            "wins": 11
+          },
+          "noisy_accelerating": {
+            "count": 29,
+            "net": -1.5147086616270802,
+            "gross": 0.3920021999999998,
+            "wins": 13
+          }
+        }
+      },
+      "eligible": false
+    },
+    "2026": {
+      "totals": {
+        "base_normal": {
+          "net": -2.3432504682928674,
+          "gross": 0.1471632000000162,
+          "fees": 1.2375545616,
+          "slip": 1.2375545616,
+          "funding": 0.015304545092883374,
+          "count": 58,
+          "wins": 28,
+          "dd": 0.011612161233015006,
+          "best": 0.6858206300000004,
+          "positive_windows": 2,
+          "net_minus_best": -3.0290710982928677
+        },
+        "base_stress": {
+          "net": -3.579852805721424,
+          "gross": 0.1472032000000162,
+          "fees": 1.2372518316,
+          "slip": 2.4745036632,
+          "funding": 0.015300510921440174,
+          "count": 58,
+          "wins": 27,
+          "dd": 0.012669582474015284,
+          "best": 0.6660059450000004,
+          "positive_windows": 2,
+          "net_minus_best": -4.245858750721425
+        },
+        "gate_normal": {
+          "net": -1.4967668639825908,
+          "gross": -1.1474621999999999,
+          "fees": 0.1719102589,
+          "slip": 0.1719102589,
+          "funding": 0.0054841461825910825,
+          "count": 8,
+          "wins": 2,
+          "dd": 0.006539218499999944,
+          "best": 0.08050209017299995,
+          "positive_windows": 0,
+          "net_minus_best": -1.5772689541555909
+        },
+        "gate_stress": {
+          "net": -1.668243617882591,
+          "gross": -1.1473521999999998,
+          "fees": 0.1718024239,
+          "slip": 0.3436048478,
+          "funding": 0.0054841461825910825,
+          "count": 8,
+          "wins": 2,
+          "dd": 0.0069628777500000405,
+          "best": 0.05851390517299994,
+          "positive_windows": 0,
+          "net_minus_best": -1.726757523055591
+        }
+      },
+      "diagnostic": {
+        "base_normal": {
+          "orderly_cooling": {
+            "count": 8,
+            "net": -1.4943567569825909,
+            "gross": -1.1452692,
+            "wins": 2
+          },
+          "orderly_accelerating": {
+            "count": 18,
+            "net": -0.4383643783813606,
+            "gross": 0.33643120000001403,
+            "wins": 9
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": 0.14543290107108273,
+            "gross": 1.4266072000000005,
+            "wins": 17
+          },
+          "noisy_accelerating": {
+            "count": 2,
+            "net": -0.5559622339999984,
+            "gross": -0.4706059999999984,
+            "wins": 0
+          }
+        },
+        "base_stress": {
+          "orderly_cooling": {
+            "count": 8,
+            "net": -1.665724957382591,
+            "gross": -1.1451592,
+            "wins": 2
+          },
+          "orderly_accelerating": {
+            "count": 18,
+            "net": -0.8250702159813605,
+            "gross": 0.335691200000014,
+            "wins": 9
+          },
+          "noisy_cooling": {
+            "count": 30,
+            "net": -0.4904172813574741,
+            "gross": 1.4272772000000005,
+            "wins": 16
+          },
+          "noisy_accelerating": {
+            "count": 2,
+            "net": -0.5986403509999985,
+            "gross": -0.4706059999999984,
+            "wins": 0
+          }
+        }
+      },
+      "eligible": false
+    }
+  }
+}
