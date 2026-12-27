@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T12 · Возврат цены</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t11.html">T11</a><a href="t12.json">JSON</a></div>
+<h1>Возврат цены</h1><p class="muted">T12 · ETH, SOL, DOGE · Фьючерсы Binance · Симуляция</p>
+<label>Период проверки<select id="period" disabled></select></label>
+<label>Подробный расчёт<select id="mode" style="width:100%;margin:6px 0" disabled>
+<option>Рынок · фиксированные выходы</option><option>Лимит · фиксированные выходы</option>
+<option>Рынок · динамические выходы</option><option selected>Лимит · динамические выходы</option></select></label>
+<div id="hero" role="status">Загружаю отчёт…</div>
+<section class="card"><h2>Сравнение вариантов</h2><div id="account"></div>
+<p>«Дин.» означает стоп и цель по волатильности. Остаток и стресс указаны в USDT. В стресс-тесте проскальзывание удвоено. Спад — максимальная просадка от пика по закрытым сделкам.</p>
+<div class="notice" id="score"></div></section>
+<section class="card"><h2>От сигнала до сделки</h2><div id="signals"></div>
+<p id="exits"></p><h3>Результат в USDT</h3><div id="cost"></div></section>
+<section class="card"><h2>Три отдельных старта</h2><div id="blocks"></div>
+<p>В каждой строке новый счёт на 100 USDT. Периоды не пересекаются. Последние 30 дней уже изучались в T11. В общем расчёте счёт не пополняется.</p>
+<details><summary>Правила моделирования</summary>
+<p>Раз в 15 минут проверяем последнюю закрытую пятиминутную свечу. Нужны движение от открытия до закрытия минимум 1,5 ATR и оборот от двух средних за 24 предыдущие свечи. ATR — средний истинный диапазон за те же 24 свечи. Выбираем сильнейшее движение в единицах ATR и торгуем против него.</p>
+<p>Через минуту моделируем рыночный вход или лимитную заявку со смещением на четверть ATR от закрытия сигнала в сторону более выгодной цены. Округление по шагу цены биржи. Заявку, которая могла исполниться сразу, отменяем. Для исполнения за три минуты цена должна пройти уровень хотя бы на один шаг. Очередь и частичные исполнения неизвестны.</p>
+<p>Фиксированный стоп 1%, динамический — 1,5 ATR в пределах 0,3–2% цены входа. Цель в 1,5 раза дальше стопа. Выход до следующего окна. На минуте исполнения лимитной заявки цель не засчитываем. При неоднозначном порядке событий сначала учитываем ликвидацию по маркировочной цене, затем стоп. Пропускаем окна на границе выплат финансирования.</p>
+<p>Плечо ×5, номинал до 22% счёта. Остановка при просадке от 5%. Условная комиссия лимитного входа 0,02%. Рыночный вход и выход стоят по 0,05% комиссии плюс 0,05% проскальзывания. Частота дневной цели рассчитана с отдельным стартом со 100 USDT каждый день. Реальные заявки отключены.</p></details></section></main>
+<script src="t12.js"></script></html>

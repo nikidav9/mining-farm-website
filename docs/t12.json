@@ -1,0 +1,674 @@
+[
+ {
+  "first": "2026-09-28",
+  "last": "2026-12-26",
+  "days": 90,
+  "signals": 238,
+  "rows": [
+   {
+    "maker": false,
+    "adaptive": false,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 21,
+     "stop": 9,
+     "target": 0,
+     "time": 98,
+     "liq": 0,
+     "wins": 22,
+     "count": 107,
+     "balance": 94.94875836230004,
+     "dd": 0.05051241637699955,
+     "halted": true,
+     "fees": 4.5201233377,
+     "gross": -0.5311182999999643
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 21,
+     "stop": 5,
+     "target": 0,
+     "time": 78,
+     "liq": 0,
+     "wins": 9,
+     "count": 83,
+     "balance": 94.77598263260008,
+     "dd": 0.052240173673999246,
+     "halted": true,
+     "fees": 5.257180967400002,
+     "gross": 0.033163600000022
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.14698298999999793
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": false,
+    "base": {
+     "missed": 160,
+     "crossed": 82,
+     "small": 4,
+     "stop": 12,
+     "target": 0,
+     "time": 62,
+     "liq": 0,
+     "wins": 21,
+     "count": 74,
+     "balance": 95.93507861189997,
+     "dd": 0.04064921388100029,
+     "halted": false,
+     "fees": 1.8774570881000001,
+     "gross": -2.187464300000024
+    },
+    "stress": {
+     "missed": 160,
+     "crossed": 82,
+     "small": 6,
+     "stop": 11,
+     "target": 0,
+     "time": 61,
+     "liq": 0,
+     "wins": 19,
+     "count": 72,
+     "balance": 95.36166573789991,
+     "dd": 0.046383342621000856,
+     "halted": false,
+     "fees": 2.5831990621000007,
+     "gross": -2.0551352000000227
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.09174491999999645
+    }
+   },
+   {
+    "maker": false,
+    "adaptive": true,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 20,
+     "stop": 39,
+     "target": 15,
+     "time": 64,
+     "liq": 0,
+     "wins": 26,
+     "count": 118,
+     "balance": 94.9766615379525,
+     "dd": 0.050233384620475,
+     "halted": true,
+     "fees": 4.977273649547503,
+     "gross": -0.04606481250001046
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 21,
+     "stop": 25,
+     "target": 10,
+     "time": 47,
+     "liq": 0,
+     "wins": 13,
+     "count": 82,
+     "balance": 94.90806643923881,
+     "dd": 0.05091933560761186,
+     "halted": true,
+     "fees": 5.196556688261251,
+     "gross": 0.1046231275000091
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.1564646287500011
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": true,
+    "base": {
+     "missed": 160,
+     "crossed": 82,
+     "small": 4,
+     "stop": 26,
+     "target": 4,
+     "time": 44,
+     "liq": 0,
+     "wins": 21,
+     "count": 74,
+     "balance": 96.89277634081996,
+     "dd": 0.031072236591800362,
+     "halted": false,
+     "fees": 1.8850066791799993,
+     "gross": -1.2222169800000064
+    },
+    "stress": {
+     "missed": 160,
+     "crossed": 82,
+     "small": 4,
+     "stop": 26,
+     "target": 4,
+     "time": 44,
+     "liq": 0,
+     "wins": 20,
+     "count": 74,
+     "balance": 96.11826093593244,
+     "dd": 0.038817390640675575,
+     "halted": false,
+     "fees": 2.6637186590675004,
+     "gross": -1.2180204050000059
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.12744813899999485
+    }
+   }
+  ]
+ },
+ {
+  "first": "2026-09-28",
+  "last": "2026-10-27",
+  "days": 30,
+  "signals": 85,
+  "rows": [
+   {
+    "maker": false,
+    "adaptive": false,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 17,
+     "stop": 4,
+     "target": 0,
+     "time": 64,
+     "liq": 0,
+     "wins": 16,
+     "count": 68,
+     "balance": 97.46715189190002,
+     "dd": 0.02603937008099977,
+     "halted": false,
+     "fees": 2.905920208100001,
+     "gross": 0.3730721000000232
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 20,
+     "stop": 3,
+     "target": 0,
+     "time": 62,
+     "liq": 0,
+     "wins": 8,
+     "count": 65,
+     "balance": 96.40318795600005,
+     "dd": 0.03626135393999941,
+     "halted": false,
+     "fees": 4.140760044000002,
+     "gross": 0.5439480000000202
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.07931207999999401
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": false,
+    "base": {
+     "missed": 60,
+     "crossed": 26,
+     "small": 3,
+     "stop": 2,
+     "target": 0,
+     "time": 20,
+     "liq": 0,
+     "wins": 6,
+     "count": 22,
+     "balance": 99.23455114409998,
+     "dd": 0.00773542657900006,
+     "halted": false,
+     "fees": 0.5647287559,
+     "gross": -0.2007201000000139
+    },
+    "stress": {
+     "missed": 60,
+     "crossed": 26,
+     "small": 3,
+     "stop": 2,
+     "target": 0,
+     "time": 20,
+     "liq": 0,
+     "wins": 5,
+     "count": 22,
+     "balance": 99.00024246634996,
+     "dd": 0.009997575336500364,
+     "halted": false,
+     "fees": 0.79972463365,
+     "gross": -0.2000329000000139
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.020834988000004273
+    }
+   },
+   {
+    "maker": false,
+    "adaptive": true,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 16,
+     "stop": 18,
+     "target": 10,
+     "time": 41,
+     "liq": 0,
+     "wins": 18,
+     "count": 69,
+     "balance": 97.6994430127125,
+     "dd": 0.024525345875049953,
+     "halted": false,
+     "fees": 2.947594594787501,
+     "gross": 0.6470376075000066
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 20,
+     "stop": 16,
+     "target": 10,
+     "time": 39,
+     "liq": 0,
+     "wins": 12,
+     "count": 65,
+     "balance": 96.55796028253629,
+     "dd": 0.035296351315399654,
+     "halted": false,
+     "fees": 4.140711759963752,
+     "gross": 0.6986720425000092
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.08401928250000879
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": true,
+    "base": {
+     "missed": 60,
+     "crossed": 26,
+     "small": 3,
+     "stop": 2,
+     "target": 0,
+     "time": 20,
+     "liq": 0,
+     "wins": 6,
+     "count": 22,
+     "balance": 99.48085453106998,
+     "dd": 0.00527304112930016,
+     "halted": false,
+     "fees": 0.56516039893,
+     "gross": 0.04601492999999012
+    },
+    "stress": {
+     "missed": 60,
+     "crossed": 26,
+     "small": 3,
+     "stop": 2,
+     "target": 0,
+     "time": 20,
+     "liq": 0,
+     "wins": 5,
+     "count": 22,
+     "balance": 99.24593738191746,
+     "dd": 0.007540626180825405,
+     "halted": false,
+     "fees": 0.8003606730825001,
+     "gross": 0.04629805499999013
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.020834988000004273
+    }
+   }
+  ]
+ },
+ {
+  "first": "2026-10-28",
+  "last": "2026-11-26",
+  "days": 30,
+  "signals": 74,
+  "rows": [
+   {
+    "maker": false,
+    "adaptive": false,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 5,
+     "stop": 12,
+     "target": 1,
+     "time": 56,
+     "liq": 0,
+     "wins": 17,
+     "count": 69,
+     "balance": 95.74506232450005,
+     "dd": 0.04309352870399963,
+     "halted": false,
+     "fees": 2.8925143754999993,
+     "gross": -1.3624232999999937
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 6,
+     "stop": 9,
+     "target": 0,
+     "time": 52,
+     "liq": 0,
+     "wins": 9,
+     "count": 61,
+     "balance": 94.94728663685002,
+     "dd": 0.05052713363149974,
+     "halted": true,
+     "fees": 3.82122246315,
+     "gross": -1.2314908999999945
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.14698298999999793
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": false,
+    "base": {
+     "missed": 49,
+     "crossed": 28,
+     "small": 1,
+     "stop": 6,
+     "target": 0,
+     "time": 18,
+     "liq": 0,
+     "wins": 5,
+     "count": 24,
+     "balance": 98.08255166020001,
+     "dd": 0.019174483397999875,
+     "halted": false,
+     "fees": 0.6091165397999999,
+     "gross": -1.308331800000003
+    },
+    "stress": {
+     "missed": 49,
+     "crossed": 28,
+     "small": 1,
+     "stop": 6,
+     "target": 0,
+     "time": 18,
+     "liq": 0,
+     "wins": 5,
+     "count": 24,
+     "balance": 97.83259930324998,
+     "dd": 0.021674006967500214,
+     "halted": false,
+     "fees": 0.8613201967500002,
+     "gross": -1.3060805000000029
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.08229959999999892
+    }
+   },
+   {
+    "maker": false,
+    "adaptive": true,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 5,
+     "stop": 29,
+     "target": 7,
+     "time": 33,
+     "liq": 0,
+     "wins": 16,
+     "count": 69,
+     "balance": 96.5252317744375,
+     "dd": 0.03534112814882495,
+     "halted": false,
+     "fees": 2.895806968062501,
+     "gross": -0.5789612575000114
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 5,
+     "stop": 29,
+     "target": 7,
+     "time": 33,
+     "liq": 0,
+     "wins": 12,
+     "count": 69,
+     "balance": 95.09246869913628,
+     "dd": 0.04907531300863721,
+     "halted": false,
+     "fees": 4.321356573363751,
+     "gross": -0.5861747275000109
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.1564646287500011
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": true,
+    "base": {
+     "missed": 49,
+     "crossed": 28,
+     "small": 1,
+     "stop": 11,
+     "target": 2,
+     "time": 11,
+     "liq": 0,
+     "wins": 6,
+     "count": 24,
+     "balance": 98.81038320318498,
+     "dd": 0.011896167968150184,
+     "halted": false,
+     "fees": 0.6096741818150001,
+     "gross": -0.5799426149999954
+    },
+    "stress": {
+     "missed": 49,
+     "crossed": 28,
+     "small": 1,
+     "stop": 11,
+     "target": 2,
+     "time": 11,
+     "liq": 0,
+     "wins": 6,
+     "count": 24,
+     "balance": 98.5562928972775,
+     "dd": 0.014437071027225024,
+     "halted": false,
+     "fees": 0.8637644877225,
+     "gross": -0.5799426149999954
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.12744813899999485
+    }
+   }
+  ]
+ },
+ {
+  "first": "2026-11-27",
+  "last": "2026-12-26",
+  "days": 30,
+  "signals": 79,
+  "rows": [
+   {
+    "maker": false,
+    "adaptive": false,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 2,
+     "stop": 12,
+     "target": 0,
+     "time": 64,
+     "liq": 0,
+     "wins": 20,
+     "count": 76,
+     "balance": 95.00708999650003,
+     "dd": 0.05022881932648493,
+     "halted": true,
+     "fees": 3.2176329035,
+     "gross": -1.7752771000000003
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 3,
+     "stop": 10,
+     "target": 0,
+     "time": 50,
+     "liq": 0,
+     "wins": 12,
+     "count": 60,
+     "balance": 94.97094296514999,
+     "dd": 0.05038396983314708,
+     "halted": true,
+     "fees": 3.80874613485,
+     "gross": -1.2203108999999979
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.081357440000005
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": false,
+    "base": {
+     "missed": 51,
+     "crossed": 28,
+     "small": 0,
+     "stop": 4,
+     "target": 0,
+     "time": 24,
+     "liq": 0,
+     "wins": 10,
+     "count": 28,
+     "balance": 98.57483092799998,
+     "dd": 0.015383186761736445,
+     "halted": false,
+     "fees": 0.7195970720000001,
+     "gross": -0.7055720000000074
+    },
+    "stress": {
+     "missed": 51,
+     "crossed": 28,
+     "small": 0,
+     "stop": 4,
+     "target": 0,
+     "time": 24,
+     "liq": 0,
+     "wins": 10,
+     "count": 28,
+     "balance": 98.27619624399998,
+     "dd": 0.018259419843043245,
+     "halted": false,
+     "fees": 1.018825756,
+     "gross": -0.7049780000000075
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.09174491999999645
+    }
+   },
+   {
+    "maker": false,
+    "adaptive": true,
+    "base": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 2,
+     "stop": 27,
+     "target": 5,
+     "time": 45,
+     "liq": 0,
+     "wins": 19,
+     "count": 77,
+     "balance": 95.27429759903497,
+     "dd": 0.04725702400965037,
+     "halted": false,
+     "fees": 3.2568938959649993,
+     "gross": -1.4688085049999993
+    },
+    "stress": {
+     "missed": 0,
+     "crossed": 0,
+     "small": 3,
+     "stop": 21,
+     "target": 4,
+     "time": 35,
+     "liq": 0,
+     "wins": 11,
+     "count": 60,
+     "balance": 94.99420025463627,
+     "dd": 0.05005799745363726,
+     "halted": true,
+     "fees": 3.80205686286375,
+     "gross": -1.203742882499998
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.11876981499999317
+    }
+   },
+   {
+    "maker": true,
+    "adaptive": true,
+    "base": {
+     "missed": 51,
+     "crossed": 28,
+     "small": 0,
+     "stop": 13,
+     "target": 2,
+     "time": 13,
+     "liq": 0,
+     "wins": 9,
+     "count": 28,
+     "balance": 98.58136384484996,
+     "dd": 0.015129059026138703,
+     "halted": false,
+     "fees": 0.7191416551500001,
+     "gross": -0.6994945000000015
+    },
+    "stress": {
+     "missed": 51,
+     "crossed": 28,
+     "small": 0,
+     "stop": 13,
+     "target": 2,
+     "time": 13,
+     "liq": 0,
+     "wins": 9,
+     "count": 28,
+     "balance": 98.28307730346248,
+     "dd": 0.01800243204702001,
+     "halted": false,
+     "fees": 1.0181525715375,
+     "gross": -0.6987701250000014
+    },
+    "daily": {
+     "hits": 0,
+     "best": 0.09174491999999645
+    }
+   }
+  ]
+ }
+]
