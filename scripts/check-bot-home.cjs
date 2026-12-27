@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('docs/index.html','utf8');
+const analysis=fs.readFileSync('docs/analysis.html','utf8');
+assert.equal((html.match(/class="arm-group"/g)||[]).length,8);
+assert.equal((html.match(/class="station"/g)||[]).length,4);
+assert.ok(html.includes('Визуализация процесса, а не реальные операции.'));
+assert.ok(!html.includes('live.js'));
+assert.ok(html.includes('href="analysis.html"'));
+assert.ok(analysis.includes('src="live.js"'));
+for(const id of ['status','message','prices','asof','refresh','scan','fresh']) assert.ok(analysis.includes('id="'+id+'"'),id);
+for(const file of ['health','alpha','t13-long','t13','t12','t11','t10','t9','t8','t7','t6','t5','t4','t3','t2','trend','preflight','futures','basket','spot','stocks']){
+ assert.ok(analysis.includes('href="'+file+'.html"'),file);
+ assert.ok(fs.existsSync('docs/'+file+'.html'),file);
+}
+const element=()=>({attrs:{},textContent:'',classList:{toggle(){ }},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this[k]=v},querySelector(){return element()},});
+let els=Object.fromEntries(['robot','phase-label','phase-detail','pause','pause-icon','pause-text'].map(x=>[x,element()]));
+const arms=Array.from({length:8},element),stations=Array.from({length:4},element),steps=Array.from({length:4},element);
+const document={hidden:false,getElementById:id=>els[id],querySelectorAll:s=>s==='.arm-group'?arms:s==='.station'?stations:steps,addEventListener(){}};
+let queue=[],cancelled=0;
+vm.runInNewContext(fs.readFileSync('docs/bot-home.js','utf8'),{document,window:{matchMedia:()=>({matches:true,addEventListener(){}})},requestAnimationFrame(f){queue.push(f);return queue.length},cancelAnimationFrame(){cancelled++},Math,String,Array});
+assert.equal(els.pause.attrs['aria-pressed'],'true');
+assert.equal(queue.length,0);
+assert.equal(els['phase-label'].textContent,'Сканирование рынка');
+els.pause.click();assert.equal(els.pause.attrs['aria-pressed'],'false');assert.equal(queue.length,1);
+queue[0](0);assert.equal(queue.length,2);
+els.pause.click();assert.equal(els.pause.attrs['aria-pressed'],'true');assert.equal(cancelled,1);
+console.log('Bot home structure and animation control tests passed');
