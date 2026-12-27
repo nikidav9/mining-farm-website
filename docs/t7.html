@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T7 · Межбиржевой сканер</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:1040px}#hero{background:#143933;color:#f1fffa;padding:18px;border-radius:18px;margin-top:16px}#hero p{color:#c9dfd9;font-size:14px}#hero .primary{background:#a6f4d3;color:#103e35}
+#shell section{scroll-margin:70px}button:disabled{opacity:.55;cursor:wait}
+#shell td{overflow-wrap:anywhere}#shell tr.selected td{background:#edf8f5}
+#shell .filters label{min-width:110px;flex-basis:120px}
+@media(max-width:550px){#shell th,#shell td{font-size:11px;padding:10px 2px}#shell td button{padding:5px 1px;font-size:12px}#shell .metric{font-size:20px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="#books">Стаканы</a><a href="#market">Рынок</a><a href="t6.html">T6</a></div>
+<h1>Межбиржевой сканер</h1><p class="muted">T7 · Спот USDT · Только моделирование</p>
+<div id="hero"><div class="line"><strong class="metric">Капитал 100 USDT</strong><button id="scan" class="primary">Сканировать</button></div>
+<p>До 50 USDT на покупку и до 50 USDT в монете на другой бирже. Каждая строка — отдельный сценарий. Прибыль по строкам не суммируется.</p>
+<div id="state" role="status">Загрузка…</div><p id="venues"></p></div>
+<section class="card"><h2>Расходы и фильтры</h2>
+<p>Задай свою комиссию за рыночную заявку на каждой бирже. Начальные значения условные.</p>
+<div class="filters" id="fields"><label>Binance, %<input type="number" step="any" min="0" max="2" value="0.1" id="f0"></label><label>Bybit, %<input type="number" step="any" min="0" max="2" value="0.1" id="f1"></label><label>OKX, %<input type="number" step="any" min="0" max="2" value="0.1" id="f2"></label>
+<label>Проскальзывание за сторону, %<input type="number" step="any" min="0" max="2" value="0.02" id="slip"></label>
+<label>Восстановление балансов, USDT<input type="number" step="any" min="0" max="40" value="0.10" id="reserve"></label>
+<label>Оборот за 24 ч<select id="min"><option value="1000000">От 1 млн</option><option value="10000000">От 10 млн</option><option value="100000">От 100 тыс.</option></select></label></div></section>
+<section class="card" id="books"><h2>Две проверки стакана</h2>
+<p>Для первых пяти маршрутов сравниваем одинаковый объём в двух снимках с паузой от 3 секунд. Чистый итог в USDT после расходов. Нажми на монету для разбора.</p>
+<div id="checks"></div><div class="notice" id="verdict">Данные ещё не получены.</div>
+<div id="breakdown"></div></section>
+<section class="card" id="market"><h2>Поиск расхождений</h2>
+<p>Лучшее направление для каждой монеты по верхним котировкам. Процент до расходов — разница между ценой продажи и ценой покупки. Оценка после торговых расходов пока без глубины и восстановления балансов.</p>
+<div class="scroll" id="routes"></div></section>
+<section class="card"><h2>Границы расчёта</h2>
+<p>Снимки Binance, Bybit и OKX поступают не одновременно. Для Binance время стакана — получение в браузере. Отбрасываем стаканы старше 5 секунд при расчёте, расхождение времени более 3 секунд, цен более 10%, некорректные уровни и объёмы ниже минимума. Проверяем шаг количества и до 50 уровней. Оставляем запас 1% от доступного объёма. Изменение глубины измеряем на более тонкой стороне в пределах 0,1% от лучшей цены.</p>
+<p>Сравниваем символы. Совпадение тикера не гарантирует одинаковый актив и совместимость сетей. Комиссии считаем в USDT. Доступность вывода, курс монеты до пополнения, очереди, частичные исполнения, задержки и фактическая стоимость перевода не проверяются. Расходы на восстановление балансов задаются вручную.</p>
+<p>Даже два положительных снимка не подтверждают исполнение. После одной операции баланс на каждой площадке меняется. Сканер не открывает позиции, не переводит средства и не использует ключи.</p></section>
+</main><script src="t7-core.js"></script><script src="t7.js"></script></html>
