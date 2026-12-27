@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T13 · 18 месяцев тестирования</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#193332;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}main{max-width:1020px;margin:auto;padding:16px 12px 60px}a{color:#006e62;font-weight:650}header{background:#0b3935;color:#fff;border-radius:20px;padding:24px}h1{line-height:1.15;letter-spacing:-.04em;font-size:clamp(25px,4vw,38px);margin:10px 0}header small{color:#98eed2;letter-spacing:2px}section{margin-top:15px;padding:18px;background:white;border-radius:18px}h2{margin:0 0 12px;font-size:20px}nav{display:flex;justify-content:space-between;margin-bottom:14px}label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#47625f}select{min-width:0;border:1px solid #bdceca;color:#163935;border-radius:8px;background:white;padding:10px 4px;font-size:15px;max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.scroll{overflow:auto;max-height:520px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px 6px;white-space:nowrap;border-bottom:1px solid #e0ebe8}th{position:sticky;top:0;background:#eef6f3}td:first-child,th:first-child{text-align:left}button{background:none;border:0;color:#00685a;cursor:pointer;font:inherit;padding:0;text-align:left;text-decoration:underline}tr.active{background:#e6f7f2}.red{color:#ac3823}.green{color:#087556}#detail{padding:12px;background:#f0f5f4;border-radius:12px;margin:12px 0}summary{cursor:pointer;font-weight:650}p{margin:10px 0}small{font-size:13px} @media(max-width:520px){section{padding:12px}td,th{font-size:12px;padding:9px 4px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:17px}}
+</style>
+<main><nav><a href="index.html">Grok Bot</a><a href="t13.html">Часовой сканер</a></nav>
+<header><small>T13  /  ИССЛЕДОВАНИЕ</small><h1>18 месяцев · 4 стратегии</h1>
+<p>1 сентября 2024 — 28 февраля 2026 · Binance USDT</p>
+<p>Ни один из 60 вариантов не остался прибыльным во всех трёх проверках при удвоенном проскальзывании. Реальные сделки отключены.</p></header>
+<section><h2>Исходные стратегии за 18 месяцев</h2><div class="scroll"><table><thead><tr><th>Итог, %</th><th>Без стопа</th><th>Стоп 5%</th><th>Стоп 10%</th></tr></thead><tbody id="summary"></tbody></table></div><p>Старт со 100 USDT. Здесь стоп означает прекращение торговли на счёте. Стоп отдельной позиции 2% действует во всех вариантах. BTC за этот период дал +13,22%, USDT без процентов — 0%.</p></section>
+<section><h2>Результаты всех прогонов</h2>
+<div class="grid">
+<label>Период<select id="phase"><option value="full">Все 18 мес. · 1 ч</option><option value="wf1">Март – май 2025</option><option value="wf2">Июнь – авг. 2025</option><option value="final">Финал · 6 мес.</option><option value="train2025-02-28">Обучение · 6 мес.</option><option value="train2025-05-31">Обучение · 9 мес.</option><option value="train2025-08-31">Обучение · 12 мес.</option></select></label>
+<label>Стратегия<select id="mode"><option value="all">Все четыре</option><option value="0">3 · авто</option><option value="1">50 · по движению</option><option value="2">50 · против</option><option value="3">50 · авто</option></select></label>
+<label>Стоп счёта<select id="stop"><option value="0">Без остановки</option><option value="5">5%</option><option value="10">10%</option></select></label>
+<label>Проскальзывание<select id="stress"><option value="0">0,05%</option><option value="1">0,10%</option></select></label>
+</div><p id="counter"></p><small>Нажмите на название варианта для разбора расходов. Столбец «Пик» показывает максимальную просадку по закрытым сделкам.</small>
+<div id="detail"></div><div class="scroll"><table><thead><tr><th>Вариант</th><th>Итог %</th><th>Пик %</th><th>Sharpe</th><th>Сделок</th></tr></thead><tbody id="runs"></tbody></table></div>
+</section>
+<section><h2>Проверка на отложенных данных</h2>
+<p>Сентябрь 2025 — февраль 2026. Из 60 вариантов без остановки при обычных расходах 15 дали прибыль, 25 — убыток, 20 не совершили сделок.</p>
+<p>До открытия периода по результатам обучения выбраны три варианта. Для торговли против движения не прошёл ни один, поэтому в этом сценарии сохранили USDT.</p>
+<div class="scroll"><table><thead><tr><th>Выбор</th><th>Итог %</th><th>Стресс %</th><th>Сделок</th></tr></thead><tbody>
+<tr><td>3 авто · 4 ч</td><td>−3,56</td><td>−4,39</td><td>39</td></tr>
+<tr><td>По · сутки · всё</td><td>+9,24</td><td>+8,78</td><td>40</td></tr>
+<tr><td>Против · USDT</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>50 авто · 4 ч · реже</td><td>+9,09</td><td>+6,14</td><td>114</td></tr>
+</tbody></table></div>
+<p>BTC за эти 6 месяцев дал −38,31%. Наилучший результат среди всех комбинаций +16,89% найден после открытия финала. В двух предыдущих проверках этот вариант терял 2,56% и 5,47%.</p></section>
+<section><details open><summary>Метод и ограничения</summary>
+<p>«По» торгует в сторону импульса, «против» — в обратную. «Авто» следует подтверждённому пробою или торгует возврат. Для трёх монет взяты ETH, SOL и DOGE. В группе 50 сохранены истории шести выбывших контрактов до последнего оборота, без замены. Список кандидатов составлен вручную. Минимальный лот и шаг приближены.</p>
+<p>«Реже» ограничивает входы одним за 24 часа. «Порог» требует прогноза движения минимум в три раза больше затрат. «Лимит» требует прохода за цену на 0,02% в течение часа. «Всё» объединяет эти три условия. Реальное место в очереди неизвестно. Издержки включают обе стороны и финансирование. Шорты и плечо ×5 только в симуляции, номинал до 22% капитала. Убыток при разрыве цены может превысить запланированный.</p>
+<p>Проверочные окна следуют за обучением. Параметры и правила отбора зафиксированы до однократного финального расчёта. Эти даты встречались в других исследованиях. Sharpe рассчитан по дням с нулевой ставкой, при нулевой дисперсии указано тире.</p>
+<a href="https://github.com/nikidav9/mining-farm-website/tree/main/research/t13_long">Протокол, таблицы и журнал симуляций</a></details></section></main>
+<script>
+const rows=/*DATA*/,by=id=>document.getElementById(id),names=['3 авто','По','Против','50 авто'],types={base:'база',maker:'лимит',edge:'порог',combo:'всё',sparse:'реже'}
+const fmt=x=>x===null?'—':x.toFixed(2).replace('.',','),color=x=>'<td class="'+(x<0?'red':x>0?'green':'')+'">'+fmt(x)+'</td>'
+by('summary').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td>'+rows.filter(r=>r[0]==='full'&&r[1]===i&&!r[5]).map(r=>color(r[6])).join('')+'</tr>').join('')
+function render(){
+ const list=rows.filter(r=>r[0]===by('phase').value&&(by('mode').value==='all'||r[1]===+by('mode').value)&&r[4]===+by('stop').value&&r[5]===+by('stress').value)
+ by('counter').textContent='Вариантов в выборке — '+list.length+'. С прибылью — '+list.filter(r=>r[6]>0).length+'. Без сделок — '+list.filter(r=>!r[9]).length+'.'
+ const title=r=>names[r[1]]+' · '+r[2]+'ч · '+types[r[3]]
+ by('runs').innerHTML=list.map((r,j)=>'<tr><td><button data-index="'+j+'">'+title(r)+'</button></td>'+color(r[6])+'<td>'+fmt(r[7])+'</td><td>'+fmt(r[8])+'</td><td>'+r[9]+'</td></tr>').join('')
+ function show(j){
+ const r=list[j]
+ by('detail').textContent=title(r)+'. До расходов '+fmt(r[10])+' USDT. Комиссии '+fmt(r[11])+', проскальзывание '+fmt(r[12])+', фандинг '+fmt(r[13])+' (минус означает начисление). Прибыльных сделок '+r[19]+', ликвидаций '+r[18]+'. Неисполненных лимитов '+r[14]+', пропусков данных '+r[15]+', ниже минимума '+r[16]+', отсеяно '+r[17]+'. Просадка по дням '+fmt(r[20])+'%.'+(r[21]?' Остановка '+r[21]+'.':'')
+ Array.from(by('runs').rows).forEach((tr,i)=>tr.classList.toggle('active',i===j))
+ }
+ by('runs').onclick=e=>{if(e.target.dataset.index!==undefined)show(+e.target.dataset.index)}
+ show(0)
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=render);render()
+</script></html>

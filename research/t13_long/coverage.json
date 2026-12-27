@@ -1,0 +1,402 @@
+{
+ "ETH": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "SOL": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "1000PEPE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "WIF": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 3276,
+  "maxGap": 4
+ },
+ "XRP": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "BNB": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "FET": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "DOGE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "PEOPLE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "AVAX": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "TRX": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "APT": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "MATIC": {
+  "last": "2024-09-04",
+  "ceased": true,
+  "missing": 0,
+  "noMark": 0,
+  "funding": 11,
+  "maxGap": 8
+ },
+ "FTM": {
+  "last": "2025-01-06",
+  "ceased": true,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 383,
+  "maxGap": 8
+ },
+ "LINK": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "NEAR": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "TRB": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 3276,
+  "maxGap": 4
+ },
+ "AAVE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "ADA": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "FIL": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "CRV": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "LTC": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "1000SHIB": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "BCH": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "OP": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "DOT": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "ARB": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "ATOM": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "EOS": {
+  "last": "2025-05-21",
+  "ceased": true,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 788,
+  "maxGap": 8
+ },
+ "UNI": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "DYDX": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "ETC": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "RUNE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "CHR": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "XLM": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "STMX": {
+  "last": "2025-02-21",
+  "ceased": true,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1041,
+  "maxGap": 4
+ },
+ "ZEC": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "APE": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "KLAY": {
+  "last": "2024-10-22",
+  "ceased": true,
+  "missing": 0,
+  "noMark": 0,
+  "funding": 155,
+  "maxGap": 8
+ },
+ "SAND": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "AXS": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1921,
+  "maxGap": 8
+ },
+ "GRT": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "NEO": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "THETA": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "RSR": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "XMR": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "LINA": {
+  "last": "2025-03-27",
+  "ceased": true,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 623,
+  "maxGap": 8
+ },
+ "MANA": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ },
+ "STORJ": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1959,
+  "maxGap": 8
+ },
+ "HBAR": {
+  "last": "2026-02-28",
+  "ceased": false,
+  "missing": 1,
+  "noMark": 0,
+  "funding": 1638,
+  "maxGap": 8
+ }
+}

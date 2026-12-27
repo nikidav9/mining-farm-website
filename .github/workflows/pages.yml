@@ -76,6 +76,7 @@ jobs:
       - run: python3 scripts/check_t11.py
       - run: python3 scripts/check_t12.py
       - run: python3 scripts/check_t13.py
+      - run: python3 scripts/check_t13_long.py
       - name: Observe public OKX liquidation windows
         continue-on-error: true
         run: timeout 35 python3 scripts/t11_pulse.py
