@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T4 · Цель 50 USDT в день</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:960px}#hero{background:#143933;color:#effffc;padding:20px;border-radius:18px;margin-top:18px}
+#hero strong{display:block;font-size:28px;margin-bottom:8px;color:#b6f8d6}
+#shell section{scroll-margin-top:75px}#shell .filters label{min-width:0}
+#shell .metric{font-size:23px}#shell #case{width:100%}#shell .loss{color:#ac2340}
+.bar{display:flex;height:14px;border-radius:10px;overflow:hidden;margin:16px 0 8px;background:#d8e2e4}
+#shell .item{font-weight:600;margin:18px 0 6px}
+@media(max-width:500px){#shell th{font-size:11px}#shell td{font-size:12px}#hero strong{font-size:23px}#shell .filters label{flex-basis:100%}#shell button{padding:6px 2px}}
+</style>
+<main id="shell">
+<div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="#compare">Сравнить</a><a href="#account">Баланс</a><a href="t3.html">T3</a></div>
+<h1>T4 · Цель +50 USDT в день</h1>
+<p class="muted">Старт 100 USDT · изолированные фьючерсы · январь 2023 — ноябрь 2026</p>
+<div id="hero"><strong>Все шесть сценариев убыточны в среднем</strong>С лимитами демосчёта ни один день не дал +50 USDT. Экстремальное плечо позволило достигать цели в отдельные дни, но увеличило потери.</div>
+<section class="card" id="compare"><h2>Сколько раз достигнута цель</h2>
+<p>Для каждого из 1 430 дней заново выделено 100 USDT. Среднее включает дни без входа. Выбери строку для подробностей.</p>
+<div class="item">Лимиты демосчёта</div><div id="standard">Загрузка…</div>
+<div class="item loss">Стресс-тест за пределами лимитов</div><div id="stress"></div>
+<p>Первая колонка показывает верхнюю границу залога и плечо. Стресс-сценарии недоступны для торговли. Ключи, займы и реальные позиции не используются.</p>
+</section>
+<section class="card" id="detail"><div class="line"><h2>Разбор сценария</h2></div>
+<div class="filters"><label>Залог и плечо<select id="case"></select></label></div>
+<div id="daily"></div>
+<details><summary>Журнал независимых дней</summary>
+<div class="filters"><label>Отбор<select id="filter"><option>Все сделки</option><option>Цель достигнута</option><option>Потеря от 2 USDT</option><option>Шорты</option><option>Лонги</option></select></label></div>
+<div class="scroll" id="log"></div></details>
+</section>
+<section id="account" class="card"><h2>Если не пополнять счёт</h2>
+<p>В этот раз стартуем со 100 USDT один раз 1 января 2023 года. Залог меняется вместе с балансом, цель остаётся 50 USDT. При просадке от 5% после сделки новые входы прекращаются. Одна сделка может превысить этот предел.</p>
+<div id="carry"></div><div id="month"></div>
+<details><summary>Результаты по месяцам</summary><div id="months" class="scroll"></div></details></section>
+<section class="card"><h2>Как устроена T4</h2>
+<p>Каждый день в 04:00 UTC выбираем один контракт из BTC, ETH, SOL, BNB, XRP, ADA и DOGE к USDT. Ищем самый сильный выход цены за границы предыдущих суток по закрытию первой четырёхчасовой свечи. При пробое вверх моделируем лонг, вниз — шорт. Если пробоя нет или не пройдены минимумы биржи, сделки нет.</p>
+<p>Вход по следующему открытию. Выход по стопу 2% от цены входа, при достижении цели после расходов или до конца суток. Для двух базовых сценариев дополнительно ограничиваем расчётную потерю на стопе до 0,5% счёта без финансирования и разрывов цены.</p>
+<p>На каждую сторону по 0,05% комиссии и 0,05% расходов исполнения. Учтены исторические ставки финансирования Binance. При отсутствии цены выплаты используется открытие свечи маркировки. Минимальный объём и шаг по снимку 26 декабря 2026. Маржа поддержания условно 1%. В спорных случаях проверен порядок по минутным свечам, при совпадении приоритет у ликвидации, затем у стопа. Реальное исполнение может отличаться.</p>
+<p>Это историческое исследование на ранее изученном периоде. Частота событий не является прогнозом. T4 не меняет работающие правила демосчёта.</p>
+<a href="t4-protocol.md">Протокол</a> · <a href="t4.json" download>Все расчёты JSON</a> · <a href="https://github.com/nikidav9/mining-farm-website/blob/main/scripts/t4.py">Код</a>
+</section></main><script src="t4.js"></script></html>
