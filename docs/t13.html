@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T13 · Поиск импульса</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<style>#shell #radar{max-height:340px;overflow:auto}#radar th{position:sticky;top:0;background:#edf4f2;color:#174438}#shell select,#shell input{width:100%;margin:6px 0}#shell #radar td{padding:9px 3px}</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t12.html">T12</a><a href="#market">Сканер</a></div>
+<h1>Поиск импульса</h1><p class="muted">T13 · 50 фьючерсов Binance · Виртуальные 100 USDT</p>
+<label>Исторический период<select id="period" disabled></select></label>
+<label>Стратегия<select id="mode" disabled>
+<option>3 монеты · адаптивная</option><option>50 монет · по движению</option>
+<option>50 монет · против движения</option><option selected>50 монет · адаптивная</option></select></label>
+<div id="hero" role="status">Расчёт загружается…</div>
+<section class="card"><h2>Сравнение счетов</h2><div id="account"></div>
+<p>Остаток и стресс в USDT. В стресс-тесте проскальзывание удвоено. Спад — максимальная просадка от пика по закрытым сделкам.</p>
+<div id="score" class="notice"></div><div id="cost"></div>
+<p id="sides"></p><h3>Три отдельных старта</h3><div id="blocks"></div>
+<p>Каждые 30 дней здесь новый счёт со 100 USDT. В общем тесте после остановки по риску сделки не возобновляются.</p></section>
+<section class="card" id="market"><h2>Часовой сканер</h2><p id="stamp" role="status">Получаю снимок…</p>
+<label>Поиск по тикеру<input type="search" id="query" placeholder="ETH, SOL, DOGE" autocomplete="off"></label>
+<div id="radar"></div><p>Диапазон и оборот указаны в долях среднего за 24 предыдущих часа. Сортировка по диапазону, умноженному на квадратный корень из относительного оборота. Направление показывает классификацию закрытой свечи до проверки времени входа и размера заявки.</p></section>
+<section class="card"><h2>Как проходит проверка</h2>
+<p>Условие начала импульса — диапазон часа от двух средних, оборот от 1,5 среднего и от 1 млн USDT. Предыдущий час должен быть уже двух средних диапазонов. Свечи с одинаковыми ценами открытия и закрытия пропускаем.</p>
+<details><summary>Выбор монет и направления</summary>
+<p>Берём 70 старейших действующих бессрочных USDT-контрактов с минимальной суммой сделки до 22 USDT, исключая BTCDOM. Из них выбираем первые 50 по обороту с 21 по 27 сентября 2026 UTC. Выбор зависит от текущего списка биржи, выбывшие контракты отсутствуют. Для сравнения используем ETH, SOL и DOGE на том же часовом интервале.</p>
+<p>По движению торгуем в сторону тела свечи, против движения — в обратную. Адаптивное правило следует за пробоем суточного диапазона при закрытии в крайних 20% свечи со стороны пробоя. При выходе только за одну границу и возврате внутрь выбираем обратное направление от пробитой границы. Из подходящих монет берём одну с наибольшей оценкой.</p></details>
+<details><summary>Расходы и ограничения</summary>
+<p>После сигнала ждём один полный час. Вход на открытии, выход через час или по стопу 2%. Плечо ×5, позиция до 22% капитала. Условная поддерживающая маржа 1%. При одновременном касании стопа и порога ликвидации по маркировочной цене приоритет у ликвидации.</p>
+<p>Комиссия 0,05% и проскальзывание 0,05% на сторону. Пропускаем входы в часы UTC, кратные четырём. При других выплатах финансирования на границе входа учитываем возможное списание без начислений. Реальные цены исполнения могут отличаться. При просадке от 5% прекращаем тест. Для проверки дневной цели каждый день отдельно стартует со 100 USDT.</p>
+<p>История уже изучалась. Снимок сканера обновляется при публикации сайта и не меняет исторический отчёт. Реальные заявки отключены.</p><a href="t13.json">Результаты JSON</a></details></section></main>
+<script src="t13.js"></script></html>

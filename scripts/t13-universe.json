@@ -1,0 +1,302 @@
+{
+ "ETH": {
+  "minimum": 20.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 64496093835.94945
+ },
+ "SOL": {
+  "minimum": 5.0,
+  "step": 0.01,
+  "qty": 0.01,
+  "volume": 18426477305.1383
+ },
+ "ZEC": {
+  "minimum": 5.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 16174516354.8036
+ },
+ "XRP": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 12056145777.78152
+ },
+ "NEAR": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 6944771348.083
+ },
+ "DOGE": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 5711829622.78195
+ },
+ "UNI": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 4482782362.591
+ },
+ "BNB": {
+  "minimum": 5.0,
+  "step": 0.01,
+  "qty": 0.01,
+  "volume": 3029181299.2247
+ },
+ "BCH": {
+  "minimum": 20.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 2911454495.99655
+ },
+ "LTC": {
+  "minimum": 20.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 2060087450.71362
+ },
+ "AVAX": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 2002038467.252
+ },
+ "ADA": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 1978669748.6349
+ },
+ "LINK": {
+  "minimum": 20.0,
+  "step": 0.01,
+  "qty": 0.01,
+  "volume": 1907211293.94678
+ },
+ "FIL": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 1192130006.80476
+ },
+ "ONE": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 1188843407.1939213
+ },
+ "AAVE": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 1111082662.086
+ },
+ "XLM": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 904720907.6446
+ },
+ "DASH": {
+  "minimum": 5.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 816846307.33177
+ },
+ "ETC": {
+  "minimum": 20.0,
+  "step": 0.01,
+  "qty": 0.01,
+  "volume": 631827492.67251
+ },
+ "DOT": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 562958236.67011
+ },
+ "XMR": {
+  "minimum": 5.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 479110376.71894
+ },
+ "HBAR": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 471998583.10159
+ },
+ "TRX": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 361645880.2435
+ },
+ "CRV": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 257232747.6338
+ },
+ "COTI": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 213043344.61118498
+ },
+ "ZEN": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 203000595.4218
+ },
+ "ATOM": {
+  "minimum": 5.0,
+  "step": 0.01,
+  "qty": 0.01,
+  "volume": 198397711.86649
+ },
+ "ALGO": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 144806167.7098652
+ },
+ "RUNE": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 140064040.3319
+ },
+ "AXS": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 116019322.3929
+ },
+ "CELR": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 111066438.578436
+ },
+ "SAND": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 109526266.17451
+ },
+ "GRT": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 109512714.48124
+ },
+ "CHR": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 101571312.41283
+ },
+ "IOST": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 98265289.023331
+ },
+ "VET": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 90629785.220014
+ },
+ "EGLD": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 88440118.934
+ },
+ "CHZ": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 78287099.17595
+ },
+ "TRB": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 67688997.0215
+ },
+ "SUSHI": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 63056947.090900004
+ },
+ "COMP": {
+  "minimum": 5.0,
+  "step": 0.001,
+  "qty": 0.001,
+  "volume": 59029893.80084
+ },
+ "IOTA": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 38773134.238628
+ },
+ "ALICE": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 38746322.78565
+ },
+ "XTZ": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 38731791.54104
+ },
+ "MANA": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 38222343.20159
+ },
+ "KAVA": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 38169008.913686
+ },
+ "ZIL": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 37549331.319595
+ },
+ "SNX": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 37274825.027950004
+ },
+ "ENJ": {
+  "minimum": 5.0,
+  "step": 1.0,
+  "qty": 1.0,
+  "volume": 35996504.99167
+ },
+ "THETA": {
+  "minimum": 5.0,
+  "step": 0.1,
+  "qty": 0.1,
+  "volume": 30904988.694000002
+ }
+}
