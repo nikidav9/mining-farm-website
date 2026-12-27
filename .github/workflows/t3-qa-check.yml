@@ -1,0 +1,25 @@
+name: T3 threshold evidence checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/t3.py'
+      - 'scripts/check_t3.py'
+      - 'scripts/check-t3-crosses.cjs'
+      - 'docs/t3.js'
+      - 'docs/t3.html'
+      - 'docs/t3.json'
+      - '.github/workflows/t3-qa-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_t3.py
+      - run: node --check docs/t3.js
+      - run: node scripts/check-t3-crosses.cjs
