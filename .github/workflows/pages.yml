@@ -73,6 +73,10 @@ jobs:
       - run: python3 scripts/check_t8.py
       - run: python3 scripts/check_t9.py
       - run: python3 scripts/check_t10.py
+      - run: python3 scripts/check_t11.py
+      - name: Observe public OKX liquidation windows
+        continue-on-error: true
+        run: timeout 35 python3 scripts/t11_pulse.py
       - name: Refresh T8 through T10 forward studies
         continue-on-error: true
         run: timeout 90 python3 scripts/t10.py

@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T11 · Поток заявок</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t10.html">T10</a><a href="#okx">Ликвидации</a></div>
+<h1>Поток заявок</h1><p class="muted">T11 · ETH, SOL, DOGE · Фьючерсы Binance · Симуляция</p>
+<label>Историческая проверка<select id="period" disabled></select></label>
+<div id="hero" role="status">Загружаю отчёт…</div>
+<section class="card"><h2>Что изменил фильтр</h2><div id="account"></div>
+<p id="score"></p>
+<p>Каждый столбец и каждый сценарий расходов начинается со 100 USDT. Торговля останавливается при просадке от 5% по закрытым сделкам. Поэтому число сделок может различаться. Для частоты цели каждый день начинается заново.</p>
+<details><summary>Правила входа и расходы</summary>
+<p>Проверяем закрытую пятиминутную свечу раз в 15 минут. Нужен оборот минимум вдвое выше среднего за 24 предыдущие свечи. Выбираем сильнейший всплеск и торгуем в сторону движения цены. При неизменной цене пропускаем сигнал.</p>
+<p>Фильтр требует перевеса в стакане от 10% в сторону сделки в пределах ±0,2% цены. Перевес равен разности сумм заявок на покупку и продажу, делённой на их сумму. Используем снимок за последнюю минуту до сигнала. Открытый интерес должен вырасти минимум на 0,1% за 15 минут по данным с задержкой 5 минут. Последняя известная ставка финансирования против позиции не выше 0,02%.</p>
+<p>Входим через 5 минут, выходим через 15 минут после входа или по стопу 2%. Окна выплат финансирования исключены. Изолированное плечо ×5, номинал до 22% счёта. Комиссия и проскальзывание по 0,05% на сторону. В стресс-тесте проскальзывание удвоено. Доступность исторических снимков в момент сделки и точная цена исполнения не гарантированы.</p>
+<p id="coverage"></p><a href="t11.json">Расчёты Binance в JSON</a></details></section>
+<section class="card" id="okx"><h2>Всплески ликвидаций</h2>
+<p>OKX · Последние 24 часа до сбора данных. Условный каскад — от пяти записей о ликвидации одной стороны за 5 минут.</p>
+<div id="signals"></div><p id="future" class="notice"></p>
+<p>Покрытие показывает число наблюдаемых интервалов из 288. API возвращает до 100 недавних записей за запрос. Пропуски исключены, число событий может быть занижено. Один всплеск не доказывает цепную реакцию. Данные OKX в тест Binance не входят.</p>
+<a href="t11-pulse.json">Архив наблюдений OKX</a></section></main>
+<script src="t11.js"></script></html>
