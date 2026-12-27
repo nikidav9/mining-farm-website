@@ -11,7 +11,7 @@ def fetch(cache,s,k,m):
     if f.exists():return True
     p=f'{s}USDT'
     suffix='' if k=='fundingRate' else '1h/'
-    url=f'https://data.binance.vision/data/futures/um/monthly/{k}/{p}/{suffix}{p}-'+('1h-' if suffix else '')+m+'.zip'
+    url=f'https://data.binance.vision/data/futures/um/monthly/{k}/{p}/{suffix}{p}-'+('1h-' if suffix else 'fundingRate-')+m+'.zip'
     tmp=f.with_suffix('.tmp')
     res=subprocess.run(['curl','-sSL','--retry','2','--max-time','20','-w','%{http_code}',url,'-o',str(tmp)],capture_output=True)
     if res.stdout==b'404':tmp.unlink(missing_ok=True);return False
