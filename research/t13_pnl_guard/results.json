@@ -1,0 +1,962 @@
+{
+  "source_hashes": {
+    "trades.csv": "5af9bc3529fae8bb4a7b74f73549b51ba1d7951b0acc40184564d4f88a627e84",
+    "lots.json": "62c2c3c5d6adf93fd44ce7c7a94e3179e0345b2ddd10aff084eb1421a20324e4"
+  },
+  "input_count": 7784,
+  "parity": {
+    "0": {
+      "net": -13.238739124000148,
+      "gross": 0.3936595999999759,
+      "fees": 6.816199361999999,
+      "slip": 6.816199361999999,
+      "funding": 0.0,
+      "dd": 0.14079026831757868,
+      "count": 336,
+      "wins": 129,
+      "filtered": 0,
+      "below_min": 0,
+      "halted": false,
+      "best": 2.2430964499999995
+    },
+    "1": {
+      "net": -69.98287568417508,
+      "gross": -0.7288365944754849,
+      "fees": 34.626775155665875,
+      "slip": 34.62677515566587,
+      "funding": 0.000488778368,
+      "dd": 0.7044673709153987,
+      "count": 2829,
+      "wins": 1060,
+      "filtered": 0,
+      "below_min": 0,
+      "halted": false,
+      "best": 2.364177900000001
+    },
+    "2": {
+      "net": -74.58815270211379,
+      "gross": -12.210280215770256,
+      "fees": 31.169926433650325,
+      "slip": 31.169926433650325,
+      "funding": 0.0380196190428936,
+      "dd": 0.7500449625742629,
+      "count": 2794,
+      "wins": 1120,
+      "filtered": 0,
+      "below_min": 0,
+      "halted": false,
+      "best": 1.3496393400000009
+    },
+    "3": {
+      "net": -59.798053275219004,
+      "gross": -9.316280681900059,
+      "fees": 25.240886296659504,
+      "slip": 25.240886296659507,
+      "funding": 0.0,
+      "dd": 0.60460931123819,
+      "count": 1825,
+      "wins": 701,
+      "filtered": 0,
+      "below_min": 0,
+      "halted": false,
+      "best": 1.8178815600000013
+    }
+  },
+  "windows": [
+    {
+      "start": "2025-03-01",
+      "end_exclusive": "2025-06-01",
+      "arms": {
+        "baseline_normal": {
+          "modes": [
+            {
+              "net": -1.5139135748000427,
+              "gross": 1.5234547999999843,
+              "fees": 1.5186841874,
+              "slip": 1.5186841874,
+              "funding": 0.0,
+              "dd": 0.0457164494974126,
+              "count": 70,
+              "wins": 29,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": false,
+              "best": 1.0958420999999996
+            },
+            {
+              "net": -5.001686228199972,
+              "gross": -2.809040599999993,
+              "fees": 1.0963228140999999,
+              "slip": 1.0963228140999999,
+              "funding": 0.0,
+              "dd": 0.05106727387385779,
+              "count": 52,
+              "wins": 20,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.44331540000000014
+            },
+            {
+              "net": -5.014298302092854,
+              "gross": 0.08092322877118907,
+              "fees": 2.547610765432036,
+              "slip": 2.547610765432036,
+              "funding": 0.0,
+              "dd": 0.05378518544377253,
+              "count": 120,
+              "wins": 50,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 1.2522583500000006
+            },
+            {
+              "net": -2.7637356926513945,
+              "gross": 2.9842851261132024,
+              "fees": 2.8740104093822962,
+              "slip": 2.874010409382296,
+              "funding": 0.0,
+              "dd": 0.05065699495738152,
+              "count": 133,
+              "wins": 62,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 1.2276475200000023
+            }
+          ],
+          "total": {
+            "net": -14.293633797744263,
+            "gross": 1.7796225548843831,
+            "fees": 8.036628176314332,
+            "slip": 8.036628176314332,
+            "funding": 0.0,
+            "count": 375,
+            "wins": 161,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.05378518544377253,
+            "net_less_best": -15.545892147744263
+          }
+        },
+        "baseline_stress": {
+          "modes": [
+            {
+              "net": -2.734447201400016,
+              "gross": 1.7329875999999849,
+              "fees": 1.4891449338000002,
+              "slip": 2.9782898676000005,
+              "funding": 0.0,
+              "dd": 0.05224814481298601,
+              "count": 69,
+              "wins": 27,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 1.0751131499999997
+            },
+            {
+              "net": -5.063023900200008,
+              "gross": -2.782637999999994,
+              "fees": 0.7601286334000003,
+              "slip": 1.5202572668000003,
+              "funding": 0.0,
+              "dd": 0.0514937685601653,
+              "count": 36,
+              "wins": 12,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.41995549500000023
+            },
+            {
+              "net": -5.060826692857063,
+              "gross": 0.09566252318957857,
+              "fees": 1.7188297386821945,
+              "slip": 3.4376594773643885,
+              "funding": 0.0,
+              "dd": 0.05060826692857068,
+              "count": 81,
+              "wins": 33,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.8086339449999999
+            },
+            {
+              "net": -3.93373930343634,
+              "gross": 2.013587018057207,
+              "fees": 1.9824421071645197,
+              "slip": 3.9648842143290395,
+              "funding": 0.0,
+              "dd": 0.054177358699573075,
+              "count": 92,
+              "wins": 41,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 1.2052312800000025
+            }
+          ],
+          "total": {
+            "net": -16.792037097893427,
+            "gross": 1.0595991412467765,
+            "fees": 5.950545413046715,
+            "slip": 11.901090826093428,
+            "funding": 0.0,
+            "count": 278,
+            "wins": 113,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.054177358699573075,
+            "net_less_best": -17.99726837789343
+          }
+        },
+        "guard_normal": {
+          "modes": [
+            {
+              "net": -0.7287893200000326,
+              "gross": -0.12826000000000978,
+              "fees": 0.30026466,
+              "slip": 0.30026465999999996,
+              "funding": 0.0,
+              "dd": 0.007287893200000339,
+              "count": 14,
+              "wins": 5,
+              "filtered": 56,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.24521964999999882
+            },
+            {
+              "net": -0.32402915999999493,
+              "gross": -0.29484000000000066,
+              "fees": 0.014594580000000001,
+              "slip": 0.014594580000000001,
+              "funding": 0.0,
+              "dd": 0.003240291599999945,
+              "count": 1,
+              "wins": 0,
+              "filtered": 471,
+              "below_min": 0,
+              "halted": false,
+              "best": -0.3240291600000007
+            },
+            {
+              "net": -0.7933139581750908,
+              "gross": -0.057405364359994465,
+              "fees": 0.36795429690754,
+              "slip": 0.36795429690754,
+              "funding": 0.0,
+              "dd": 0.009909277699999941,
+              "count": 17,
+              "wins": 7,
+              "filtered": 455,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.17168740000000104
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 291,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": -1.8461324381751183,
+            "gross": -0.4805053643600049,
+            "fees": 0.68281353690754,
+            "slip": 0.68281353690754,
+            "funding": 0.0,
+            "count": 32,
+            "wins": 12,
+            "filtered": 1273,
+            "below_min": 0,
+            "max_mode_dd": 0.009909277699999941,
+            "net_less_best": -2.091352088175117
+          }
+        },
+        "guard_stress": {
+          "modes": [
+            {
+              "net": -1.0279156600000334,
+              "gross": -0.12856000000000983,
+              "fees": 0.29978521999999996,
+              "slip": 0.5995704399999999,
+              "funding": 0.0,
+              "dd": 0.010279156600000339,
+              "count": 14,
+              "wins": 5,
+              "filtered": 56,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.22355447499999884
+            },
+            {
+              "net": -0.3386237400000027,
+              "gross": -0.29484000000000066,
+              "fees": 0.014594580000000001,
+              "slip": 0.029189160000000002,
+              "funding": 0.0,
+              "dd": 0.0033862373999999917,
+              "count": 1,
+              "wins": 0,
+              "filtered": 471,
+              "below_min": 0,
+              "halted": false,
+              "best": -0.3386237400000007
+            },
+            {
+              "net": -1.1565627367667304,
+              "gross": -0.0543273241599945,
+              "fees": 0.36741180420224,
+              "slip": 0.73482360840448,
+              "funding": 0.0,
+              "dd": 0.012466543750000225,
+              "count": 17,
+              "wins": 7,
+              "filtered": 455,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.15023110000000103
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 291,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": -2.5231021367667665,
+            "gross": -0.47772732416000496,
+            "fees": 0.6817916042022399,
+            "slip": 1.3635832084044799,
+            "funding": 0.0,
+            "count": 32,
+            "wins": 12,
+            "filtered": 1273,
+            "below_min": 0,
+            "max_mode_dd": 0.012466543750000225,
+            "net_less_best": -2.7466566117667655
+          }
+        }
+      }
+    },
+    {
+      "start": "2025-06-01",
+      "end_exclusive": "2025-09-01",
+      "arms": {
+        "baseline_normal": {
+          "modes": [
+            {
+              "net": -3.0814490036000137,
+              "gross": -1.0491780000000088,
+              "fees": 1.0161355018,
+              "slip": 1.0161355018,
+              "funding": 0.0,
+              "dd": 0.03191255096976242,
+              "count": 48,
+              "wins": 16,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.6336865699999997
+            },
+            {
+              "net": -4.870770309159994,
+              "gross": -1.255313560000002,
+              "fees": 1.8077283745799997,
+              "slip": 1.8077283745799995,
+              "funding": 0.0,
+              "dd": 0.05037700215167118,
+              "count": 86,
+              "wins": 26,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.4326302800000006
+            },
+            {
+              "net": -5.0794746827000665,
+              "gross": 1.928857099999981,
+              "fees": 3.50416589135,
+              "slip": 3.504165891349999,
+              "funding": 0.0,
+              "dd": 0.05146591057799388,
+              "count": 169,
+              "wins": 70,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.6916758099999987
+            },
+            {
+              "net": -4.487056900113913,
+              "gross": 0.9074170859999938,
+              "fees": 2.6972369930569995,
+              "slip": 2.6972369930569995,
+              "funding": 0.0,
+              "dd": 0.05042335262186304,
+              "count": 129,
+              "wins": 45,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 1.1016686999999985
+            }
+          ],
+          "total": {
+            "net": -17.518750895573987,
+            "gross": 0.531782625999964,
+            "fees": 9.025266760787,
+            "slip": 9.025266760786998,
+            "funding": 0.0,
+            "count": 432,
+            "wins": 157,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.05146591057799388,
+            "net_less_best": -18.620419595573985
+          }
+        },
+        "baseline_stress": {
+          "modes": [
+            {
+              "net": -4.0861069743000655,
+              "gross": -1.0563618000000083,
+              "fees": 1.0099150581000003,
+              "slip": 2.0198301162000005,
+              "funding": 0.0,
+              "dd": 0.04086106974300063,
+              "count": 48,
+              "wins": 15,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.6115548549999997
+            },
+            {
+              "net": -4.939411031851009,
+              "gross": -0.41500983400000335,
+              "fees": 1.508133732617,
+              "slip": 3.016267465234,
+              "funding": 0.0,
+              "dd": 0.050053498346109504,
+              "count": 72,
+              "wins": 19,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.4112854200000006
+            },
+            {
+              "net": -5.08202899989999,
+              "gross": -1.7865334000000008,
+              "fees": 1.0984985333000001,
+              "slip": 2.1969970666,
+              "funding": 0.0,
+              "dd": 0.05131490594648658,
+              "count": 53,
+              "wins": 17,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.2284675999999988
+            },
+            {
+              "net": -4.79748158748302,
+              "gross": -0.9160301220000059,
+              "fees": 1.293817155161,
+              "slip": 2.5876343103219996,
+              "funding": 0.0,
+              "dd": 0.0504956426969525,
+              "count": 62,
+              "wins": 15,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.4112854200000006
+            }
+          ],
+          "total": {
+            "net": -18.905028593534084,
+            "gross": -4.173935156000018,
+            "fees": 4.910364479178,
+            "slip": 9.820728958356,
+            "funding": 0.0,
+            "count": 235,
+            "wins": 66,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.05131490594648658,
+            "net_less_best": -19.516583448534085
+          }
+        },
+        "guard_normal": {
+          "modes": [
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 48,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 419,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 414,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 265,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": 0.0,
+            "gross": 0.0,
+            "fees": 0.0,
+            "slip": 0.0,
+            "funding": 0.0,
+            "count": 0,
+            "wins": 0,
+            "filtered": 1146,
+            "below_min": 0,
+            "max_mode_dd": 0.0,
+            "net_less_best": 0.0
+          }
+        },
+        "guard_stress": {
+          "modes": [
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 48,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 419,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 414,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 265,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": 0.0,
+            "gross": 0.0,
+            "fees": 0.0,
+            "slip": 0.0,
+            "funding": 0.0,
+            "count": 0,
+            "wins": 0,
+            "filtered": 1146,
+            "below_min": 0,
+            "max_mode_dd": 0.0,
+            "net_less_best": 0.0
+          }
+        }
+      }
+    },
+    {
+      "start": "2025-09-01",
+      "end_exclusive": "2026-03-01",
+      "arms": {
+        "baseline_normal": {
+          "modes": [
+            {
+              "net": -5.065061501200049,
+              "gross": -2.1579463999999975,
+              "fees": 1.4535575505999998,
+              "slip": 1.4535575506000002,
+              "funding": 0.0,
+              "dd": 0.05065061501200052,
+              "count": 69,
+              "wins": 24,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.5423706000000015
+            },
+            {
+              "net": -4.758962587239992,
+              "gross": -0.9319140399999971,
+              "fees": 1.9135242736200002,
+              "slip": 1.9135242736200002,
+              "funding": 0.0,
+              "dd": 0.05196541940902166,
+              "count": 91,
+              "wins": 34,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.7520586559999999
+            },
+            {
+              "net": -4.736705406519974,
+              "gross": -0.4660658800000076,
+              "fees": 2.13531976326,
+              "slip": 2.1353197632599996,
+              "funding": 0.0,
+              "dd": 0.05034198471417828,
+              "count": 101,
+              "wins": 37,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.6875208000000022
+            },
+            {
+              "net": -7.475217778819967,
+              "gross": -2.472464019999986,
+              "fees": 2.50137687941,
+              "slip": 2.50137687941,
+              "funding": 0.0,
+              "dd": 0.07815692810815145,
+              "count": 120,
+              "wins": 43,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.7528178
+            }
+          ],
+          "total": {
+            "net": -22.035947273779982,
+            "gross": -6.028390339999988,
+            "fees": 8.003778466890001,
+            "slip": 8.003778466890001,
+            "funding": 0.0,
+            "count": 381,
+            "wins": 138,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.07815692810815145,
+            "net_less_best": -22.78876507377998
+          }
+        },
+        "baseline_stress": {
+          "modes": [
+            {
+              "net": -5.036785268700001,
+              "gross": -1.3873217999999987,
+              "fees": 1.2164878229,
+              "slip": 2.4329756458,
+              "funding": 0.0,
+              "dd": 0.05036785268700006,
+              "count": 58,
+              "wins": 19,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.5167495600000014
+            },
+            {
+              "net": -4.965518577400019,
+              "gross": -0.9304000000000006,
+              "fees": 1.3450395257999999,
+              "slip": 2.6900790515999997,
+              "funding": 0.0,
+              "dd": 0.05361172417204951,
+              "count": 64,
+              "wins": 16,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.728612124
+            },
+            {
+              "net": -4.881219026449955,
+              "gross": -0.31669010000000664,
+              "fees": 1.5215096421499998,
+              "slip": 3.0430192842999992,
+              "funding": 0.0,
+              "dd": 0.05033812862690712,
+              "count": 72,
+              "wins": 23,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.5097330000000025
+            },
+            {
+              "net": -4.9236327754099705,
+              "gross": -0.18727513999998674,
+              "fees": 1.57878587847,
+              "slip": 3.15757175694,
+              "funding": 0.0,
+              "dd": 0.0523302086346471,
+              "count": 76,
+              "wins": 23,
+              "filtered": 0,
+              "below_min": 0,
+              "halted": true,
+              "best": 0.729594412
+            }
+          ],
+          "total": {
+            "net": -19.807155647959945,
+            "gross": -2.8216870399999925,
+            "fees": 5.66182286932,
+            "slip": 11.32364573864,
+            "funding": 0.0,
+            "count": 270,
+            "wins": 81,
+            "filtered": 0,
+            "below_min": 0,
+            "max_mode_dd": 0.05361172417204951,
+            "net_less_best": -20.536750059959946
+          }
+        },
+        "guard_normal": {
+          "modes": [
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 78,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 794,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 772,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 523,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": 0.0,
+            "gross": 0.0,
+            "fees": 0.0,
+            "slip": 0.0,
+            "funding": 0.0,
+            "count": 0,
+            "wins": 0,
+            "filtered": 2167,
+            "below_min": 0,
+            "max_mode_dd": 0.0,
+            "net_less_best": 0.0
+          }
+        },
+        "guard_stress": {
+          "modes": [
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 78,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 794,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 772,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            },
+            {
+              "net": 0.0,
+              "gross": 0.0,
+              "fees": 0.0,
+              "slip": 0.0,
+              "funding": 0.0,
+              "dd": 0.0,
+              "count": 0,
+              "wins": 0,
+              "filtered": 523,
+              "below_min": 0,
+              "halted": false,
+              "best": 0.0
+            }
+          ],
+          "total": {
+            "net": 0.0,
+            "gross": 0.0,
+            "fees": 0.0,
+            "slip": 0.0,
+            "funding": 0.0,
+            "count": 0,
+            "wins": 0,
+            "filtered": 2167,
+            "below_min": 0,
+            "max_mode_dd": 0.0,
+            "net_less_best": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "eligible_forward": false
+}
