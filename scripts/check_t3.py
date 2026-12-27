@@ -17,3 +17,7 @@ for a in d['scenarios']:
 assert d['spot'][0]['net']==json.loads(Path('docs/trend-results.json').read_text())['check']['net']/100
 assert d['spot'][1]['net']==json.loads(Path('docs/t2.json').read_text())['check']['net']/100
 print('T3 tests passed')
+protected=next(a for a in d['scenarios'] if a['x']==5 and a['protect'])
+assert protected['crosses'][0]['stopAt']==1709654760000
+assert protected['crosses'][0]['markAt']==1709668620000
+assert any(t['s']=='DOGE' and t['out']==1709654400000 and t['reason']=='stop' for t in protected['trades'])

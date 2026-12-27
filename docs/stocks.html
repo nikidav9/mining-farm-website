@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Акции США · Финансовый скринер</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:940px}#shell .filters label{min-width:120px}
+#shell .summary{background:#123b36;color:#fff;border-radius:18px;padding:18px;margin:16px 0}
+.summary h2{margin:0}.summary a{color:#9af0cf}.summary p{font-size:14px;color:#daebe8}
+#range{font-size:14px;color:#536673}#shell td button{padding:7px 2px}
+@media(max-width:500px){#shell th{font-size:11px}#shell td{font-size:12px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="arena.html?view=stocks">Архив акций</a><a href="t3.html">Крипто · T3</a></div>
+<h1>Акции США</h1><p id="range">Загрузка снимка…</p>
+<div class="notice">Исследовательская выборка из 12 компаний. Статический снимок. Данные не используются для отправки заявок или обучения на прошлых датах.</div>
+<section class="card"><h2>Сравнение компаний</h2>
+<div class="filters"><label>Сравнить с<select id="ref"></select></label><label>Фильтр<select id="group"><option>Все компании</option><option>Рост EPS</option><option>Снижение EPS</option><option>Корреляция от 0,6</option><option>Связь слабее 0,3 по модулю</option></select></label><label>Сортировка<select id="sort"><option>Оборот ↓</option><option>Цена за 20 дней ↓</option><option>Изменение EPS ↓</option><option>Корреляция ↓</option></select></label></div>
+<p>Нажми на тикер, чтобы выбрать компанию для сравнения. Оборот в миллионах долларов за сессию.</p>
+<div id="screen"></div></section>
+<section class="summary" id="company"></section>
+<section class="card"><h2>Как читать таблицу</h2>
+<p><b>Цена</b> — изменение закрытия за 20 общих торговых сессий без отдельного учёта дивидендов. <b>Оборот</b> — среднее произведение цены закрытия и объёма за 20 сессий. Он не показывает глубину стакана.</p>
+<p><b>EPS</b> — изменение прибыли на акцию за последние четыре квартала по сравнению с показателем четырьмя кварталами ранее. Сравнение в процентах доступно при положительной базе.</p>
+<p><b>Связь</b> — корреляция Пирсона дневных логарифмических доходностей за 60 общих сессий. Значение около 1 означает, что цены часто двигались вместе. Историческая связь не гарантирует, что она сохранится.</p>
+<h2>Источники</h2>
+<p>Расчёты по таблицам цен, прибыли на акцию и календаря из <a href="https://huggingface.co/datasets/defeatbeta/yahoo-finance-data">DefeatBeta / Yahoo Finance Data</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. Данные провайдера могут пересматриваться. Даты и EPS стоит сверять с публикациями компаний.</p>
+<p>Окно корреляции выбрано по примеру <a href="https://github.com/himself65/finance-skills/tree/main/plugins/market-analysis/skills/stock-correlation">finance-skills</a>. Расчёты выполнены в проекте. Переход в FINVIZ открывает внешний сайт.</p></section></main><script src="stocks-screen.js"></script></html>

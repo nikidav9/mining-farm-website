@@ -43,6 +43,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/rolling.py /tmp/candles
       - run: node scripts/check-paper.cjs
+      - run: node scripts/check-stocks.cjs
       - uses: actions/cache/save@v4
         if: steps.model.outputs.cache-hit != 'true' && steps.training.outcome == 'success'
         continue-on-error: true

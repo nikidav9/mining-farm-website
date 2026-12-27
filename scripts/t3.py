@@ -19,11 +19,28 @@ def quantity(s,entry,gross):
  f=filters[s]
  qty=math.floor(gross/entry/f['stepSize']+1e-10)*f['stepSize']
  return qty if qty>=f['minQty'] and qty*entry>=f['notional'] else 0
+minute_cache={}
+def resolve_cross(symbol,t,stop,liquidation):
+ from margin_data import api
+ key=symbol,t
+ if key not in minute_cache:
+  series=[]
+  for kind in ('klines','markPriceKlines'):
+   rows=api(f'{kind}?symbol={symbol}USDT&interval=1m&startTime={t}&endTime={t+step-1}&limit=240')
+   assert len(rows)==240 and all(r[0]==t+i*60000 and r[6]==r[0]+59999 and 0<float(r[3])<=float(r[1]) for i,r in enumerate(rows))
+   series.append(rows)
+  minute_cache[key]=series
+ bars,marks=minute_cache[key]
+ first=next(r for r in bars if float(r[3])<=stop)
+ breach=next(r for r in marks if float(r[3])<=liquidation)
+ return dict(symbol=symbol,stop=stop,threshold=liquidation,stopAt=first[0],markAt=breach[0],fill=min(float(first[1]),stop))
+
 def margin(data,perps,leverage,budget,slip=.0002,protect=False):
  cash=capital=peak=daily=100.
  dd=worst=0.
  halted=False
  rejected=liqs=blocked=0
+ crosses=[]
  positions={};trades=[];curve={}
  fee=.0005
  drag=.0003+slip
@@ -100,7 +117,11 @@ def margin(data,perps,leverage,budget,slip=.0002,protect=False):
   for s,p in list(positions.items()):
    o,h,l,c=perps[s]['klines'][i]
    liquidation=p['entry']*(1-1/leverage)/(1-maintenance)
-   if perps[s]['markPriceKlines'][i][2]<=liquidation:close(s,liquidation,'liq')
+   if perps[s]['markPriceKlines'][i][2]<=liquidation:
+    audit=resolve_cross(s,t,p['stop'],liquidation) if l<=p['stop'] else None
+    if audit:crosses.append(audit)
+    if audit and audit['stopAt']<audit['markAt']:close(s,audit['fill'],'stop')
+    else:close(s,liquidation,'liq')
    elif l<=p['stop']:close(s,min(o,p['stop']),'stop')
    elif t+step==end:close(s,c,'end')
   capital=cash+sum((perps[s]['markPriceKlines'][i][3]*(1-drag)*(1-fee)-p['entry'])*p['qty'] for s,p in positions.items())
@@ -115,7 +136,7 @@ def margin(data,perps,leverage,budget,slip=.0002,protect=False):
    worst=max(worst,1-capital/daily)
   curve[day(t)]=capital
  assert not positions and abs(sum(r['net'] for r in trades)-capital+100)<1e-7
- return dict(protect=protect,blocked=blocked,x=leverage,risk=budget,net=capital-100,halted=halted,dd=dd,worst=worst,rejected=rejected,n=len(trades),liqs=liqs,
+ return dict(crosses=crosses,protect=protect,blocked=blocked,x=leverage,risk=budget,net=capital-100,halted=halted,dd=dd,worst=worst,rejected=rejected,n=len(trades),liqs=liqs,
   fees=sum(t['fees'] for t in trades),funding=sum(t['funding'] for t in trades),daily=summary(curve),trades=trades)
 def build(a,b):
  assert hashlib.sha256(a.read_bytes()).hexdigest()==json.loads(Path('docs/trend-results.json').read_text())['hash']

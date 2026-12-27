@@ -12,7 +12,7 @@ function chartEq(groups,h=160){
 function equityHome(){
  sim=portfolio(stockPlan,stockRisk)
  $('mode').textContent='США · архив'
- $('stocks').innerHTML=`<div class="card"><div id="eqHead"></div><input type="range" aria-label="Дата сессии" id="replay" min="0" max="${lastDay-firstDay}" value="${day}"><div class="line muted"><span>03.01.2023</span><button id="rewind">Воспроизвести</button><span>31.12.2025</span></div></div>
+ $('stocks').innerHTML=`<div class="card"><a href="stocks.html">Скринер · EPS и корреляции →</a><div id="eqHead"></div><input type="range" aria-label="Дата сессии" id="replay" min="0" max="${lastDay-firstDay}" value="${day}"><div class="line muted"><span>03.01.2023</span><button id="rewind">Воспроизвести</button><span>31.12.2025</span></div></div>
  <div class="card"><div class="line"><h2>Акции США</h2><select aria-label="Сортировка" id="sortEq"><option value="score">По сигналу</option><option value="gain">По росту</option><option value="abc">По тикеру</option></select></div><div id="watch"></div></div>`
  $('panel').innerHTML=`<div class="card"><h2>Стратегия</h2><select id="plan" aria-label="Стратегия акций">${plans.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select><p>${explain[stockPlan]}</p><label>Риск на позицию<select id="level">${profiles.map((v,i)=>'<option value="'+i+'">'+v*100+'%</option>').join('')}</select></label><button class="action" onclick="stockAnalysis()">Сравнить стратегии</button></div><div class="card" id="positions"></div>`
  $('plan').value=stockPlan;$('level').value=stockRisk;$('sortEq').value=orderBy
