@@ -76,9 +76,6 @@ jobs:
       - run: python3 scripts/check_t11.py
       - run: python3 scripts/check_t12.py
       - run: python3 scripts/check_t13.py
-      - name: Refresh T13 closed hourly candles
-        continue-on-error: true
-        run: timeout 55 python3 scripts/t13.py
       - name: Observe public OKX liquidation windows
         continue-on-error: true
         run: timeout 35 python3 scripts/t11_pulse.py
