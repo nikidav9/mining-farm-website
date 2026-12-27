@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T9 · Фильтр рынка</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t8.html">T8 · Пробои</a><a href="t9.json">JSON</a></div>
+<h1>Фильтр рынка</h1><p class="muted">T9 · Проверка стратегии на виртуальных 100 USDT</p>
+<label>Период сравнения<select id="period" disabled></select></label>
+<div id="hero" role="status">Загружаю результаты…</div>
+<section class="card"><h2>Счёт без пополнений</h2>
+<div id="account"></div><p id="status"></p>
+<p>Оба счёта стартуют со 100 USDT в начале выбранного периода. При просадке от пика на 5% после закрытия сделки торговля останавливается. В стресс-тесте проскальзывание удвоено.</p></section>
+<section class="card"><h2>Какие входы отсеиваются</h2>
+<p>Каждый сигнал проверяем отдельно со 100 USDT даже после остановки счёта. Учитываем только заявки, прошедшие биржевые минимумы.</p>
+<div id="signals"></div><p id="reason"></p></section>
+<section class="card"><h2>Как работает фильтр</h2>
+<p>Для пробоя вверх минимум четыре из шести других монет должны вырасти за сутки до начала сигнального часа. Для пробоя вниз они должны снизиться. Если торгуем другую монету, BTC обязательно должен подтвердить направление. При отказе пропускаем окно.</p>
+<p>Правила T8 сохранены. Размер позиции до 22% счёта, стоп 2%, удержание до 6 часов. Комиссия и проскальзывание по 0,05% каждое на сторону. На каждый контракт приходится один голос, хотя их цены могут двигаться вместе.</p>
+<div class="notice" id="future"></div>
+<details><summary>Что означают результаты</summary><p>История до 26 декабря 2026 года уже изучена. Годовые проверки перезапускают баланс и не суммируются. Частоту цели +50 считаем отдельно с новым стартом каждый день. Результаты моделируются на часовых свечах, без гарантии исполнения. Просадка внутри сделки может быть больше.</p>
+<p>Следующая проверка охватывает до 180 новых дней с 27 декабря. Для дальнейшего исследования нужны минимум 90 дней, 100 сделок, положительный результат в обоих режимах расходов и просадка ниже 5%. Реальные заявки отключены.</p></details></section></main>
+<script src="t9.js"></script></html>

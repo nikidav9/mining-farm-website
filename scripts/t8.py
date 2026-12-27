@@ -31,7 +31,7 @@ def outcome(bars,marks,d):
         if d*((l if d==1 else h)-stop)<=0:return entry,min(o,stop) if d==1 else max(o,stop)
     return entry,c
 
-def signals(data,first,last,base):
+def signals(data,first,last,base,accept=None):
     result=[]
     for t in range(first,last,D):
         trades=[]
@@ -40,6 +40,7 @@ def signals(data,first,last,base):
             pick=choose(data,i)
             if pick:
                 _,s,d=pick
+                if accept and not accept(data,i,s,d):continue
                 b,m,_=data[s]
                 trades.append((s,d,*outcome(b[i:i+6],m[i:i+6],d)))
         result.append((day(t),trades))
@@ -75,7 +76,7 @@ def report(days):
         dict(size=size,daily=replay(days,size,.001,True),base=replay(days,size,.001,False),
              stress=replay(days,size,.0015,False)) for size in sizes])
 
-def fresh(first,last):
+def fresh(first,last,build=signals):
     base=first-2*D
     data={}
     for s in assets:
@@ -95,7 +96,7 @@ def fresh(first,last):
         rates=api(f'fundingRate?symbol={s}USDT&startTime={first}&endTime={last-1}&limit=1000')
         assert [r['fundingTime']//H for r in rates]==list(range(first//H,last//H,8))
         data[s]=(*series,vol)
-    return signals(data,first,last,base)
+    return build(data,first,last,base)
 
 if __name__=='__main__':
     if len(sys.argv)>1:

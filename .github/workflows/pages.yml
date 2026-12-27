@@ -71,9 +71,10 @@ jobs:
       - run: python3 scripts/check_t6.py
       - run: node scripts/check-t7.cjs
       - run: python3 scripts/check_t8.py
-      - name: Refresh T8 forward study
+      - run: python3 scripts/check_t9.py
+      - name: Refresh T8 and T9 forward studies
         continue-on-error: true
-        run: timeout 75 python3 scripts/t8.py
+        run: timeout 90 python3 scripts/t9.py
       - run: node scripts/check_t5.cjs
       - name: Update T1 paper observations
         continue-on-error: true
