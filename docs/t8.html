@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T8 · Дневная цель</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t6.html">T6</a><a href="t7.html">T7</a><a href="t8-plan.md">План</a></div>
+<h1>Цель +50 USDT за день</h1><p class="muted">T8 · Пробой на объёме · Виртуальный счёт 100 USDT</p>
+<label>Период проверки<select id="period" disabled></select></label>
+<div id="hero" role="status">Загружаю результаты…</div>
+<section class="card"><h2>Каждый день со 100 USDT</h2>
+<p>Дни независимы. Среднее учитывает и дни без сделок. Цель засчитывается по итогу дня после расходов.</p>
+<div id="daily"></div><p id="extremes"></p></section>
+<section class="card"><h2>Один счёт без пополнений</h2>
+<p>Старт со 100 USDT в начале выбранного периода. Просадка от пика по закрытым сделкам. В последнем столбце остаток при удвоенном проскальзывании.</p>
+<div id="account"></div><p id="stop"></p></section>
+<section class="card"><h2>План проверки</h2>
+<p>1. Ищем пробой диапазона за 24 часа с ростом оборота. Проверяем семь контрактов Binance три раза в сутки. Стоп 2%, удержание до шести часов.</p>
+<p>2. Сравниваем размер позиции относительно всего счёта. При изолированном плече ×5 основной вариант использует до 4,4% счёта как залог. Остальные три варианта моделируют повышенный риск без остановки по просадке.</p>
+<p>3. Собираем новые дни с 27 декабря 2026 года. Для продолжения исследования нужны 90 дней и 100 сделок, прибыль с обычными и повышенными расходами и просадка менее 5% в обоих случаях.</p>
+<div class="notice" id="future"></div>
+<details><summary>Допущения и ограничения</summary>
+<p>Часовые свечи и маркировочные цены Binance. Вход на следующем открытии. Комиссия 0,05% и проскальзывание 0,05% на сторону. Окна между выплатами финансирования. Исторические правила биржи, глубина стакана и точный порядок цен внутри часа не восстановлены. Реальная просадка может быть больше.</p>
+<p>История и декабрь уже известны. Периоды считаются отдельно. Новые данные пересчитываются при публикации сайта за первые 180 полных дней. Достижение порогов не запускает торговлю.</p>
+<a href="t8.json">Результаты в JSON</a></details></section></main>
+<script src="t8.js"></script></html>
