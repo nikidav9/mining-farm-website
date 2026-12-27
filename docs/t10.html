@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T10 · Выбор стратегии</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="alpha.css">
+<style>
+#shell{max-width:920px}#hero{background:#123930;color:#e5fff5;padding:20px;border-radius:18px;margin-top:16px}
+#hero strong{display:block;color:#9af2cf;font-size:32px}#period{width:100%;margin:6px 0}
+#shell td,#shell th{text-align:right;padding:12px 6px}#shell td:first-child,#shell th:first-child{text-align:left}
+#shell table{min-width:0;width:100%}#shell tr.focus{background:#ddf5e9;color:#134d3e}
+#shell details{margin-top:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){#shell td,#shell th{padding:10px 2px;font-size:12px}#shell h1{font-size:27px}#hero strong{font-size:26px}}
+</style>
+<main id="shell"><div id="toolbar"><a class="brand" href="index.html">Grok Bot</a><a href="t9.html">T9</a><a href="t10.json">JSON</a></div>
+<h1>Выбор стратегии</h1><p class="muted">T10 · Машинное обучение · Симуляция на 100 USDT</p>
+<label>Период проверки<select id="period" disabled></select></label>
+<div id="hero" role="status">Загружаю отчёт…</div>
+<section class="card"><h2>Сравнение счетов</h2><div id="account"></div>
+<p>Остаток в USDT без пополнений. Спад показывает максимальную просадку от пика по закрытым сделкам. Стресс — остаток при удвоенном проскальзывании.</p><p id="risk"></p></section>
+<section class="card"><h2>Решения по рынку</h2><div id="signals"></div>
+<p>Все доступные сигналы на 100 USDT, включая период после остановки счёта. Пробой означает вход по движению цены, разворот — против него.</p>
+<h3>Последний сигнал периода</h3><div id="last"></div></section>
+<section class="card"><h2>Точность вероятностей</h2><p id="score"></p>
+<p>Оценка Брайера измеряет средний квадрат ошибки прогноза прибыли. Чем меньше, тем лучше. Сравниваем оба направления для каждого сигнала с долей прибыльных входов того же направления на обучении.</p>
+<div id="folds"></div><p id="future" class="notice"></p>
+<details><summary>Как устроен тест</summary>
+<p>Для каждого года две логистические регрессии с регуляризацией обучены на данных с января 2023 года до конца предыдущего года. История уже изучалась при разработке стратегий. В общем расчёте баланс переносится между годами, в отдельных годах стартуем заново.</p>
+<p>При падении BTC за сутки от 4% и преобладании падающих монет (перевес минимум три из семи) ставим метку паники. Для тренда нужно движение BTC от 1,5% и такой же перевес в сторону движения. Остальные случаи относим к боковику. Это условная классификация.</p>
+<p>Учитываем движение монеты и BTC, направление рынка, оборот и фильтр T9. По вероятностям и средним прибылям и потерям на обучении выбираем вариант с лучшим положительным ожиданием или пропускаем вход. Оценка не гарантирует прибыль.</p>
+<p>Условия T8. Номинал до 22% счёта, стоп 2%, максимум шесть часов, комиссия и проскальзывание по 0,05% на сторону. Остановка при просадке от 5%. Частоту цели считаем с отдельным стартом каждый день. Реальные заявки отключены.</p>
+<a href="t10-model.json">Модель для следующих 180 дней</a></details></section></main>
+<script src="t10.js"></script></html>
