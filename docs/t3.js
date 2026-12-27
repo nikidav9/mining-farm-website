@@ -5,6 +5,19 @@ const pct=(v,n=2)=>fmt(v*100,n)+'%'
 const signed=v=>'<b class="'+(v<0?'minus':v>0?'plus':'')+'">'+(v>0?'+':'')+fmt(v)+'</b>'
 const date=t=>new Date(t).toISOString().slice(0,10)
 const table=(cols,rows)=>'<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function crossCounts(crosses){
+ if(!Array.isArray(crosses))return null
+ const counts={total:crosses.length,stop_first:0,liquidation_first:0,same_minute:0,unresolved:0}
+ for(const row of crosses){
+  const s=row?.stopAt,m=row?.markAt
+  const valid=Number.isSafeInteger(s)&&Number.isSafeInteger(m)&&s>=0&&m>=0&&s%60000===0&&m%60000===0&&Math.floor(s/14400000)===Math.floor(m/14400000)
+  const inferred=!valid?'unresolved':s<m?'stop_first':s>m?'liquidation_first':'same_minute'
+  // Frozen JSON has no order field. New JSON must agree with minute evidence.
+  const order=row?.order==null||row.order===inferred?inferred:'unresolved'
+  counts[order]++
+ }
+ return counts
+}
 function calculate(){
  const x=+el('lever').value,m=+el('coll').value,q=m*x
  const ratio=(1-.0005)**2/(1+.0005)**2
@@ -34,7 +47,16 @@ read('t3').then(d=>{
   el('compare').innerHTML=table(['Плечо','Сделки','Итог','Лучший день','Худший день','Просадка'],rows.map(a=>['×'+a.x,a.n,...(a.n?[signed(a.net),pct(a.daily.best[0]),pct(a.daily.low[0]),pct(a.dd,3)]:['—','—','—','—'])]))
   el('compare').querySelectorAll('tbody tr')[i].className='focus'
   el('warning').textContent='×'+v.x+' · '+(v.n?'Последний выход '+date(v.trades.at(-1).out)+'. '+(v.halted?'Остановка по просадке. ':'')+(v.worst>=.02?'Дневной лимит нарушен. ':'')+'Меньше 100 сделок.':'Нет исполнений. Минимальный размер заявки или шаг количества не позволили войти.')
-  el('details').innerHTML=table(['Показатель','Значение'],[['Пропуски по размеру',v.rejected],['Пропуски по лимитам',v.blocked],['Прибыльных дней',v.daily.positive],['Ликвидации в модели',v.liqs],['Комиссии, USDT',fmt(v.fees,3)],['Финансирование уплачено, USDT',fmt(v.funding,3)],['Итог при двойном проскальзывании',signed(v.stress)]])
+  const crosses=crossCounts(v.crosses)
+  const orderRows=crosses?[
+   ['Оба порога в одной свече 4 ч',crosses.total],
+   ['Стоп в более ранней минуте',crosses.stop_first],
+   ['Ликвидация в более ранней минуте',crosses.liquidation_first],
+   ['Совпала минута · порядок не известен',crosses.same_minute],
+   ['Нет согласованной минутной истории',crosses.unresolved],
+   ['Консервативный выбор ликвидации без установленного порядка',crosses.same_minute+crosses.unresolved]
+  ]:[['Порядок двух событий','Нет данных']]
+  el('details').innerHTML=table(['Показатель','Значение'],[['Пропуски по размеру',v.rejected],['Пропуски по лимитам',v.blocked],['Прибыльных дней',v.daily.positive],['Ликвидации в модели',v.liqs],...orderRows,['Комиссии, USDT',fmt(v.fees,3)],['Финансирование уплачено, USDT',fmt(v.funding,3)],['Итог при двойном проскальзывании',signed(v.stress)]])
   el('log').innerHTML=table(['Вход UTC','Выход UTC','Пара','USDT'],v.trades.slice().reverse().map(t=>[date(t.start),date(t.out),t.s,signed(t.net)]))
  }
  el('risk').onchange=el('chosen').onchange=show;show()

@@ -20,20 +20,78 @@ def quantity(s,entry,gross):
  qty=math.floor(gross/entry/f['stepSize']+1e-10)*f['stepSize']
  return qty if qty>=f['minQty'] and qty*entry>=f['notional'] else 0
 minute_cache={}
+
+def minute_series(rows,t):
+ if not isinstance(rows,list) or len(rows)!=step//60000:
+  raise ValueError('Incomplete minute window')
+ converted=[]
+ for i,r in enumerate(rows):
+  if not isinstance(r,(list,tuple)) or len(r)<7 or r[0]!=t+i*60000 or r[6]!=r[0]+59999:
+   raise ValueError('Misaligned minute window')
+  o,h,l,c=map(float,r[1:5])
+  if not all(math.isfinite(v) for v in (o,h,l,c)) or not 0<l<=min(o,c)<=max(o,c)<=h:
+   raise ValueError('Invalid OHLC')
+  converted.append((r[0],o,l))
+ return converted
+
+def cross_evidence(symbol,t,stop,liquidation,bars,marks):
+ """First threshold-reaching minute, not execution or tick-level order."""
+ audit=dict(symbol=symbol,stop=stop,threshold=liquidation,stopAt=None,markAt=None,fill=None,order='unresolved')
+ try:
+  traded=minute_series(bars,t)
+  marked=minute_series(marks,t)
+ except (TypeError,ValueError,OverflowError):
+  return audit
+ first=next((r for r in traded if r[2]<=stop),None)
+ breach=next((r for r in marked if r[2]<=liquidation),None)
+ if first is None or breach is None:
+  return audit
+ audit.update(stopAt=first[0],markAt=breach[0],fill=min(first[1],stop),
+  order='stop_first' if first[0]<breach[0] else 'liquidation_first' if first[0]>breach[0] else 'same_minute')
+ return audit
+
 def resolve_cross(symbol,t,stop,liquidation):
  from margin_data import api
+ from subprocess import CalledProcessError
  key=symbol,t
  if key not in minute_cache:
-  series=[]
-  for kind in ('klines','markPriceKlines'):
-   rows=api(f'{kind}?symbol={symbol}USDT&interval=1m&startTime={t}&endTime={t+step-1}&limit=240')
-   assert len(rows)==240 and all(r[0]==t+i*60000 and r[6]==r[0]+59999 and 0<float(r[3])<=float(r[1]) for i,r in enumerate(rows))
-   series.append(rows)
+  try:
+   series=[api(f'{kind}?symbol={symbol}USDT&interval=1m&startTime={t}&endTime={t+step-1}&limit=240')
+    for kind in ('klines','markPriceKlines')]
+  except (OSError,ValueError,CalledProcessError):
+   # Data could not be fetched. No minute order is established.
+   return cross_evidence(symbol,t,stop,liquidation,None,None)
+  try:
+   for rows in series:minute_series(rows,t)
+  except (TypeError,ValueError,OverflowError):
+   return cross_evidence(symbol,t,stop,liquidation,None,None)
   minute_cache[key]=series
- bars,marks=minute_cache[key]
- first=next(r for r in bars if float(r[3])<=stop)
- breach=next(r for r in marks if float(r[3])<=liquidation)
- return dict(symbol=symbol,stop=stop,threshold=liquidation,stopAt=first[0],markAt=breach[0],fill=min(float(first[1]),stop))
+ return cross_evidence(symbol,t,stop,liquidation,*minute_cache[key])
+
+def bar_exit(symbol,t,o,l,mark_low,stop,liquidation,resolve=None):
+ """Preserve the simulated rule; count cases where only bar data cannot order events."""
+ if l<=stop and mark_low<=liquidation:
+  audit=(resolve or resolve_cross)(symbol,t,stop,liquidation)
+  if audit['order']=='stop_first':
+   return 'stop',audit['fill'],dict(audit,simulatedReason='stop')
+  # Same minute or unavailable/inconsistent minute data: conservative convention.
+  return 'liq',liquidation,dict(audit,simulatedReason='liq')
+ if mark_low<=liquidation:
+  return 'liq',liquidation,None
+ if l<=stop:
+  return 'stop',min(o,stop),None
+ return None,None,None
+
+def cross_summary(crosses):
+ counts=dict(stop_first=0,liquidation_first=0,same_minute=0,unresolved=0)
+ for a in crosses:
+  # Legacy frozen JSON has timestamps but no explicit order field.
+  s,m=a.get('stopAt'),a.get('markAt')
+  valid=all(type(q) is int and q>=0 and q%60000==0 for q in (s,m)) and s//step==m//step
+  inferred='unresolved' if not valid else 'stop_first' if s<m else 'liquidation_first' if s>m else 'same_minute'
+  order=a.get('order')
+  counts[inferred if order is None or order==inferred else 'unresolved']+=1
+ return dict(total=len(crosses),**counts)
 
 def margin(data,perps,leverage,budget,slip=.0002,protect=False):
  cash=capital=peak=daily=100.
@@ -117,12 +175,9 @@ def margin(data,perps,leverage,budget,slip=.0002,protect=False):
   for s,p in list(positions.items()):
    o,h,l,c=perps[s]['klines'][i]
    liquidation=p['entry']*(1-1/leverage)/(1-maintenance)
-   if perps[s]['markPriceKlines'][i][2]<=liquidation:
-    audit=resolve_cross(s,t,p['stop'],liquidation) if l<=p['stop'] else None
-    if audit:crosses.append(audit)
-    if audit and audit['stopAt']<audit['markAt']:close(s,audit['fill'],'stop')
-    else:close(s,liquidation,'liq')
-   elif l<=p['stop']:close(s,min(o,p['stop']),'stop')
+   reason,price,audit=bar_exit(s,t,o,l,perps[s]['markPriceKlines'][i][2],p['stop'],liquidation)
+   if audit:crosses.append(audit)
+   if reason:close(s,price,reason)
    elif t+step==end:close(s,c,'end')
   capital=cash+sum((perps[s]['markPriceKlines'][i][3]*(1-drag)*(1-fee)-p['entry'])*p['qty'] for s,p in positions.items())
   peak=max(peak,capital)
@@ -136,7 +191,7 @@ def margin(data,perps,leverage,budget,slip=.0002,protect=False):
    worst=max(worst,1-capital/daily)
   curve[day(t)]=capital
  assert not positions and abs(sum(r['net'] for r in trades)-capital+100)<1e-7
- return dict(crosses=crosses,protect=protect,blocked=blocked,x=leverage,risk=budget,net=capital-100,halted=halted,dd=dd,worst=worst,rejected=rejected,n=len(trades),liqs=liqs,
+ return dict(crosses=crosses,crossSummary=cross_summary(crosses),protect=protect,blocked=blocked,x=leverage,risk=budget,net=capital-100,halted=halted,dd=dd,worst=worst,rejected=rejected,n=len(trades),liqs=liqs,
   fees=sum(t['fees'] for t in trades),funding=sum(t['funding'] for t in trades),daily=summary(curve),trades=trades)
 def build(a,b):
  assert hashlib.sha256(a.read_bytes()).hexdigest()==json.loads(Path('docs/trend-results.json').read_text())['hash']
