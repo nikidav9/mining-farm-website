@@ -1,11 +1,108 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grok Bot · Крипторынок</title><link rel="stylesheet" href="style.css">
-<style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}#shell{max-width:1080px;padding-bottom:48px}#toolbar{justify-content:space-between}a{color:var(--green);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}#toolbar a:first-child{color:var(--ink);font-size:19px}.line{flex-wrap:wrap}h1{font-size:clamp(23px,4vw,32px);letter-spacing:-1px;margin:20px 0 0}h3{font-size:16px}.card{min-width:0;margin-top:14px}.metric{font-size:28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag{background:#ddf5e9;color:#006847;padding:6px 12px;border-radius:20px;font-weight:600;font-size:13px}.bad{background:#ffebdb;color:#8c3900}.label{font-weight:600;font-size:14px}.bar{width:100%;display:flex;border-radius:6px;overflow:hidden;height:9px;background:#dbe6eb;margin-top:14px}.prices{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}.coin{background:#f2f6f7;border-radius:14px;padding:12px}.coin strong{display:block;margin-top:5px;font-size:17px}.coin b{font-size:13px}button{padding:9px 13px;border-radius:10px;background:#e9f2ef;color:#046d56}details{padding:11px 0;border-bottom:1px solid var(--border)}summary{cursor:pointer;font-weight:600}.card p{margin:8px 0;line-height:1.55}.story{padding:12px 0;border-top:1px solid var(--border)}.story a{color:var(--ink)}.story .muted{font-size:12px}.note{padding:12px;border-radius:12px;background:#f2f6f7;font-size:14px;margin-top:10px}#news{max-height:560px;overflow:auto}#message:empty{display:none}#message{padding:10px;margin-top:12px;border-radius:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}small{font-size:13px;color:#54666c}
-@media(max-width:760px){#shell{padding:0 11px 40px;max-width:610px}.grid{display:block}.prices{grid-template-columns:repeat(3,1fr);gap:5px}.coin{padding:9px}.coin strong{font-size:15px}#toolbar a{font-size:13px}.card{padding:14px}.card h2{font-size:18px}.cols div{font-size:14px}.muted{font-size:13px}}
-.route{display:block;background:#edf6f3;border-radius:14px;padding:18px;margin:5px 0}.route:hover{background:#dcf3ea}body{font-size:16px}</style>
-<div id="shell"><div id="toolbar"><a href="arena.html?view=octo">Grok Bot</a><a href="basket.html">Портфель</a><a href="spot.html">BTC</a><a href="./arena.html?view=stocks">Акции</a></div>
-<div class="line"><h1>Крипторынок</h1><span id="status" class="tag bad">Проверка данных</span></div>
-<div class="muted">BTC, ETH, BNB, SOL, XRP и ADA · Спот · USDT</div><div id="message" class="bad"></div>
-<a class="route" href="health.html">Состояние обновлений симулятора</a><a class="route" href="alpha.html">Alpha Hunter · скальпинг и комиссии</a><a class="route" href="t13-long.html">T13 · проверка за 18 месяцев</a><a class="route" href="t13.html">T13 · 50 монет</a><a class="route" href="t12.html">T12 · возврат цены</a><a class="route" href="t11.html">T11 · поток заявок</a><a class="route" href="t10.html">T10 · выбор стратегии</a><a class="route" href="t9.html">T9 · фильтр рынка</a><a class="route" href="t8.html">T8 · цель и риск</a><a class="route" href="t7.html">T7 · межбиржевой сканер</a><a class="route" href="t6.html">T6 · проверка цели 50 USDT</a><a class="route" href="t5.html">T5 · тренд и объём</a><a class="route" href="t4.html">T4 · цель +50 USDT в день</a><a class="route" href="t3.html">T3 · 100 USDT и маржа</a><a class="route" href="t2.html">T2 · сравнение с T1</a><a class="route" href="trend.html">T1 · проверка доходности</a><a class="route" href="preflight.html">План проверки перед запуском</a><a class="route" href="futures.html">Сигналы · фьючерсы и ликвидации</a><div class="card"><div class="line"><h2>Рынок / USDT</h2><small id="asof">Загрузка котировок…</small></div><div class="prices" id="prices"></div><div class="line"><small>Изменение за 24 часа · обновление каждые 30 секунд</small><button id="refresh">Обновить</button></div></div>
-<div class="card"><div class="line"><h2>Внутридневной обзор</h2><small id="fresh"></small></div><div id="scan">Загрузка свечей…</div><p>Закрытые свечи. Рост или снижение подтверждаются ценой и средними за 8 и 21 свечу. Сигналы справочные, недельные сделки не меняют.</p></div><div class="card"><h2>Исследование стратегий</h2><p>Сравните результаты на исторических данных. Издержки учитываются при покупке и продаже.</p><div class="grid"><a class="route" href="basket.html">Портфель из шести монет</a><a class="route" href="spot.html">Стратегии BTC/USDT</a><a class="route" href="arena.html?view=arena">Арена десяти ботов</a><a class="route" href="stocks.html">Акции США · скринер</a><a class="route" href="arena.html?view=stocks">Архив акций</a></div><p>Расчёты демонстрационные. Реальные заявки не отправляются. Личные счета и история операций не публикуются.</p></div></div><script src="live.js"></script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef3f4">
+  <title>Grok Bot · Рабочий стол</title>
+  <link rel="stylesheet" href="bot-home.css">
+  <script defer src="bot-home.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Grok Bot, главная">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span></span>
+        <span>Grok Bot<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a class="nav-link selected" href="index.html" aria-current="page">Бот</a>
+        <a class="nav-link" href="analysis.html">ИИ-анализ <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div><span class="eyebrow">GROK / WORKSPACE</span>
+          <h1>Твой торговый бот<span class="brand-period">.</span></h1>
+          <p>Рынок, сигналы и риск в одном процессе.</p>
+        </div>
+        <span class="mode-badge"><span></span> Виртуальный режим</span>
+      </div>
+      <section class="stage" aria-labelledby="stage-title">
+        <div class="stage-head">
+          <div><span class="stage-kicker">OCTO &nbsp; / &nbsp; SIMULATION</span><h2 id="stage-title">Рабочая зона</h2></div>
+          <button id="pause" class="pause" type="button" aria-pressed="false" aria-label="Приостановить демонстрацию"><span id="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-text">Пауза</span></button>
+        </div>
+        <svg class="robot-stage" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="robot-title robot-desc" preserveAspectRatio="xMidYMid meet">
+          <title id="robot-title">Octo, виртуальный торговый бот</title>
+          <desc id="robot-desc">Осьминог с восемью механическими щупальцами демонстрирует этапы анализа данных, сигналов, риска и подготовки решения. Действия иллюстративны, это не журнал сделок.</desc>
+          <defs>
+            <radialGradient id="halo"><stop stop-color="#70c7d9" stop-opacity=".78"/><stop offset=".65" stop-color="#a5dce7" stop-opacity=".45"/><stop offset="1" stop-color="#d9eff3" stop-opacity="0"/></radialGradient>
+            <radialGradient id="core" cx=".34" cy=".21" r=".89"><stop stop-color="#527b76"/><stop offset=".36" stop-color="#203e3b"/><stop offset=".76" stop-color="#10272c"/><stop offset="1" stop-color="#07161b"/></radialGradient>
+            <linearGradient id="arm" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#3c5e62"/><stop offset=".3" stop-color="#101d24"/><stop offset="1" stop-color="#111f26"/></linearGradient>
+            <linearGradient id="desk" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2f8f8"/></linearGradient>
+            <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#6f9dab" opacity=".21"/></pattern>
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="15" stdDeviation="14" flood-color="#183848" flood-opacity=".22"/></filter>
+            <filter id="card-shadow" x="-25%" y="-35%" width="150%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#3f7988" flood-opacity=".14"/></filter>
+          </defs>
+          <rect width="1000" height="560" fill="url(#dots)" opacity=".7"/>
+          <ellipse cx="500" cy="294" rx="430" ry="255" fill="url(#halo)"/>
+          <g fill="none" stroke="#fff" opacity=".55">
+            <ellipse cx="500" cy="290" rx="211" ry="176" stroke-width="1.4"/>
+            <ellipse cx="500" cy="290" rx="257" ry="208" stroke-dasharray="5 10"/>
+            <path d="M500 58V505 M228 289H772" stroke-dasharray="3 10"/>
+          </g>
+          <g class="station" data-phase="0" transform="translate(60 72)">
+            <rect class="station-card" rx="18" width="207" height="107" fill="url(#desk)" filter="url(#card-shadow)"/>
+            <circle class="station-indicator" cx="182" cy="24" r="5" fill="#91b9bc"/>
+            <g transform="translate(21 24)" fill="none" stroke="#4b91a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 36L12 24L24 30L38 9L53 15L65 0"/><path d="M0 47H65" opacity=".35"/></g>
+            <text class="station-number" x="103" y="31">01 / DATA</text><text class="station-label" x="103" y="52">Рынок</text><text class="station-sub" x="103" y="76">Котировки</text>
+          </g>
+          <g class="station" data-phase="1" transform="translate(733 72)">
+            <rect class="station-card" rx="18" width="207" height="107" fill="url(#desk)" filter="url(#card-shadow)"/>
+            <circle class="station-indicator" cx="182" cy="24" r="5" fill="#91b9bc"/>
+            <g transform="translate(22 24)" stroke="#4b91a4" fill="none" stroke-width="3" stroke-linecap="round"><path d="M0 0H66M0 19H66M0 38H66"/><circle cx="18" cy="0" r="5" fill="#fff"/><circle cx="48" cy="19" r="5" fill="#fff"/><circle cx="29" cy="38" r="5" fill="#fff"/></g>
+            <text class="station-number" x="103" y="31">02 / SIGNAL</text><text class="station-label" x="103" y="52">Сигналы</text><text class="station-sub" x="103" y="76">Фильтры</text>
+          </g>
+          <g class="station" data-phase="2" transform="translate(60 390)">
+            <rect class="station-card" rx="18" width="207" height="107" fill="url(#desk)" filter="url(#card-shadow)"/>
+            <circle class="station-indicator" cx="182" cy="24" r="5" fill="#91b9bc"/>
+            <g transform="translate(22 24)" fill="none" stroke="#4b91a4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 0L58 10V28Q58 44 32 56Q6 44 6 28V10Z"/><path d="M21 27L30 36L44 20"/></g>
+            <text class="station-number" x="103" y="31">03 / RISK</text><text class="station-label" x="103" y="52">Риск</text><text class="station-sub" x="103" y="76">Лимиты</text>
+          </g>
+          <g class="station" data-phase="3" transform="translate(733 390)">
+            <rect class="station-card" rx="18" width="207" height="107" fill="url(#desk)" filter="url(#card-shadow)"/>
+            <circle class="station-indicator" cx="182" cy="24" r="5" fill="#91b9bc"/>
+            <g transform="translate(22 23)" fill="none" stroke="#4b91a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="56" height="60" rx="7"/><path d="M12 16H44M12 30H44M12 44H29"/><path d="M40 44l5 5 8-11"/></g>
+            <text class="station-number" x="103" y="31">04 / MODEL</text><text class="station-label" x="103" y="52">Решение</text><text class="station-sub" x="103" y="76">Журнал</text>
+          </g>
+          <g id="arms" fill="none" stroke-linecap="round" filter="url(#shadow)">
+            <g class="arm-group" data-arm="0"><path class="arm-base" d="M500 290C370 200 375 130 259 140"/><path class="arm-highlight" d="M500 290C370 200 375 130 259 140"/><circle class="arm-tip" cx="259" cy="140" r="13"/></g>
+            <g class="arm-group" data-arm="1"><path class="arm-base" d="M500 290C380 120 465 70 396 54"/><path class="arm-highlight" d="M500 290C380 120 465 70 396 54"/><circle class="arm-tip" cx="396" cy="54" r="13"/></g>
+            <g class="arm-group" data-arm="2"><path class="arm-base" d="M500 290C640 170 636 112 743 140"/><path class="arm-highlight" d="M500 290C640 170 636 112 743 140"/><circle class="arm-tip" cx="743" cy="140" r="13"/></g>
+            <g class="arm-group" data-arm="3"><path class="arm-base" d="M500 290C635 240 800 260 793 294"/><path class="arm-highlight" d="M500 290C635 240 800 260 793 294"/><circle class="arm-tip" cx="793" cy="294" r="13"/></g>
+            <g class="arm-group" data-arm="4"><path class="arm-base" d="M500 290C640 395 625 475 743 436"/><path class="arm-highlight" d="M500 290C640 395 625 475 743 436"/><circle class="arm-tip" cx="743" cy="436" r="13"/></g>
+            <g class="arm-group" data-arm="5"><path class="arm-base" d="M500 290C630 465 557 473 606 512"/><path class="arm-highlight" d="M500 290C630 465 557 473 606 512"/><circle class="arm-tip" cx="606" cy="512" r="13"/></g>
+            <g class="arm-group" data-arm="6"><path class="arm-base" d="M500 290C360 390 371 482 259 436"/><path class="arm-highlight" d="M500 290C360 390 371 482 259 436"/><circle class="arm-tip" cx="259" cy="436" r="13"/></g>
+            <g class="arm-group" data-arm="7"><path class="arm-base" d="M500 290C365 265 246 273 207 294"/><path class="arm-highlight" d="M500 290C365 265 246 273 207 294"/><circle class="arm-tip" cx="207" cy="294" r="13"/></g>
+          </g>
+          <g id="robot" transform="translate(500 290)">
+            <ellipse rx="112" ry="111" fill="none" stroke="#137a73" stroke-opacity=".35" stroke-dasharray="4 10"/>
+            <ellipse cy="5" rx="83" ry="92" fill="url(#core)" filter="url(#shadow)"/>
+            <ellipse cx="-20" cy="-53" rx="32" ry="13" fill="#fff" opacity=".18" transform="rotate(-17)"/>
+            <rect x="-41" y="-24" width="19" height="48" rx="10" fill="#f1ffff"/>
+            <rect x="8" y="-24" width="19" height="48" rx="10" fill="#f1ffff"/>
+            <path d="M-13 43Q0 50 13 43" stroke="#6ba7a1" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+          </g>
+        </svg>
+        <div class="stage-bottom">
+          <div class="phase"><span class="phase-dot" aria-hidden="true"></span><div><strong id="phase-label">Сканирование рынка</strong><span id="phase-detail">Демо · обработка котировок</span></div></div>
+          <div class="step-indicators" aria-label="Этапы визуализации"><span class="active"></span><span></span><span></span><span></span></div>
+          <a class="analysis-button" href="analysis.html">Открыть ИИ-анализ <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <footer><span>Визуализация процесса, а не реальные операции.</span><a href="health.html">Статус обновлений</a></footer>
+    </main>
+  </div>
+</body>
+</html>
