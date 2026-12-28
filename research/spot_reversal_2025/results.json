@@ -1,0 +1,51 @@
+{
+  "days": 365,
+  "rows": {
+    "BTCUSDT": 9504,
+    "ETHUSDT": 9504,
+    "SOLUSDT": 9504,
+    "XRPUSDT": 9504,
+    "DOGEUSDT": 9504
+  },
+  "eligible_forward": false,
+  "passes_exploratory_screen": false,
+  "arms": {
+    "normal": {
+      "final": 389.15338139481645,
+      "pnl": -10.84661860518355,
+      "gross": -5.197168333999251,
+      "fees": 5.649450271184249,
+      "trades": 19,
+      "wins": 6,
+      "max_hour_close_drawdown": 0.033193503197631924,
+      "best_day": 0.00525443929904057,
+      "worst_day": -0.006054300496535103,
+      "mean_day": -7.508860461502352e-05,
+      "target_days": 0,
+      "positive_days": 5,
+      "negative_days": 13,
+      "flat_days": 347,
+      "pnl_without_best_trade": -12.948011865990264,
+      "best_trade": 2.101393260806714
+    },
+    "stress": {
+      "final": 383.6449523635416,
+      "pnl": -16.35504763645838,
+      "gross": -5.131716739873425,
+      "fees": 11.223330896584995,
+      "trades": 19,
+      "wins": 3,
+      "max_hour_close_drawdown": 0.04472309265550689,
+      "best_day": 0.0044954191098081075,
+      "worst_day": -0.006796332093185198,
+      "mean_day": -0.0001140705326630463,
+      "target_days": 0,
+      "positive_days": 3,
+      "negative_days": 15,
+      "flat_days": 347,
+      "pnl_without_best_trade": -18.151537908787226,
+      "best_trade": 1.796490272328846
+    }
+  },
+  "data_sha256": "396cd907f65e04fa871fd3d04d902b5348acaf7648985e8f977df936ac08b2ec"
+}
