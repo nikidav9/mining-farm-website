@@ -287,7 +287,33 @@ def validate_funding_carry():
     print("Funding carry accounting and margin-warning validation OK", flush=True)
 
 
+def validate_spot_reversal():
+    r = load(RESEARCH / "spot_reversal_2025" / "results.json")
+    require(r["days"] == 365 and r["eligible_forward"] is False, "reversal: frozen period and research only")
+    require(sha256_string(r["data_sha256"]), "reversal: input hash")
+    require(r["rows"] == dict.fromkeys(("BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT"),9504),
+            "reversal: complete data coverage")
+    arms = r["arms"]
+    require(set(arms) == {"normal","stress"}, "reversal: both cost arms")
+    for name, a in arms.items():
+        label = "reversal/" + name
+        close(a["final"]-400, a["pnl"], label + ": equity")
+        close(a["gross"]-a["fees"], a["pnl"], label + ": net")
+        close(a["pnl"]-a["best_trade"], a["pnl_without_best_trade"], label + ": concentration")
+        require(a["positive_days"]+a["negative_days"]+a["flat_days"]==365, label + ": days")
+        require(0<=a["wins"]<=a["trades"] and a["fees"]>=0 and 0<=a["max_hour_close_drawdown"]<1,
+                label + ": bounds")
+        require(a["target_days"]==0 and a["best_day"]<.1, label + ": no 10% days")
+    s = arms["stress"]
+    require(r["passes_exploratory_screen"] is (s["trades"]>=30 and s["pnl"]>0 and s["pnl_without_best_trade"]>0),
+            "reversal: screening")
+    require(arms["normal"]["trades"]==s["trades"] and s["final"]<=arms["normal"]["final"],
+            "reversal: same decisions, cost stress")
+    print("Spot reversal continuous accounting and target-day check OK", flush=True)
+
+
 def main():
+    validate_spot_reversal()
     validate_funding_carry()
     reports = {name:load(RESEARCH/name/"results.json") for name in SPECS}
     for name, report in reports.items():
