@@ -254,7 +254,41 @@ def validator_negative_controls(reports):
         raise ValueError("validator negative control accepted corrupt evidence")
 
 
+def validate_funding_carry():
+    report = load(RESEARCH / "funding_carry_2024_25" / "results.json")
+    require(report["days"] == 731 and report["eligible_forward"] is False,
+            "carry: exploratory only; fixed continuous period")
+    require(sha256_string(report["data_sha256"]), "carry: data fingerprint")
+    require(report["funding_counts"] == {"BTCUSDT":2286, "ETHUSDT":2286},
+            "carry: funding coverage")
+    arms = report["results"]
+    require(set(arms) == {"gated_normal","gated_stress","always_normal","always_stress"},
+            "carry: all arms")
+    for key, row in arms.items():
+        label = "carry/" + key
+        require(row["pos_days"] + row["neg_days"] + row["flat_days"] == 731, label + ": day count")
+        require(0 <= row["max_drawdown"] < 1 and row["fees"] >= 0, label + ": bounds")
+        require(set(x["asset"] for x in row["symbols"]) == {"BTCUSDT","ETHUSDT"}, label + ": assets")
+        close(row["pnl"], row["final"] - 400, label + ": starting capital")
+        close(row["pnl"], row["pnl_2024"] + row["pnl_2025"], label + ": continuous annual slices")
+        close(row["pnl"], row["funding"] + row["basis"] - row["fees"], label + ": costs")
+        cycles = [v for s in row["symbols"] for v in s["cycles"]]
+        require(len(cycles) == row["closed_cycles"] == row["entries"], label + ": cycle count")
+        close(sum(cycles), row["pnl"], label + ": cycle net")
+        close(max(cycles), row["best_cycle"], label + ": best cycle")
+        close(row["pnl"]-row["best_cycle"], row["pnl_without_best_cycle"], label + ": concentration")
+        for s in row["symbols"]:
+            close(s["final"]-200, s["funding"]+s["basis"]-s["fees"], label + ": sleeve accounting")
+            require(s["entries"] == s["exits"] == len(s["cycles"]), label + ": sleeve closed")
+        require(row["margin_breach_days"] == 0 if key.startswith("gated") else row["margin_breach_days"] > 0,
+                label + ": distinguish margin warning")
+    require(arms["gated_stress"]["closed_cycles"] < 30,
+            "carry: limited cycle count, historical research only")
+    print("Funding carry accounting and margin-warning validation OK", flush=True)
+
+
 def main():
+    validate_funding_carry()
     reports = {name:load(RESEARCH/name/"results.json") for name in SPECS}
     for name, report in reports.items():
         validate_study(name, report)
