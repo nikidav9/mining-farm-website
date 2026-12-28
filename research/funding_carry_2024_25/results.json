@@ -1,0 +1,201 @@
+{
+  "data_sha256": "e162951241b3c08659d3be0f030353eb5ccb07000014402003404c674d54a05b",
+  "days": 731,
+  "eligible_forward": false,
+  "funding_counts": {
+    "BTCUSDT": 2286,
+    "ETHUSDT": 2286
+  },
+  "results": {
+    "gated_normal": {
+      "best_cycle": 9.977943894615976,
+      "pnl_without_best_cycle": 15.885120103782015,
+      "closed_cycles": 5,
+      "final": 425.863063998398,
+      "pnl": 25.86306399839799,
+      "pnl_2024": 23.51089019135486,
+      "pnl_2025": 2.3521738070431297,
+      "max_drawdown": 0.0027997182923488184,
+      "pos_days": 419,
+      "neg_days": 74,
+      "flat_days": 238,
+      "entries": 5,
+      "fees": 2.5741495443704183,
+      "funding": 27.996081611552313,
+      "basis": 0.44113193121612043,
+      "margin_breach_days": 0,
+      "symbols": [
+        {
+          "final": 213.34193459069985,
+          "funding": 14.682255182910332,
+          "basis": 0.26502743427598136,
+          "fees": 1.6053480264866922,
+          "entries": 3,
+          "exits": 3,
+          "cycles": [
+            9.529111158413741,
+            3.156159795501935,
+            0.6566636367841738
+          ],
+          "asset": "BTCUSDT",
+          "first_breach": null
+        },
+        {
+          "final": 212.52112940769814,
+          "funding": 13.313826428641983,
+          "basis": 0.17610449694013908,
+          "fees": 0.9688015178837261,
+          "entries": 2,
+          "exits": 2,
+          "cycles": [
+            9.977943894615976,
+            2.5431855130821646
+          ],
+          "asset": "ETHUSDT",
+          "first_breach": null
+        }
+      ]
+    },
+    "gated_stress": {
+      "best_cycle": 9.469111226672595,
+      "pnl_without_best_cycle": 13.806739749221805,
+      "closed_cycles": 5,
+      "final": 423.2758509758944,
+      "pnl": 23.2758509758944,
+      "pnl_2024": 21.91788893770888,
+      "pnl_2025": 1.3579620381855193,
+      "max_drawdown": 0.005426725712917024,
+      "pos_days": 419,
+      "neg_days": 74,
+      "flat_days": 238,
+      "entries": 5,
+      "fees": 5.1379324342315025,
+      "funding": 27.973341170076296,
+      "basis": 0.44044224004993565,
+      "margin_breach_days": 0,
+      "symbols": [
+        {
+          "final": 211.7285712767277,
+          "funding": 14.66659397367429,
+          "basis": 0.264535956388337,
+          "fees": 3.202558653334776,
+          "entries": 3,
+          "exits": 3,
+          "cycles": [
+            8.957499114211203,
+            2.602672502191581,
+            0.1683996603249227
+          ],
+          "asset": "BTCUSDT",
+          "first_breach": null
+        },
+        {
+          "final": 211.54727969916672,
+          "funding": 13.306747196402005,
+          "basis": 0.17590628366159866,
+          "fees": 1.9353737808967268,
+          "entries": 2,
+          "exits": 2,
+          "cycles": [
+            9.469111226672595,
+            2.078168472494127
+          ],
+          "asset": "ETHUSDT",
+          "first_breach": null
+        }
+      ]
+    },
+    "always_normal": {
+      "best_cycle": 24.969464833621004,
+      "pnl_without_best_cycle": 19.967252297546707,
+      "closed_cycles": 2,
+      "final": 444.9367171311677,
+      "pnl": 44.93671713116771,
+      "pnl_2024": 29.98787704343175,
+      "pnl_2025": 14.94884008773596,
+      "max_drawdown": 0.0017394584449558215,
+      "pos_days": 628,
+      "neg_days": 103,
+      "flat_days": 0,
+      "entries": 2,
+      "fees": 1.2900477726613722,
+      "funding": 45.98081156431938,
+      "basis": 0.2459533395103013,
+      "margin_breach_days": 55,
+      "symbols": [
+        {
+          "final": 224.969464833621,
+          "funding": 25.57386235152306,
+          "basis": 0.1330634728658297,
+          "fees": 0.7374609907675745,
+          "entries": 1,
+          "exits": 1,
+          "cycles": [
+            24.969464833621004
+          ],
+          "asset": "BTCUSDT",
+          "first_breach": "2025-07-10"
+        },
+        {
+          "final": 219.9672522975467,
+          "funding": 20.40694921279632,
+          "basis": 0.11288986664447158,
+          "fees": 0.5525867818937976,
+          "entries": 1,
+          "exits": 1,
+          "cycles": [
+            19.967252297546707
+          ],
+          "asset": "ETHUSDT",
+          "first_breach": null
+        }
+      ]
+    },
+    "always_stress": {
+      "best_cycle": 24.232003842853402,
+      "pnl_without_best_cycle": 19.4146655156529,
+      "closed_cycles": 2,
+      "final": 443.6466693585063,
+      "pnl": 43.6466693585063,
+      "pnl_2024": 29.507687112806366,
+      "pnl_2025": 14.138982245699935,
+      "max_drawdown": 0.0035602921487468686,
+      "pos_days": 628,
+      "neg_days": 103,
+      "flat_days": 0,
+      "entries": 2,
+      "fees": 2.5800955453227443,
+      "funding": 45.98081156431938,
+      "basis": 0.2459533395103013,
+      "margin_breach_days": 56,
+      "symbols": [
+        {
+          "final": 224.2320038428534,
+          "funding": 25.57386235152306,
+          "basis": 0.1330634728658297,
+          "fees": 1.474921981535149,
+          "entries": 1,
+          "exits": 1,
+          "cycles": [
+            24.232003842853402
+          ],
+          "asset": "BTCUSDT",
+          "first_breach": "2025-07-10"
+        },
+        {
+          "final": 219.41466551565293,
+          "funding": 20.40694921279632,
+          "basis": 0.11288986664447158,
+          "fees": 1.1051735637875952,
+          "entries": 1,
+          "exits": 1,
+          "cycles": [
+            19.414665515652928
+          ],
+          "asset": "ETHUSDT",
+          "first_breach": null
+        }
+      ]
+    }
+  }
+}
